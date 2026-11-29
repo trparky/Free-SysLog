@@ -1,5 +1,4 @@
-﻿Imports Free_SysLog.SupportCode
-Imports Windows.UI.Xaml.Controls.Primitives
+Imports Free_SysLog.SupportCode
 
 Public Class IgnoredWordsAndPhrases
     Private boolDoneLoading As Boolean = False
