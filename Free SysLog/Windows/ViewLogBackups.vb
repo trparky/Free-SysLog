@@ -297,7 +297,7 @@ Public Class ViewLogBackups
             If FileList.SelectedRows.Count = 1 Then
                 Dim fileName As String = Path.Combine(strPathToDataBackupFolder, FileList.SelectedRows(0).Cells(0).Value)
 
-                If MsgBox($"Are you sure you want to delete the file named ""{FileList.SelectedRows(0).Cells(0).Value}""?", MsgBoxStyle.Question + MsgBoxStyle.YesNo + MsgBoxStyle.DefaultButton2, Text) = MsgBoxResult.Yes Then
+                If ManagedMessageBox.Show($"Are you sure you want to delete the file named ""{FileList.SelectedRows(0).Cells(0).Value}""?", MsgBoxStyle.Question + MsgBoxStyle.YesNo + MsgBoxStyle.DefaultButton2, Text) = MsgBoxResult.Yes Then
                     File.Delete(fileName)
 
                     If ChkLogFileDeletions.Checked Then SyslogParser.AddToLogList(Nothing, $"The user deleted ""{FileList.SelectedRows(0).Cells(0).Value}"" from the log backups folder.")
@@ -316,7 +316,7 @@ Public Class ViewLogBackups
 
                 msgBoxText &= listOfFilesThatAreToBeDeletedInHumanReadableFormat
 
-                If MsgBox(msgBoxText.Trim, MsgBoxStyle.Question + MsgBoxStyle.YesNo + MsgBoxStyle.DefaultButton2, Text) = MsgBoxResult.Yes Then
+                If ManagedMessageBox.Show(msgBoxText.Trim, MsgBoxStyle.Question + MsgBoxStyle.YesNo + MsgBoxStyle.DefaultButton2, Text) = MsgBoxResult.Yes Then
                     Dim strDeletedFilesLog As String = $"The user deleted the following {FileList.SelectedRows.Count} files from the log backups folder..."
 
                     For Each item As MyDataGridViewFileRow In FileList.SelectedRows
@@ -357,12 +357,12 @@ Public Class ViewLogBackups
             Return Invoke(showMessage)
         End If
 
-        Return MsgBox(message, style, title)
+        Return ManagedMessageBox.Show(message, style, title)
     End Function
 
     Private Sub BtnSearch_Click(sender As Object, e As EventArgs) Handles BtnSearch.Click
         If String.IsNullOrWhiteSpace(TxtSearchTerms.Text) Then
-            MsgBox("You must provide something to search for.", MsgBoxStyle.Critical, Text)
+            ManagedMessageBox.Show("You must provide something to search for.", MsgBoxStyle.Critical, Text)
             Exit Sub
         End If
 
@@ -508,7 +508,7 @@ Public Class ViewLogBackups
 
                                           listOfSearchResults2 = listOfSearchResults.Distinct().ToList().OrderBy(Function(row As MyDataGridViewRow) row.DateObject).ToList()
                                       Catch ex As ArgumentException
-                                          MsgBox("Malformed RegEx pattern detected, search aborted.", MsgBoxStyle.Critical, Text)
+                                          ManagedMessageBox.Show("Malformed RegEx pattern detected, search aborted.", MsgBoxStyle.Critical, Text)
                                       End Try
                                   End Sub
 
@@ -522,7 +522,7 @@ Public Class ViewLogBackups
                                                           searchResultsWindow.LogsLoadedInLabel.Text = $"Search Took: {MyRoundingFunction(stopwatch.Elapsed.TotalMilliseconds / 1000, 2)} seconds"
                                                           searchResultsWindow.ShowDialog(Me)
                                                       Else
-                                                          MsgBox($"Search terms not found.{vbCrLf}{vbCrLf}The search took {MyRoundingFunction(stopwatch.Elapsed.TotalMilliseconds / 1000, 2)} seconds.", MsgBoxStyle.Information, Text)
+                                                          ManagedMessageBox.Show($"Search terms not found.{vbCrLf}{vbCrLf}The search took {MyRoundingFunction(stopwatch.Elapsed.TotalMilliseconds / 1000, 2)} seconds.", MsgBoxStyle.Information, Text)
                                                       End If
                                                   End If
 
@@ -626,9 +626,9 @@ Public Class ViewLogBackups
         Catch ex As Exception
             Try
                 If InvokeRequired Then
-                    Invoke(Sub() MsgBox($"Error compressing file ""{Path.GetFileName(strFilePath)}"": {ex.Message}", MsgBoxStyle.Critical, Text))
+                    Invoke(Sub() ManagedMessageBox.Show($"Error compressing file ""{Path.GetFileName(strFilePath)}"": {ex.Message}", MsgBoxStyle.Critical, Text))
                 Else
-                    MsgBox($"Error compressing file ""{Path.GetFileName(strFilePath)}"": {ex.Message}", MsgBoxStyle.Critical, Text)
+                    ManagedMessageBox.Show($"Error compressing file ""{Path.GetFileName(strFilePath)}"": {ex.Message}", MsgBoxStyle.Critical, Text)
                 End If
             Catch
                 ' Swallow any exceptions raised while reporting the error
@@ -915,11 +915,11 @@ Public Class ViewLogBackups
 
                                       If listOfSearchResults.Count > 4000 Then
                                           If Not My.Settings.IgnoreSearchResultLimits Then
-                                              MsgBox($"Your search results contains more than four thousand results. It's highly recommended that you narrow your search terms.{vbCrLf}{vbCrLf}Search aborted.", MsgBoxStyle.Information, Text)
+                                              ManagedMessageBox.Show($"Your search results contains more than four thousand results. It's highly recommended that you narrow your search terms.{vbCrLf}{vbCrLf}Search aborted.", MsgBoxStyle.Information, Text)
                                               boolShowSearchResults = False
                                               Exit Sub
                                           Else
-                                              If MsgBox("There are more than 4000 search results, are you sure you want to display them?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, Text) = MsgBoxResult.No Then
+                                              If ManagedMessageBox.Show("There are more than 4000 search results, are you sure you want to display them?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, Text) = MsgBoxResult.No Then
                                                   boolShowSearchResults = False
                                                   Exit Sub
                                               End If
@@ -937,7 +937,7 @@ Public Class ViewLogBackups
                                                           searchResultsWindow.OpenLogFileForViewingToolStripMenuItem.Visible = True
                                                           searchResultsWindow.ShowDialog(Me)
                                                       Else
-                                                          MsgBox("Search terms not found.", MsgBoxStyle.Information, Text)
+                                                          ManagedMessageBox.Show("Search terms not found.", MsgBoxStyle.Information, Text)
                                                       End If
                                                   End If
 
@@ -965,7 +965,7 @@ Public Class ViewLogBackups
         Dim strNewFileName As String = InputBox("Enter the new name for the selected file:", "Rename File", strOldFileName)
 
         If String.IsNullOrWhiteSpace(strNewFileName) Then
-            MsgBox("No name entered.", MsgBoxStyle.Exclamation, Text)
+            ManagedMessageBox.Show("No name entered.", MsgBoxStyle.Exclamation, Text)
             Exit Sub
         End If
 
@@ -980,7 +980,7 @@ Public Class ViewLogBackups
         Dim invalidChars() As Char = Path.GetInvalidFileNameChars()
 
         If strNewFileName.IndexOfAny(invalidChars) >= 0 Then
-            MsgBox("Invalid characters in file name.", MsgBoxStyle.Critical, Text)
+            ManagedMessageBox.Show("Invalid characters in file name.", MsgBoxStyle.Critical, Text)
             Exit Sub
         End If
 
@@ -992,13 +992,13 @@ Public Class ViewLogBackups
 
         ' Ensure user didn't re-enter the same name
         If strOldFileNameFullPath.Equals(strNewFileNameFullPath, StringComparison.OrdinalIgnoreCase) Then
-            MsgBox("The new name is the same as the old name.", MsgBoxStyle.Information, Text)
+            ManagedMessageBox.Show("The new name is the same as the old name.", MsgBoxStyle.Information, Text)
             Exit Sub
         End If
 
         ' Check for collisions
         If File.Exists(strNewFileNameFullPath) Then
-            MsgBox("A file with that name already exists.", MsgBoxStyle.Critical, Text)
+            ManagedMessageBox.Show("A file with that name already exists.", MsgBoxStyle.Critical, Text)
             Exit Sub
         End If
 
@@ -1009,7 +1009,7 @@ Public Class ViewLogBackups
             File.Move(strOldFileNameFullPath, strNewFileNameFullPath)
         End If
 
-        MsgBox("File renamed successfully.", MsgBoxStyle.Information, Text)
+        ManagedMessageBox.Show("File renamed successfully.", MsgBoxStyle.Information, Text)
 
         ThreadPool.QueueUserWorkItem(Sub() LoadFileList(intOldIndex))
     End Sub

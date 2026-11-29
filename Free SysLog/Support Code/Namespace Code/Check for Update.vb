@@ -145,28 +145,28 @@ Namespace checkForUpdates
                         Else
                             ' The checksums don't match. Oops.
                             If boolGiveUserAnErrorMessage Then
-                                windowObject.Invoke(Sub() MsgBox("There was an error in the download, checksums don't match. Update process aborted.", MsgBoxStyle.Critical, strMessageBoxTitleText))
+                                windowObject.Invoke(Sub() ManagedMessageBox.Show("There was an error in the download, checksums don't match. Update process aborted.", MsgBoxStyle.Critical, strMessageBoxTitleText))
                             End If
 
                             Return False
                         End If
                     Else
                         If boolGiveUserAnErrorMessage Then
-                            windowObject.Invoke(Sub() MsgBox("Invalid SHA2 file detected. Update process aborted.", MsgBoxStyle.Critical, strMessageBoxTitleText))
+                            windowObject.Invoke(Sub() ManagedMessageBox.Show("Invalid SHA2 file detected. Update process aborted.", MsgBoxStyle.Critical, strMessageBoxTitleText))
                         End If
 
                         Return False
                     End If
                 Else
                     If boolGiveUserAnErrorMessage Then
-                        windowObject.Invoke(Sub() MsgBox("There was an error downloading the checksum verification file. Update process aborted.", MsgBoxStyle.Critical, strMessageBoxTitleText))
+                        windowObject.Invoke(Sub() ManagedMessageBox.Show("There was an error downloading the checksum verification file. Update process aborted.", MsgBoxStyle.Critical, strMessageBoxTitleText))
                     End If
 
                     Return False
                 End If
             Catch ex As Exception
                 If boolGiveUserAnErrorMessage Then
-                    windowObject.Invoke(Sub() MsgBox("There was an error downloading the checksum verification file. Update process aborted.", MsgBoxStyle.Critical, strMessageBoxTitleText))
+                    windowObject.Invoke(Sub() ManagedMessageBox.Show("There was an error downloading the checksum verification file. Update process aborted.", MsgBoxStyle.Critical, strMessageBoxTitleText))
                 End If
 
                 Return False
@@ -196,14 +196,14 @@ Namespace checkForUpdates
                     If Not httpHelper.DownloadFile(updaterURL, memoryStream, False) Then
                         MakeLogEntry("There was an error while downloading required updater module.")
 
-                        windowObject.Invoke(Sub() MsgBox("There was an error while downloading required updater module.", MsgBoxStyle.Critical, strMessageBoxTitleText))
+                        windowObject.Invoke(Sub() ManagedMessageBox.Show("There was an error while downloading required updater module.", MsgBoxStyle.Critical, strMessageBoxTitleText))
                         Exit Sub
                     End If
 
                     If Not VerifyChecksum(updaterSHA256URL, memoryStream, httpHelper, True) Then
                         MakeLogEntry("There was an error while downloading required updater module.")
 
-                        windowObject.Invoke(Sub() MsgBox("There was an error while downloading required updater module.", MsgBoxStyle.Critical, strMessageBoxTitleText))
+                        windowObject.Invoke(Sub() ManagedMessageBox.Show("There was an error while downloading required updater module.", MsgBoxStyle.Critical, strMessageBoxTitleText))
                         Exit Sub
                     End If
 
@@ -241,7 +241,7 @@ Namespace checkForUpdates
 
                 MakeLogEntry($"{ex.Message} -- {RemovePathFromExceptionString(ex.StackTrace)}", True)
 
-                MsgBox($"An error occurred while attempting to update the program. Crash data has been written to a file named ""Free SysLog Crash Details.log"".{vbCrLf}{vbCrLf}Windows Explorer will open to the file location.", MsgBoxStyle.Critical, strMessageBoxTitleText)
+                ManagedMessageBox.Show($"An error occurred while attempting to update the program. Crash data has been written to a file named ""Free SysLog Crash Details.log"".{vbCrLf}{vbCrLf}Windows Explorer will open to the file location.", MsgBoxStyle.Critical, strMessageBoxTitleText)
 
                 SelectFileInWindowsExplorer(strCrashFile)
             End Try
@@ -287,9 +287,9 @@ Namespace checkForUpdates
 
         Private Function BackgroundThreadMessageBox(strMsgBoxPrompt As String, strMsgBoxTitle As String) As MsgBoxResult
             If windowObject.InvokeRequired Then
-                Return windowObject.Invoke(New Func(Of MsgBoxResult)(Function() MsgBox(strMsgBoxPrompt, MsgBoxStyle.Question + MsgBoxStyle.YesNo, strMsgBoxTitle)))
+                Return windowObject.Invoke(New Func(Of MsgBoxResult)(Function() ManagedMessageBox.Show(strMsgBoxPrompt, MsgBoxStyle.Question + MsgBoxStyle.YesNo, strMsgBoxTitle)))
             Else
-                Return MsgBox(strMsgBoxPrompt, MsgBoxStyle.Question + MsgBoxStyle.YesNo, strMsgBoxTitle)
+                Return ManagedMessageBox.Show(strMsgBoxPrompt, MsgBoxStyle.Question + MsgBoxStyle.YesNo, strMsgBoxTitle)
             End If
         End Function
 
@@ -301,7 +301,7 @@ Namespace checkForUpdates
             If Not My.Computer.Network.IsAvailable Then
                 windowObject.Invoke(Sub()
                                         MakeLogEntry("No Internet connection detected.")
-                                        MsgBox("No Internet connection detected.", MsgBoxStyle.Information, strMessageBoxTitleText)
+                                        ManagedMessageBox.Show("No Internet connection detected.", MsgBoxStyle.Information, strMessageBoxTitleText)
                                         windowObject.BtnCheckForUpdates.Enabled = True
                                     End Sub)
             Else
@@ -331,19 +331,19 @@ Namespace checkForUpdates
 
                                 DownloadAndPerformUpdate()
                             Else
-                                windowObject.Invoke(Sub() MsgBox("The update will not be downloaded.", MsgBoxStyle.Information, strMessageBoxTitleText))
+                                windowObject.Invoke(Sub() ManagedMessageBox.Show("The update will not be downloaded.", MsgBoxStyle.Information, strMessageBoxTitleText))
                             End If
                         ElseIf response = ProcessUpdateXMLResponse.noData AndAlso boolShowMessageBox Then
-                            windowObject.Invoke(Sub() MsgBox("The the XML data was null or empty, check for update aborted.", MsgBoxStyle.Critical, strMessageBoxTitleText))
+                            windowObject.Invoke(Sub() ManagedMessageBox.Show("The the XML data was null or empty, check for update aborted.", MsgBoxStyle.Critical, strMessageBoxTitleText))
                         ElseIf response = ProcessUpdateXMLResponse.requiredDataMissing AndAlso boolShowMessageBox Then
-                            windowObject.Invoke(Sub() MsgBox("Required data was not found in the XML data, check for update aborted.", MsgBoxStyle.Critical, strMessageBoxTitleText))
+                            windowObject.Invoke(Sub() ManagedMessageBox.Show("Required data was not found in the XML data, check for update aborted.", MsgBoxStyle.Critical, strMessageBoxTitleText))
                         ElseIf response = ProcessUpdateXMLResponse.noUpdateNeeded Then
                             If boolDebugBuild Then
                                 MakeLogEntry("You already have the latest version, there is no need to update this program.")
                             End If
 
                             If boolShowMessageBox Then
-                                windowObject.Invoke(Sub() MsgBox($"You already have the latest version, there is no need to update this program.{vbCrLf}{vbCrLf}Your current version is v{versionString}.", MsgBoxStyle.Information, strMessageBoxTitleText))
+                                windowObject.Invoke(Sub() ManagedMessageBox.Show($"You already have the latest version, there is no need to update this program.{vbCrLf}{vbCrLf}Your current version is v{versionString}.", MsgBoxStyle.Information, strMessageBoxTitleText))
                             End If
                         ElseIf response = ProcessUpdateXMLResponse.parseError Or response = ProcessUpdateXMLResponse.exceptionError Then
                             If boolDebugBuild Then
@@ -351,7 +351,7 @@ Namespace checkForUpdates
                             End If
 
                             If boolShowMessageBox Then
-                                windowObject.Invoke(Sub() MsgBox("There was an error when trying to parse the response from the server.", MsgBoxStyle.Critical, strMessageBoxTitleText))
+                                windowObject.Invoke(Sub() ManagedMessageBox.Show("There was an error when trying to parse the response from the server.", MsgBoxStyle.Critical, strMessageBoxTitleText))
                             End If
                         ElseIf response = ProcessUpdateXMLResponse.newerVersionThanWebSite Then
                             If boolDebugBuild Then
@@ -359,7 +359,7 @@ Namespace checkForUpdates
                             End If
 
                             If boolShowMessageBox Then
-                                windowObject.Invoke(Sub() MsgBox("This is weird, you have a version that's newer than what's listed on the web site.", MsgBoxStyle.Information, strMessageBoxTitleText))
+                                windowObject.Invoke(Sub() ManagedMessageBox.Show("This is weird, you have a version that's newer than what's listed on the web site.", MsgBoxStyle.Information, strMessageBoxTitleText))
                             End If
                         End If
                     Else
@@ -368,7 +368,7 @@ Namespace checkForUpdates
                         End If
 
                         If boolShowMessageBox Then
-                            windowObject.Invoke(Sub() MsgBox("There was an error checking for updates.", MsgBoxStyle.Information, strMessageBoxTitleText))
+                            windowObject.Invoke(Sub() ManagedMessageBox.Show("There was an error checking for updates.", MsgBoxStyle.Information, strMessageBoxTitleText))
                         End If
                     End If
                 Catch ex As Exception

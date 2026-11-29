@@ -274,7 +274,7 @@ Public Class IgnoredLogsAndSearchResults
     End Sub
 
     Private Sub BtnClearIgnoredLogs_Click(sender As Object, e As EventArgs) Handles BtnClearIgnoredLogs.Click
-        If TypeOf parentForm Is Form1 AndAlso MsgBox("Are you sure you want to clear the ignored logs stored in system memory?", MsgBoxStyle.Question + MsgBoxStyle.YesNo + vbDefaultButton2, Text) = MsgBoxResult.Yes Then
+        If TypeOf parentForm Is Form1 AndAlso ManagedMessageBox.Show("Are you sure you want to clear the ignored logs stored in system memory?", MsgBoxStyle.Question + MsgBoxStyle.YesNo + vbDefaultButton2, Text) = MsgBoxResult.Yes Then
             Logs.Rows.Clear()
             LblCount.Text = "Number of ignored logs: 0"
             SupportCode.ParentForm.IgnoredLogs.Clear()
@@ -405,10 +405,10 @@ Public Class IgnoredLogsAndSearchResults
             End If
         Catch ex As Newtonsoft.Json.JsonSerializationException
             SyslogParser.AddToLogList(Nothing, $"Exception Type: {ex.GetType}{vbCrLf}Exception Message: {ex.Message}{vbCrLf}{vbCrLf}Exception Stack Trace{vbCrLf}{RemovePathFromExceptionString(ex.StackTrace)}")
-            MsgBox("There was an error decoding JSON data.", MsgBoxStyle.Critical, Text)
+            ManagedMessageBox.Show("There was an error decoding JSON data.", MsgBoxStyle.Critical, Text)
         Catch ex As Newtonsoft.Json.JsonReaderException
             SyslogParser.AddToLogList(Nothing, $"Exception Type: {ex.GetType}{vbCrLf}Exception Message: {ex.Message}{vbCrLf}{vbCrLf}Exception Stack Trace{vbCrLf}{RemovePathFromExceptionString(ex.StackTrace)}")
-            MsgBox("There was an error decoding JSON data.", MsgBoxStyle.Critical, Text)
+            ManagedMessageBox.Show("There was an error decoding JSON data.", MsgBoxStyle.Critical, Text)
         End Try
     End Sub
 
@@ -426,7 +426,7 @@ Public Class IgnoredLogsAndSearchResults
 
     Private Sub BtnSearch_Click(sender As Object, e As EventArgs) Handles BtnSearch.Click
         If String.IsNullOrWhiteSpace(TxtSearchTerms.Text) Then
-            MsgBox("You must provide something to search for.", MsgBoxStyle.Critical, Text)
+            ManagedMessageBox.Show("You must provide something to search for.", MsgBoxStyle.Critical, Text)
             Exit Sub
         End If
 
@@ -463,7 +463,7 @@ Public Class IgnoredLogsAndSearchResults
                                               Next
                                           End SyncLock
                                       Catch ex As ArgumentException
-                                          MsgBox("Malformed RegEx pattern detected, search aborted.", MsgBoxStyle.Critical, Text)
+                                          ManagedMessageBox.Show("Malformed RegEx pattern detected, search aborted.", MsgBoxStyle.Critical, Text)
                                       End Try
                                   End Sub
 
@@ -473,7 +473,7 @@ Public Class IgnoredLogsAndSearchResults
                                                       searchResultsWindow.ChkColLogsAutoFill.Checked = My.Settings.colLogAutoFill
                                                       searchResultsWindow.ShowDialog(Me)
                                                   Else
-                                                      MsgBox("Search terms not found.", MsgBoxStyle.Information, Text)
+                                                      ManagedMessageBox.Show("Search terms not found.", MsgBoxStyle.Information, Text)
                                                   End If
 
                                                   Invoke(Sub() BtnSearch.Enabled = True)

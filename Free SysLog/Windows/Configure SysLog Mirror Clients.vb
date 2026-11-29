@@ -107,7 +107,7 @@ Public Class ConfigureSysLogMirrorClients
         If Not String.IsNullOrWhiteSpace(txtIP.Text) And Not String.IsNullOrWhiteSpace(txtPort.Text) And Not String.IsNullOrWhiteSpace(txtName.Text) Then
             Dim tempIP As IPAddress = Nothing
             If Not IPAddress.TryParse(txtIP.Text, tempIP) Then
-                MsgBox("You must input a valid IP address.", MsgBoxStyle.Critical, Text)
+                ManagedMessageBox.Show("You must input a valid IP address.", MsgBoxStyle.Critical, Text)
                 Exit Sub
             End If
 
@@ -128,7 +128,7 @@ Public Class ConfigureSysLogMirrorClients
                 Label4.Text = "Add Server"
             Else
                 If SearchListView(txtIP.Text, servers.Items) Then
-                    MsgBox("A server with that IP address already exists in the list.", MsgBoxStyle.Critical, Text)
+                    ManagedMessageBox.Show("A server with that IP address already exists in the list.", MsgBoxStyle.Critical, Text)
                 Else
                     Dim ServerListView As New ServerListViewItem(txtIP.Text)
 
@@ -150,7 +150,7 @@ Public Class ConfigureSysLogMirrorClients
             txtPort.Text = Nothing
             chkEnabled.Checked = True
         Else
-            MsgBox("You need to fill in the appropriate information to create a server entry.", MsgBoxStyle.Critical, Text)
+            ManagedMessageBox.Show("You need to fill in the appropriate information to create a server entry.", MsgBoxStyle.Critical, Text)
         End If
     End Sub
 
@@ -239,7 +239,7 @@ Public Class ConfigureSysLogMirrorClients
 
     Private Sub BtnExport_Click(sender As Object, e As EventArgs) Handles BtnExport.Click
         If servers.Items.Count() = 0 Then
-            MsgBox("There's nothing to export.", MsgBoxStyle.Critical, Text)
+            ManagedMessageBox.Show("There's nothing to export.", MsgBoxStyle.Critical, Text)
             Exit Sub
         End If
 
@@ -269,7 +269,7 @@ Public Class ConfigureSysLogMirrorClients
                     End If
                 End Using
             Else
-                MsgBox("Data exported successfully.", MsgBoxStyle.Information, SupportCode.ParentForm.Text)
+                ManagedMessageBox.Show("Data exported successfully.", MsgBoxStyle.Information, SupportCode.ParentForm.Text)
             End If
         End If
     End Sub
@@ -296,9 +296,9 @@ Public Class ConfigureSysLogMirrorClients
                 My.Settings.ServersToSendTo = tempServer
                 My.Settings.Save()
 
-                MsgBox("Data imported successfully.", MsgBoxStyle.Information, Text)
+                ManagedMessageBox.Show("Data imported successfully.", MsgBoxStyle.Information, Text)
             Catch ex As Newtonsoft.Json.JsonSerializationException
-                MsgBox("There was an error decoding the JSON data.", MsgBoxStyle.Critical, Text)
+                ManagedMessageBox.Show("There was an error decoding the JSON data.", MsgBoxStyle.Critical, Text)
             End Try
         End If
     End Sub
@@ -308,7 +308,7 @@ Public Class ConfigureSysLogMirrorClients
     End Sub
 
     Private Sub btnDeleteAll_Click(sender As Object, e As EventArgs) Handles btnDeleteAll.Click
-        If MsgBox("Are you sure you want to delete all of the mirror servers?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, Text) = MsgBoxResult.Yes Then
+        If ManagedMessageBox.Show("Are you sure you want to delete all of the mirror servers?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, Text) = MsgBoxResult.Yes Then
             servers.Items.Clear()
         End If
     End Sub

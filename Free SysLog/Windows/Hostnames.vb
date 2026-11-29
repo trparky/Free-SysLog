@@ -72,7 +72,7 @@ Public Class Hostnames
                 BtnCancel.Visible = False
             Else
                 If SupportCode.SearchListView(txtIP.Text, ListHostnames.Items) Then
-                    MsgBox("This IP Address already exists in the list.", MsgBoxStyle.Critical, Text)
+                    ManagedMessageBox.Show("This IP Address already exists in the list.", MsgBoxStyle.Critical, Text)
                 Else
                     Dim newListViewItem As New ListViewItem(txtIP.Text)
                     newListViewItem.SubItems.Add(txtHostname.Text)
@@ -86,7 +86,7 @@ Public Class Hostnames
             txtIP.Text = Nothing
             txtHostname.Text = Nothing
         Else
-            MsgBox("Invalid IP Address.", MsgBoxStyle.Critical, Text)
+            ManagedMessageBox.Show("Invalid IP Address.", MsgBoxStyle.Critical, Text)
         End If
     End Sub
 
@@ -225,7 +225,7 @@ Public Class Hostnames
                     End If
                 End Using
             Else
-                MsgBox("Data exported successfully.", MsgBoxStyle.Information, SupportCode.ParentForm.Text)
+                ManagedMessageBox.Show("Data exported successfully.", MsgBoxStyle.Information, SupportCode.ParentForm.Text)
             End If
         End If
     End Sub
@@ -269,9 +269,9 @@ Public Class Hostnames
 
                 My.Settings.Save()
 
-                MsgBox("Data imported successfully.", MsgBoxStyle.Information, Text)
+                ManagedMessageBox.Show("Data imported successfully.", MsgBoxStyle.Information, Text)
             Catch ex As Newtonsoft.Json.JsonSerializationException
-                MsgBox("There was an error decoding the JSON data.", MsgBoxStyle.Critical, Text)
+                ManagedMessageBox.Show("There was an error decoding the JSON data.", MsgBoxStyle.Critical, Text)
             End Try
         End If
     End Sub

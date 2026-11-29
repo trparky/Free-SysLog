@@ -61,7 +61,7 @@ Public Class Replacements
     Private Sub BtnAdd_Click(sender As Object, e As EventArgs) Handles BtnAdd.Click
         If Not String.IsNullOrWhiteSpace(TxtReplace.Text) Then
             If ChkRegex.Checked AndAlso Not IsRegexPatternValid(TxtReplace.Text) Then
-                MsgBox("Invalid regex pattern detected.", MsgBoxStyle.Critical, Text)
+                ManagedMessageBox.Show("Invalid regex pattern detected.", MsgBoxStyle.Critical, Text)
                 Exit Sub
             End If
 
@@ -85,7 +85,7 @@ Public Class Replacements
                 Label3.Text = "Add Replacement"
             Else
                 If CheckForExistingItem(TxtReplace.Text, TxtReplaceWith.Text) Then
-                    MsgBox("A similar item has already been found in your replacements list.", MsgBoxStyle.Critical, Text)
+                    ManagedMessageBox.Show("A similar item has already been found in your replacements list.", MsgBoxStyle.Critical, Text)
                 Else
                     Dim MyReplacementsListViewItem As New MyReplacementsListViewItem(TxtReplace.Text)
 
@@ -113,7 +113,7 @@ Public Class Replacements
             ChkRegex.Checked = False
             ChkEnabled.Checked = True
         Else
-            MsgBox("You need to fill in the appropriate information to create an replacement.", MsgBoxStyle.Critical, Text)
+            ManagedMessageBox.Show("You need to fill in the appropriate information to create an replacement.", MsgBoxStyle.Critical, Text)
         End If
     End Sub
 
@@ -320,7 +320,7 @@ Public Class Replacements
 
     Private Sub BtnExport_Click(sender As Object, e As EventArgs) Handles BtnExport.Click
         If ReplacementsListView.Items.Count() = 0 Then
-            MsgBox("There's nothing to export.", MsgBoxStyle.Critical, Text)
+            ManagedMessageBox.Show("There's nothing to export.", MsgBoxStyle.Critical, Text)
             Exit Sub
         End If
 
@@ -350,7 +350,7 @@ Public Class Replacements
                     End If
                 End Using
             Else
-                MsgBox("Data exported successfully.", MsgBoxStyle.Information, SupportCode.ParentForm.Text)
+                ManagedMessageBox.Show("Data exported successfully.", MsgBoxStyle.Information, SupportCode.ParentForm.Text)
             End If
         End If
     End Sub
@@ -377,10 +377,10 @@ Public Class Replacements
                 My.Settings.replacements = tempReplacements
                 My.Settings.Save()
 
-                MsgBox("Data imported successfully.", MsgBoxStyle.Information, Text)
+                ManagedMessageBox.Show("Data imported successfully.", MsgBoxStyle.Information, Text)
                 boolChanged = True
             Catch ex As Newtonsoft.Json.JsonSerializationException
-                MsgBox("There was an error decoding the JSON data.", MsgBoxStyle.Critical, Text)
+                ManagedMessageBox.Show("There was an error decoding the JSON data.", MsgBoxStyle.Critical, Text)
             End Try
         End If
     End Sub
@@ -390,7 +390,7 @@ Public Class Replacements
     End Sub
 
     Private Sub btnDeleteAll_Click(sender As Object, e As EventArgs) Handles btnDeleteAll.Click
-        If MsgBox("Are you sure you want to delete all of the replacements?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, Text) = MsgBoxResult.Yes Then
+        If ManagedMessageBox.Show("Are you sure you want to delete all of the replacements?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, Text) = MsgBoxResult.Yes Then
             ReplacementsListView.Items.Clear()
             boolChanged = True
         End If

@@ -71,6 +71,6 @@ Public Class DateFormatChooser
     End Sub
 
     Private Sub DateFormatChooser_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
-        If boolChanged AndAlso MsgBox("Preferences have changed, do you want to save them?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, Text) = MsgBoxResult.Yes Then BtnSave.PerformClick()
+        If boolChanged AndAlso ManagedMessageBox.Show("Preferences have changed, do you want to save them?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, Text) = MsgBoxResult.Yes Then BtnSave.PerformClick()
     End Sub
 End Class

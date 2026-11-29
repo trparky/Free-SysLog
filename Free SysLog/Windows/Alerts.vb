@@ -189,7 +189,7 @@ Public Class Alerts
     Private Sub BtnAdd_Click(sender As Object, e As EventArgs) Handles BtnAdd.Click
         If Not String.IsNullOrWhiteSpace(TxtLogText.Text) Then
             If ChkRegex.Checked AndAlso Not IsRegexPatternValid(TxtLogText.Text) Then
-                MsgBox("Invalid regex pattern detected.", MsgBoxStyle.Critical, Text)
+                ManagedMessageBox.Show("Invalid regex pattern detected.", MsgBoxStyle.Critical, Text)
                 Exit Sub
             End If
 
@@ -235,7 +235,7 @@ Public Class Alerts
                 Label4.Text = "Add Alert"
             Else
                 If SearchListView(TxtLogText.Text, AlertsListView.Items) Then
-                    MsgBox("An alert with the same log text already exists.", MsgBoxStyle.Critical, Text)
+                    ManagedMessageBox.Show("An alert with the same log text already exists.", MsgBoxStyle.Critical, Text)
                 Else
                     Dim AlertsListViewItem As New AlertsListViewItem(TxtLogText.Text) With {.StrLogText = TxtLogText.Text, .StrAlertText = TxtAlertText.Text}
 
@@ -286,7 +286,7 @@ Public Class Alerts
             ChkEnabled.Checked = True
             ChkLimited.Checked = True
         Else
-            MsgBox("You need to fill in the appropriate information to create an alert.", MsgBoxStyle.Critical, Text)
+            ManagedMessageBox.Show("You need to fill in the appropriate information to create an alert.", MsgBoxStyle.Critical, Text)
         End If
     End Sub
 
@@ -395,7 +395,7 @@ Public Class Alerts
 
     Private Sub BtnExport_Click(sender As Object, e As EventArgs) Handles BtnExport.Click
         If AlertsListView.Items.Count() = 0 Then
-            MsgBox("There's nothing to export.", MsgBoxStyle.Critical, Text)
+            ManagedMessageBox.Show("There's nothing to export.", MsgBoxStyle.Critical, Text)
             Exit Sub
         End If
 
@@ -425,7 +425,7 @@ Public Class Alerts
                     End If
                 End Using
             Else
-                MsgBox("Data exported successfully.", MsgBoxStyle.Information, SupportCode.ParentForm.Text)
+                ManagedMessageBox.Show("Data exported successfully.", MsgBoxStyle.Information, SupportCode.ParentForm.Text)
             End If
         End If
     End Sub
@@ -452,10 +452,10 @@ Public Class Alerts
                 My.Settings.alerts = tempAlerts
                 My.Settings.Save()
 
-                MsgBox("Data imported successfully.", MsgBoxStyle.Information, Text)
+                ManagedMessageBox.Show("Data imported successfully.", MsgBoxStyle.Information, Text)
                 boolChanged = True
             Catch ex As Newtonsoft.Json.JsonSerializationException
-                MsgBox("There was an error decoding the JSON data.", MsgBoxStyle.Critical, Text)
+                ManagedMessageBox.Show("There was an error decoding the JSON data.", MsgBoxStyle.Critical, Text)
             End Try
         End If
     End Sub
@@ -465,7 +465,7 @@ Public Class Alerts
     End Sub
 
     Private Sub BtnDeleteAll_Click(sender As Object, e As EventArgs) Handles BtnDeleteAll.Click
-        If MsgBox("Are you sure you want to delete all of the configured alerts?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, Text) = MsgBoxResult.Yes Then
+        If ManagedMessageBox.Show("Are you sure you want to delete all of the configured alerts?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, Text) = MsgBoxResult.Yes Then
             AlertsListView.Items.Clear()
             boolChanged = True
         End If

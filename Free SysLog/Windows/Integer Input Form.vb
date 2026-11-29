@@ -14,7 +14,7 @@
     Private Sub BtnSave_Click(sender As Object, e As EventArgs) Handles BtnSave.Click
         If Integer.TryParse(TxtSetting.Text, intResult) Then
             If intResult < intMin OrElse intResult > intMax Then
-                MsgBox($"Please enter a number between {intMin} and {intMax}.", MsgBoxStyle.Critical, Text)
+                ManagedMessageBox.Show($"Please enter a number between {intMin} and {intMax}.", MsgBoxStyle.Critical, Text)
 
                 TxtSetting.SelectAll()
                 TxtSetting.Focus()
@@ -25,7 +25,7 @@
             DialogResult = DialogResult.OK
             Close()
         Else
-            MsgBox("Invalid user input!", MsgBoxStyle.Critical, Text)
+            ManagedMessageBox.Show("Invalid user input!", MsgBoxStyle.Critical, Text)
 
             TxtSetting.SelectAll()
             TxtSetting.Focus()
@@ -68,7 +68,7 @@
         ElseIf e.KeyData = Keys.Enter Then
             If Integer.TryParse(TxtSetting.Text, intResult) Then
                 If intResult < intMin OrElse intResult > intMax Then
-                    MsgBox($"Please enter a number between {intMin} and {intMax}.", MsgBoxStyle.Critical, Text)
+                    ManagedMessageBox.Show($"Please enter a number between {intMin} and {intMax}.", MsgBoxStyle.Critical, Text)
 
                     TxtSetting.SelectAll()
                     TxtSetting.Focus()
@@ -79,7 +79,7 @@
                 DialogResult = DialogResult.OK
                 Close()
             Else
-                MsgBox("Invalid user input!", MsgBoxStyle.Critical, Text)
+                ManagedMessageBox.Show("Invalid user input!", MsgBoxStyle.Critical, Text)
 
                 TxtSetting.SelectAll()
                 TxtSetting.Focus()

@@ -102,7 +102,7 @@ Public Class IgnoredWordsAndPhrases
     Private Sub BtnAdd_Click(sender As Object, e As EventArgs) Handles BtnAdd.Click
         If Not String.IsNullOrWhiteSpace(TxtIgnored.Text) Then
             If ChkRegex.Checked AndAlso Not IsRegexPatternValid(TxtIgnored.Text) Then
-                MsgBox("Invalid regex pattern detected.", MsgBoxStyle.Critical, Text)
+                ManagedMessageBox.Show("Invalid regex pattern detected.", MsgBoxStyle.Critical, Text)
                 Exit Sub
             End If
 
@@ -164,7 +164,7 @@ Public Class IgnoredWordsAndPhrases
                 boolCurrentlyEditing = False
             Else
                 If SearchListView(TxtIgnored.Text, IgnoredListView.Items) Then
-                    MsgBox("This ignored word or phrase already exists in the list.", MsgBoxStyle.Critical, Text)
+                    ManagedMessageBox.Show("This ignored word or phrase already exists in the list.", MsgBoxStyle.Critical, Text)
                 Else
                     Dim IgnoredListViewItem As New MyIgnoredListViewItem(TxtIgnored.Text)
 
@@ -567,7 +567,7 @@ Public Class IgnoredWordsAndPhrases
 
     Private Sub BtnExport_Click(sender As Object, e As EventArgs) Handles BtnExport.Click
         If IgnoredListView.Items.Count() = 0 Then
-            MsgBox("There's nothing to export.", MsgBoxStyle.Critical, Text)
+            ManagedMessageBox.Show("There's nothing to export.", MsgBoxStyle.Critical, Text)
             Exit Sub
         End If
 
@@ -597,7 +597,7 @@ Public Class IgnoredWordsAndPhrases
                     End If
                 End Using
             Else
-                MsgBox("Data exported successfully.", MsgBoxStyle.Information, SupportCode.ParentForm.Text)
+                ManagedMessageBox.Show("Data exported successfully.", MsgBoxStyle.Information, SupportCode.ParentForm.Text)
             End If
         End If
     End Sub
@@ -626,10 +626,10 @@ Public Class IgnoredWordsAndPhrases
                 My.Settings.ignored2 = tempIgnored
                 My.Settings.Save()
 
-                MsgBox("Data imported successfully, the window will now close.", MsgBoxStyle.Information, Text)
+                ManagedMessageBox.Show("Data imported successfully, the window will now close.", MsgBoxStyle.Information, Text)
                 boolChanged = True
             Catch ex As Newtonsoft.Json.JsonSerializationException
-                MsgBox("There was an error decoding the JSON data.", MsgBoxStyle.Critical, Text)
+                ManagedMessageBox.Show("There was an error decoding the JSON data.", MsgBoxStyle.Critical, Text)
             Finally
                 UpdateRuleLabels()
                 boolCurrentlyEditing = False
@@ -659,7 +659,7 @@ Public Class IgnoredWordsAndPhrases
     End Sub
 
     Private Sub btnDeleteAll_Click(sender As Object, e As EventArgs) Handles btnDeleteAll.Click
-        If MsgBox("Are you sure you want to delete all of the ignored words and phrases?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, Text) = MsgBoxResult.Yes Then
+        If ManagedMessageBox.Show("Are you sure you want to delete all of the ignored words and phrases?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, Text) = MsgBoxResult.Yes Then
             IgnoredListView.Items.Clear()
             UpdateRuleLabels()
             boolChanged = True

@@ -634,7 +634,7 @@ Namespace SupportCode
                 Clipboard.SetDataObject(strTextToBeCopiedToClipboard, True, 5, 200)
                 Return True
             Catch ex As Exception
-                MsgBox("Unable to open Windows Clipboard to copy text to it.", MsgBoxStyle.Critical, strErrorMessageTitle)
+                ManagedMessageBox.Show("Unable to open Windows Clipboard to copy text to it.", MsgBoxStyle.Critical, strErrorMessageTitle)
                 Return False
             End Try
         End Function

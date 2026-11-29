@@ -286,7 +286,7 @@ Public Class Form1
             Dim intNumberOfCheckedLogs As Integer = Logs.Rows.Cast(Of DataGridViewRow).Where(Function(row As MyDataGridViewRow) row.Cells(colDelete.Index).Value).Count()
             Dim intNumberOfSelectedLogs As Integer = Logs.SelectedRows.Count
 
-            If intNumberOfCheckedLogs <> 0 And intNumberOfCheckedLogs <> 1 And intNumberOfSelectedLogs <> 0 And intNumberOfSelectedLogs <> 1 AndAlso intNumberOfCheckedLogs <> intNumberOfSelectedLogs AndAlso MsgBox("The checked logs does not match the selected logs, do you want to make the checked logs match the selected logs?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, Text) = MsgBoxResult.Yes Then
+            If intNumberOfCheckedLogs <> 0 And intNumberOfCheckedLogs <> 1 And intNumberOfSelectedLogs <> 0 And intNumberOfSelectedLogs <> 1 AndAlso intNumberOfCheckedLogs <> intNumberOfSelectedLogs AndAlso ManagedMessageBox.Show("The checked logs does not match the selected logs, do you want to make the checked logs match the selected logs?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, Text) = MsgBoxResult.Yes Then
                 For Each item As MyDataGridViewRow In Logs.SelectedRows
                     item.CheckRow()
                 Next
@@ -311,9 +311,9 @@ Public Class Form1
 
                 If choice = Confirm_Delete.UserChoice.NoDelete Then
                     If intNumberOfCheckedLogs > 0 Then
-                        MsgBox($"{If(intNumberOfCheckedLogs = 1, "Log", "Logs")} not deleted.", MsgBoxStyle.Information, Text)
+                        ManagedMessageBox.Show($"{If(intNumberOfCheckedLogs = 1, "Log", "Logs")} not deleted.", MsgBoxStyle.Information, Text)
                     Else
-                        MsgBox($"{If(intNumberOfSelectedLogs = 1, "Log", "Logs")} not deleted.", MsgBoxStyle.Information, Text)
+                        ManagedMessageBox.Show($"{If(intNumberOfSelectedLogs = 1, "Log", "Logs")} not deleted.", MsgBoxStyle.Information, Text)
                     End If
 
                     Exit Sub
@@ -413,8 +413,8 @@ Public Class Form1
     End Sub
 
     Private Sub BtnClearAllLogs_Click(sender As Object, e As EventArgs) Handles BtnClearAllLogs.Click
-        If MsgBox("Are you sure you want to clear the logs?", MsgBoxStyle.Question + MsgBoxStyle.YesNo + vbDefaultButton2, Text) = MsgBoxResult.Yes Then
-            If MsgBox("Do you want to make a backup of the logs before deleting them?", MsgBoxStyle.Question + MsgBoxStyle.YesNo + vbDefaultButton2, Text) = MsgBoxResult.Yes Then MakeLogBackup()
+        If ManagedMessageBox.Show("Are you sure you want to clear the logs?", MsgBoxStyle.Question + MsgBoxStyle.YesNo + vbDefaultButton2, Text) = MsgBoxResult.Yes Then
+            If ManagedMessageBox.Show("Do you want to make a backup of the logs before deleting them?", MsgBoxStyle.Question + MsgBoxStyle.YesNo + vbDefaultButton2, Text) = MsgBoxResult.Yes Then MakeLogBackup()
 
             Dim intOldCount As Integer = Logs.Rows.Count
             Logs.Rows.Clear()
@@ -496,7 +496,7 @@ Public Class Form1
 
     Private Sub BtnSearch_Click(sender As Object, e As EventArgs) Handles BtnSearch.Click
         If String.IsNullOrWhiteSpace(TxtSearchTerms.Text) Then
-            MsgBox("You must provide something to search for.", MsgBoxStyle.Critical, Text)
+            ManagedMessageBox.Show("You must provide something to search for.", MsgBoxStyle.Critical, Text)
             Exit Sub
         End If
 
@@ -555,7 +555,7 @@ Public Class Form1
                                                       searchResultsWindow.ChkColLogsAutoFill.Checked = My.Settings.colLogAutoFill
                                                       searchResultsWindow.ShowDialog(Me)
                                                   Else
-                                                      MsgBox($"Search terms not found.{vbCrLf}{vbCrLf}The search took {MyRoundingFunction(stopWatch.Elapsed.TotalMilliseconds / 1000, 2)} seconds.", MsgBoxStyle.Information, Text)
+                                                      ManagedMessageBox.Show($"Search terms not found.{vbCrLf}{vbCrLf}The search took {MyRoundingFunction(stopWatch.Elapsed.TotalMilliseconds / 1000, 2)} seconds.", MsgBoxStyle.Information, Text)
                                                   End If
 
                                                   BtnSearch.Enabled = True
@@ -616,7 +616,7 @@ Public Class Form1
     End Sub
 
     Private Sub ClearIgnoredLogsToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ClearIgnoredLogsToolStripMenuItem.Click
-        If MsgBox("Are you sure you want to clear the ignored logs stored in system memory?", MsgBoxStyle.Question + MsgBoxStyle.YesNo + vbDefaultButton2, Text) = MsgBoxResult.Yes Then
+        If ManagedMessageBox.Show("Are you sure you want to clear the ignored logs stored in system memory?", MsgBoxStyle.Question + MsgBoxStyle.YesNo + vbDefaultButton2, Text) = MsgBoxResult.Yes Then
             IgnoredLogs.Clear()
 
             GC.Collect()
@@ -682,7 +682,7 @@ Public Class Form1
                     Logs.Enabled = True
                     Logs.AllowUserToOrderColumns = True
 
-                    If MsgBox("Do you want to make a backup of the logs before deleting them?", MsgBoxStyle.Question + MsgBoxStyle.YesNo + vbDefaultButton2, Text) = MsgBoxResult.Yes Then MakeLogBackup()
+                    If ManagedMessageBox.Show("Do you want to make a backup of the logs before deleting them?", MsgBoxStyle.Question + MsgBoxStyle.YesNo + vbDefaultButton2, Text) = MsgBoxResult.Yes Then MakeLogBackup()
 
                     Logs.SuspendLayout()
                     Logs.Rows.Clear()
@@ -704,7 +704,7 @@ Public Class Form1
     End Sub
 
     Private Sub ZerooutIgnoredLogsCounterToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ZerooutIgnoredLogsCounterToolStripMenuItem.Click
-        If MsgBox("Are you sure you want to zero out the ignored logs counters?", MsgBoxStyle.Question + MsgBoxStyle.YesNo + vbDefaultButton2, Text) = MsgBoxResult.Yes Then
+        If ManagedMessageBox.Show("Are you sure you want to zero out the ignored logs counters?", MsgBoxStyle.Question + MsgBoxStyle.YesNo + vbDefaultButton2, Text) = MsgBoxResult.Yes Then
             IgnoredStats.Clear()
             longNumberOfIgnoredLogs = 0
             LblNumberOfIgnoredIncomingLogs.Text = $"Number of Ignored Incoming Logs: {longNumberOfIgnoredLogs:N0}"
@@ -714,7 +714,7 @@ Public Class Form1
                 WriteFileAtomically(strPathToIgnoredStatsFile, Newtonsoft.Json.JsonConvert.SerializeObject(IgnoredStats, Newtonsoft.Json.Formatting.Indented))
             End If
         Else
-            MsgBox("The ignored logs counters have not been zeroed out.", MsgBoxStyle.Information, Text)
+            ManagedMessageBox.Show("The ignored logs counters have not been zeroed out.", MsgBoxStyle.Information, Text)
         End If
     End Sub
 
@@ -736,9 +736,9 @@ Public Class Form1
 
     Private Sub AboutToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles AboutToolStripMenuItem.Click
 #If DEBUG Then
-        MsgBox($"Free SysLog.{vbCrLf}{vbCrLf}Version {checkForUpdates.versionString} (Debug Build){vbCrLf}{vbCrLf}Copyright Thomas Parkison © 2023-2030", MsgBoxStyle.Information, Text)
+        ManagedMessageBox.Show($"Free SysLog.{vbCrLf}{vbCrLf}Version {checkForUpdates.versionString} (Debug Build){vbCrLf}{vbCrLf}Copyright Thomas Parkison © 2023-2030", MsgBoxStyle.Information, Text)
 #Else
-        MsgBox($"Free SysLog.{vbCrLf}{vbCrLf}Version {checkForUpdates.versionString}{vbcrlf}{vbcrlf}Copyright Thomas Parkison © 2023-2030", MsgBoxStyle.Information, Text)
+        ManagedMessageBox.Show($"Free SysLog.{vbCrLf}{vbCrLf}Version {checkForUpdates.versionString}{vbcrlf}{vbcrlf}Copyright Thomas Parkison © 2023-2030", MsgBoxStyle.Information, Text)
 #End If
     End Sub
 
@@ -765,10 +765,10 @@ Public Class Form1
                             End If
                         End Using
                     Else
-                        MsgBox("Data exported successfully.", MsgBoxStyle.Information, Text)
+                        ManagedMessageBox.Show("Data exported successfully.", MsgBoxStyle.Information, Text)
                     End If
                 Catch ex As Exception
-                    MsgBox("There was an issue saving your exported settings To disk, export failed.", MsgBoxStyle.Critical, Text)
+                    ManagedMessageBox.Show("There was an issue saving your exported settings To disk, export failed.", MsgBoxStyle.Critical, Text)
                 End Try
             End If
         End Using
@@ -797,7 +797,7 @@ Public Class Form1
                 Catch ex As ApplicationException
                 End Try
 
-                MsgBox("Free SysLog will now close and restart itself for the imported settings to take effect.", MsgBoxStyle.Information, Text)
+                ManagedMessageBox.Show("Free SysLog will now close and restart itself for the imported settings to take effect.", MsgBoxStyle.Information, Text)
 
                 Dim myNewProcess As New Process() With {.StartInfo = New ProcessStartInfo(strEXEPath) With {.Arguments = "--wait"}}
                 myNewProcess.Start()
@@ -909,7 +909,7 @@ Public Class Form1
                 If allSelectedLogs.Length > 0 Then boolCopyToClipboardResults = CopyTextToWindowsClipboard(allSelectedLogs.ToString().Trim, Text)
             End If
 
-            If boolCopyToClipboardResults Then MsgBox("Data copied To clipboard.", MsgBoxStyle.Information, Text)
+            If boolCopyToClipboardResults Then ManagedMessageBox.Show("Data copied To clipboard.", MsgBoxStyle.Information, Text)
         End If
     End Sub
 
@@ -968,7 +968,7 @@ Public Class Form1
         End Using
 
         If choice = Confirm_Delete.UserChoice.NoDelete Then
-            MsgBox($"{If(intNumberOfLogsDeleted = 1, "Log", "Logs")} Not deleted.", MsgBoxStyle.Information, Text)
+            ManagedMessageBox.Show($"{If(intNumberOfLogsDeleted = 1, "Log", "Logs")} Not deleted.", MsgBoxStyle.Information, Text)
             Exit Sub
         ElseIf choice = Confirm_Delete.UserChoice.YesDeleteYesBackup Then
             MakeLogBackup()
@@ -1008,7 +1008,7 @@ Public Class Form1
     End Sub
 
     Private Sub StopServerStripMenuItem_Click(sender As Object, e As EventArgs) Handles StopServerStripMenuItem.Click
-        If StopServerStripMenuItem.Text = "Stop Server" AndAlso MsgBox("Are you sure you want to stop the server thread?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, Text) = MsgBoxResult.Yes Then
+        If StopServerStripMenuItem.Text = "Stop Server" AndAlso ManagedMessageBox.Show("Are you sure you want to stop the server thread?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, Text) = MsgBoxResult.Yes Then
             SendMessageToSysLogServer(strTerminate, My.Settings.sysLogPort)
             If My.Settings.EnableTCPServer Then SendMessageToTCPSysLogServer(strTerminate, My.Settings.sysLogPort)
             StopServerStripMenuItem.Text = "Start Server"
@@ -1036,7 +1036,7 @@ Public Class Form1
     End Sub
 
     Private Sub OpenWindowsExplorerToAppConfigFile_Click(sender As Object, e As EventArgs) Handles OpenWindowsExplorerToAppConfigFile.Click
-        MsgBox("Modifying the application XML configuration file by hand may cause the program to malfunction. Caution is advised.", MsgBoxStyle.Information, Text)
+        ManagedMessageBox.Show("Modifying the application XML configuration file by hand may cause the program to malfunction. Caution is advised.", MsgBoxStyle.Information, Text)
         SelectFileInWindowsExplorer(ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.PerUserRoamingAndLocal).FilePath)
     End Sub
 
@@ -1058,7 +1058,7 @@ Public Class Form1
 
                 If IntegerInputForm.DialogResult = DialogResult.OK Then
                     If IntegerInputForm.intResult < 1 Or IntegerInputForm.intResult > 65535 Then
-                        MsgBox("The port number must be in the range of 1 - 65535.", MsgBoxStyle.Critical, Text)
+                        ManagedMessageBox.Show("The port number must be in the range of 1 - 65535.", MsgBoxStyle.Critical, Text)
                     Else
                         If boolDoWeOwnTheMutex Then
                             SendMessageToSysLogServer(strTerminate, My.Settings.sysLogPort)
@@ -1079,12 +1079,12 @@ Public Class Form1
                         SelectLatestLogEntry()
                         UpdateLogCount()
 
-                        MsgBox("Done.", MsgBoxStyle.Information, Text)
+                        ManagedMessageBox.Show("Done.", MsgBoxStyle.Information, Text)
                     End If
                 End If
             End Using
         Else
-            MsgBox("This instance doesn't own the mutex lock for Free Syslog, thus this function is disabled.", MsgBoxStyle.Information, Text)
+            ManagedMessageBox.Show("This instance doesn't own the mutex lock for Free Syslog, thus this function is disabled.", MsgBoxStyle.Information, Text)
         End If
     End Sub
 
@@ -1102,7 +1102,7 @@ Public Class Form1
                 StartAutoSaveTask()
                 My.Settings.autoSaveMinutes = IntegerInputForm.intResult
 
-                MsgBox("Done.", MsgBoxStyle.Information, Text)
+                ManagedMessageBox.Show("Done.", MsgBoxStyle.Information, Text)
             End If
         End Using
     End Sub
@@ -1217,7 +1217,7 @@ Public Class Form1
 
             If IntegerInputForm.DialogResult = DialogResult.OK Then
                 If IntegerInputForm.intResult < 1 Or IntegerInputForm.intResult > 300 Then
-                    MsgBox("The time in seconds must be in the range of 1 - 300.", MsgBoxStyle.Critical, Text)
+                    ManagedMessageBox.Show("The time in seconds must be in the range of 1 - 300.", MsgBoxStyle.Critical, Text)
                 Else
                     Using taskService As New TaskScheduler.TaskService
                         Dim task As TaskScheduler.Task = Nothing
@@ -1235,7 +1235,7 @@ Public Class Form1
                     End Using
 
                     StartUpDelay.Text = $"        Startup Delay ({IntegerInputForm.intResult} {If(IntegerInputForm.intResult = 1, "Second", "Seconds")})"
-                    MsgBox("Done.", MsgBoxStyle.Information, Text)
+                    ManagedMessageBox.Show("Done.", MsgBoxStyle.Information, Text)
                 End If
             ElseIf IntegerInputForm.DialogResult = DialogResult.Cancel Then
                 Using taskService As New TaskScheduler.TaskService
@@ -1255,7 +1255,7 @@ Public Class Form1
 
                 StartUpDelay.Checked = False
                 StartUpDelay.Text = $"        Startup Delay"
-                MsgBox("Done.", MsgBoxStyle.Information, Text)
+                ManagedMessageBox.Show("Done.", MsgBoxStyle.Information, Text)
             End If
         End Using
     End Sub
@@ -1282,7 +1282,7 @@ Public Class Form1
         My.Settings.IPv6Support = IPv6Support.Checked
         My.Settings.Save()
 
-        If boolDoWeOwnTheMutex AndAlso boolServerRunning AndAlso MsgBox("Changing this setting will require a reset of the Syslog Client. Do you want to restart the Syslog Client now?", MsgBoxStyle.YesNo + MsgBoxStyle.Question, Text) = MsgBoxResult.Yes Then
+        If boolDoWeOwnTheMutex AndAlso boolServerRunning AndAlso ManagedMessageBox.Show("Changing this setting will require a reset of the Syslog Client. Do you want to restart the Syslog Client now?", MsgBoxStyle.YesNo + MsgBoxStyle.Question, Text) = MsgBoxResult.Yes Then
             Threading.ThreadPool.QueueUserWorkItem(Sub()
                                                        SendMessageToSysLogServer(strTerminate, My.Settings.sysLogPort)
                                                        If boolTCPServerRunning Then SendMessageToTCPSysLogServer(strTerminate, My.Settings.sysLogPort)
@@ -1340,14 +1340,14 @@ Public Class Form1
 
             If IntegerInputForm.DialogResult = DialogResult.OK Then
                 If IntegerInputForm.intResult < 30 Or IntegerInputForm.intResult > 240 Then
-                    MsgBox("The time in seconds must be in the range of 30 - 240.", MsgBoxStyle.Critical, Text)
+                    ManagedMessageBox.Show("The time in seconds must be in the range of 30 - 240.", MsgBoxStyle.Critical, Text)
                 Else
                     ConfigureTimeBetweenSameNotifications.Text = $"Configure Time Between Same Notifications ({IntegerInputForm.intResult} Seconds or {FormatSecondsToReadableTime(IntegerInputForm.intResult)})"
 
                     My.Settings.TimeBetweenSameNotifications = IntegerInputForm.intResult
                     My.Settings.Save()
 
-                    MsgBox("Done.", MsgBoxStyle.Information, Text)
+                    ManagedMessageBox.Show("Done.", MsgBoxStyle.Information, Text)
                 End If
             End If
         End Using
@@ -1386,7 +1386,7 @@ Public Class Form1
                     AlertsHistoryInstance.Show()
                 End If
             Else
-                MsgBox("There are no alerts to show in the Alerts History.", MsgBoxStyle.Information, Text)
+                ManagedMessageBox.Show("There are no alerts to show in the Alerts History.", MsgBoxStyle.Information, Text)
             End If
         End If
     End Sub
@@ -1419,7 +1419,7 @@ Public Class Form1
     Private Sub ClearNotificationLimits_Click(sender As Object, e As EventArgs) Handles ClearNotificationLimits.Click
         If NotificationLimiter.lastNotificationTime IsNot Nothing AndAlso NotificationLimiter.lastNotificationTime.Any() Then
             NotificationLimiter.lastNotificationTime.Clear()
-            MsgBox("Done.", MsgBoxStyle.Information, Text)
+            ManagedMessageBox.Show("Done.", MsgBoxStyle.Information, Text)
         End If
     End Sub
 
@@ -1521,7 +1521,7 @@ Public Class Form1
                                                       searchResultsWindow.ChkColLogsAutoFill.Checked = My.Settings.colLogAutoFill
                                                       searchResultsWindow.ShowDialog(Me)
                                                   Else
-                                                      MsgBox("No logs match the limit you set.", MsgBoxStyle.Information, Text)
+                                                      ManagedMessageBox.Show("No logs match the limit you set.", MsgBoxStyle.Information, Text)
                                                   End If
 
                                                   BtnSearch.Enabled = True
@@ -1541,7 +1541,7 @@ Public Class Form1
                 My.Settings.LimitNumberOfIgnoredLogs = IntegerInputForm.intResult
                 LimitNumberOfIgnoredLogs.Text = $"Limit Number of Ignored Logs ({My.Settings.LimitNumberOfIgnoredLogs:N0})"
 
-                MsgBox("Done.", MsgBoxStyle.Information, Text)
+                ManagedMessageBox.Show("Done.", MsgBoxStyle.Information, Text)
             End If
         End Using
     End Sub
@@ -1574,7 +1574,7 @@ Public Class Form1
                 If allSelectedLogs.Length > 0 Then boolCopyToClipboardResults = CopyTextToWindowsClipboard(allSelectedLogs.ToString().Trim, Text)
             End If
 
-            If boolCopyToClipboardResults Then MsgBox("Data copied to clipboard.", MsgBoxStyle.Information, Text)
+            If boolCopyToClipboardResults Then ManagedMessageBox.Show("Data copied to clipboard.", MsgBoxStyle.Information, Text)
         End If
     End Sub
 
@@ -1846,7 +1846,7 @@ Public Class Form1
             NumberOfIgnoredLogs = longNumberOfIgnoredLogs
             WriteFileAtomically(strPathToIgnoredStatsFile, Newtonsoft.Json.JsonConvert.SerializeObject(IgnoredStats, Newtonsoft.Json.Formatting.Indented))
         Catch ex As Exception
-            MsgBox("A critical error occurred while writing log data to disk. The old data had been saved to prevent data corruption and loss.", MsgBoxStyle.Critical, Text)
+            ManagedMessageBox.Show("A critical error occurred while writing log data to disk. The old data had been saved to prevent data corruption and loss.", MsgBoxStyle.Critical, Text)
             Process.GetCurrentProcess.Kill()
         End Try
 
@@ -1919,7 +1919,7 @@ Public Class Form1
 
             snapshotOfLogs.Clear()
 
-            If MsgBox("Do you want to make a backup of the logs before deleting them?", MsgBoxStyle.Question + MsgBoxStyle.YesNo + vbDefaultButton2, Text) = MsgBoxResult.Yes Then MakeLogBackup()
+            If ManagedMessageBox.Show("Do you want to make a backup of the logs before deleting them?", MsgBoxStyle.Question + MsgBoxStyle.YesNo + vbDefaultButton2, Text) = MsgBoxResult.Yes Then MakeLogBackup()
 
             Logs.Enabled = True
             Logs.AllowUserToOrderColumns = True
@@ -2448,7 +2448,7 @@ Public Class Form1
 
             Logs.Rows.Add(SyslogParser.MakeLocalDataGridRowEntry(strLogText, Logs))
 
-            MsgBox(strLogText, MsgBoxStyle.Critical + MsgBoxStyle.ApplicationModal, Text)
+            ManagedMessageBox.Show(strLogText, MsgBoxStyle.Critical + MsgBoxStyle.ApplicationModal, Text)
         End If
 
         Try

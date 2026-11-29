@@ -66,12 +66,12 @@ Namespace My
                     If IO.File.Exists(strPathToConfigBackupFile) Then
                         ' Attempt to load the settings from the backup file
                         If Not SaveAppSettings.LoadApplicationSettingsFromFile(strPathToConfigBackupFile, "Free Syslog") Then
-                            MsgBox("There was an error loading the previous configuration, the program will launch with a clean config.", MsgBoxStyle.Critical, "Error Loading Configuration")
+                            ManagedMessageBox.Show("There was an error loading the previous configuration, the program will launch with a clean config.", MsgBoxStyle.Critical, "Error Loading Configuration")
                         End If
                     End If
                 Catch ex As Exception
                     ' Log or show a message for any unexpected errors during file processing
-                    MsgBox($"An unexpected error occurred: {ex.Message}", MsgBoxStyle.Critical, "Error")
+                    ManagedMessageBox.Show($"An unexpected error occurred: {ex.Message}", MsgBoxStyle.Critical, "Error")
                 End Try
 
                 ' Mark as not the first run
