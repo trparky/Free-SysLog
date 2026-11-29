@@ -1,4 +1,3 @@
-﻿Imports Windows.UI.Xaml.Controls.Maps
 
 Public Class LogViewer
     Public strLogText, strRawLogText As String

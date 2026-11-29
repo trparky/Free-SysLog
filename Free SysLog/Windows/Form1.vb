@@ -7,7 +7,7 @@ Imports Microsoft.Win32
 Imports System.Text.RegularExpressions
 Imports System.Configuration
 Imports Free_SysLog.SupportCode
-Imports Microsoft.Toolkit.Uwp.Notifications
+Imports CommunityToolkit.WinUI.Notifications
 Imports Free_SysLog.SyslogTcpServer.SyslogTcpServer
 Imports Free_SysLog.ThreadSafetyLists
 
@@ -1069,7 +1069,7 @@ Public Class Form1
                         My.Settings.sysLogPort = IntegerInputForm.intResult
                         My.Settings.Save()
 
-                        If serverThread.IsAlive Then serverThread.Abort()
+                        If serverThread.IsAlive Then serverThread.Join(TimeSpan.FromSeconds(2))
 
                         serverThread = New Threading.Thread(AddressOf SysLogThread) With {.Name = "UDP Server Thread", .Priority = Threading.ThreadPriority.Normal}
                         serverThread.Start()

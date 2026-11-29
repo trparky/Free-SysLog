@@ -1,11 +1,10 @@
-﻿Imports System.ComponentModel
+Imports System.ComponentModel
 Imports System.IO
 Imports System.Text.RegularExpressions
 Imports System.Threading
 Imports System.Threading.Tasks
 Imports Free_SysLog.SupportCode
 Imports Free_SysLog.ThreadSafetyLists
-Imports Windows.UI.Xaml.Controls
 
 Public Class ViewLogBackups
     Public MyParentForm As Form1
