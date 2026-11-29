@@ -2,13 +2,13 @@
 
 Free SysLog is a Windows Forms application targeting .NET 10 on Windows 10 (version 2004) or later.
 
-1. Install the .NET 10 SDK and the .NET desktop development workload in Visual Studio 2022 or later.
+1. Install the .NET 10 SDK and the .NET desktop development workload in a Visual Studio version that supports .NET 10.
 2. Clone this repository.
 3. Build from the repository root:
 
 ```powershell
-dotnet restore '.\Free SysLog.sln'
-dotnet build '.\Free SysLog.sln' --configuration Release
+dotnet restore '.\Free SysLog.slnx'
+dotnet build '.\Free SysLog.slnx' --configuration Release
 ```
 
 The executable and its required image assets are written to `Free SysLog\bin\Release\net10.0-windows10.0.19041.0\`.
