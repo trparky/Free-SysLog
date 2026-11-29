@@ -10,6 +10,8 @@ Namespace DataHandling
             If saveFileDialog.ShowDialog() = DialogResult.OK Then
                 Dim fileInfo As New FileInfo(saveFileDialog.FileName)
 
+                If fileInfo.Extension.Equals(".txt") AndAlso MsgBox($"Exporting log data to a simple text file results in only the log itself, no extra data.{vbCrLf}{vbCrLf}Are you sure you want to export the data to a text file?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Export to Text File?") = MsgBoxResult.No Then Exit Sub
+
                 Dim collectionOfSavedData As New List(Of SavedData)
                 Dim myItem As MyDataGridViewRow
                 Dim csvStringBuilder As New StringBuilder
@@ -81,6 +83,8 @@ Namespace DataHandling
 
             If saveFileDialog.ShowDialog() = DialogResult.OK Then
                 Dim fileInfo As New FileInfo(saveFileDialog.FileName)
+
+                If fileInfo.Extension.Equals(".txt") AndAlso MsgBox($"Exporting log data to a simple text file results in only the log itself, no extra data.{vbCrLf}{vbCrLf}Are you sure you want to export the data to a text file?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Export to Text File?") = MsgBoxResult.No Then Exit Sub
 
                 Dim collectionOfSavedData As New List(Of SavedData)
                 Dim myItem As MyDataGridViewRow
