@@ -31,7 +31,6 @@
     <Reference Include="Cyotek.Windows.Forms.ColorPicker">
       <HintPath>../Cyotek.Windows.Forms.ColorPicker.dll</HintPath>
     </Reference>
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.0" />
     <PackageReference Include="CrashReporter.NET.Official" Version="1.6.0" />
     <PackageReference Include="CommunityToolkit.WinUI.Notifications" Version="7.1.2" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
