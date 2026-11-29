@@ -1,7 +1,14 @@
-﻿Public Class CloseFreeSysLogDialog
+﻿Imports System.Drawing.Imaging.Effects
+
+Public Class CloseFreeSysLogDialog
     Public Property MyParentForm As Form1
 
     Private Sub Close_Free_SysLog_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        If Application.SystemColorMode = SystemColorMode.Dark Then
+            Panel1.BackColor = Color.Black
+            Label1.ForeColor = Color.White
+        End If
+
         Media.SystemSounds.Asterisk.Play()
         PictureBox1.Image = SystemIcons.Question.ToBitmap()
         ChkConfirmClose.Checked = My.Settings.boolConfirmClose

@@ -229,6 +229,7 @@ Public Class IgnoredLogsAndSearchResults
             Threading.ThreadPool.QueueUserWorkItem(Sub() LoadData(strFileToLoad))
         End If
 
+        Logs.EnableHeadersVisualStyles = False
         boolDoneLoading = True
     End Sub
 

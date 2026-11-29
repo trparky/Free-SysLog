@@ -12,6 +12,11 @@
     End Sub
 
     Private Sub OpenExplorer_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        If Application.SystemColorMode = SystemColorMode.Dark Then
+            Panel1.BackColor = Color.Black
+            Label1.ForeColor = Color.White
+        End If
+
         Media.SystemSounds.Asterisk.Play()
         PictureBox1.Image = SystemIcons.Question.ToBitmap()
         ChkAskEveryTime.Checked = My.Settings.AskOpenExplorer

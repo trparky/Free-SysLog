@@ -5,6 +5,7 @@ Imports System.Threading
 Imports System.Threading.Tasks
 Imports Free_SysLog.SupportCode
 Imports Free_SysLog.ThreadSafetyLists
+Imports Microsoft.VisualBasic.Logging
 
 Public Class ViewLogBackups
     Public MyParentForm As Form1
@@ -260,6 +261,7 @@ Public Class ViewLogBackups
         Size = My.Settings.ViewLogBackupsSize
         CenterFormOverParent(MyParentForm, Me)
         ThreadPool.QueueUserWorkItem(Sub() LoadFileList(-1))
+        FileList.EnableHeadersVisualStyles = False
         boolDoneLoading = True
     End Sub
 

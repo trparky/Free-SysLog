@@ -203,6 +203,7 @@ Public Class Form1
         ColIPAddress.HeaderCell.Style.Padding = New Padding(0, 0, 2, 0)
 
         Logs.DefaultCellStyle.Padding = New Padding(0, 20, 0, 20) ' Left, Top, Right, Bottom
+        Logs.EnableHeadersVisualStyles = False
 
         ColTime.HeaderCell.SortGlyphDirection = SortOrder.Ascending
         Icon = Icon.ExtractAssociatedIcon(strEXEPath)
@@ -1708,7 +1709,7 @@ Public Class Form1
                            SelectLatestLogEntry()
                            UpdateLogCount()
                        Else
-                           MsgBox(strLogText, MsgBoxStyle.Critical + MsgBoxStyle.ApplicationModal, Text)
+                           ManagedMessageBox.Show(strLogText, MsgBoxStyle.Critical + MsgBoxStyle.ApplicationModal, Text)
                        End If
                    End Sub)
         End Try
