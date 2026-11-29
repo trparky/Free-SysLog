@@ -5,10 +5,12 @@ Imports Free_SysLog.SupportCode
 Namespace DataHandling
     Public Module DataHandling
         Public Sub ExportSelectedLogs(selectedRows As DataGridViewSelectedRowCollection)
-            Dim saveFileDialog As New SaveFileDialog With {.Title = "Export Data...", .Filter = "CSV (Comma Separated Value)|*.csv|JSON File|*.json|XML File|*.xml"}
+            Dim saveFileDialog As New SaveFileDialog With {.Title = "Export Data...", .Filter = "CSV (Comma Separated Value)|*.csv|JSON File|*.json|XML File|*.xml|Text File|*.txt"}
 
             If saveFileDialog.ShowDialog() = DialogResult.OK Then
                 Dim fileInfo As New FileInfo(saveFileDialog.FileName)
+
+                If fileInfo.Extension.Equals(".txt") AndAlso MsgBox($"Exporting log data to a simple text file results in only the log itself, no extra data.{vbCrLf}{vbCrLf}Are you sure you want to export the data to a text file?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Export to Text File?") = MsgBoxResult.No Then Exit Sub
 
                 Dim collectionOfSavedData As New List(Of SavedData)
                 Dim myItem As MyDataGridViewRow
@@ -35,20 +37,10 @@ Namespace DataHandling
                             strAlerted = If(myItem.BoolAlerted, "Yes", "No")
 
                             csvStringBuilder.AppendLine($"{strTime},{strServerTime},{strLogType},{strSourceIP},{strHostname},{strRemoteProcess},{strLogText},{strAlerted},{strRawLog},{strAlertText}")
+                        ElseIf fileInfo.Extension.Equals(".txt", StringComparison.OrdinalIgnoreCase) Then
+                            csvStringBuilder.AppendLine(myItem.RawLogData)
                         Else
-                            collectionOfSavedData.Add(New SavedData With {
-                                                    .time = myItem.Cells(ColumnIndex_ComputedTime).Value,
-                                                    .ServerDate = myItem.ServerDate,
-                                                    .logType = myItem.Cells(ColumnIndex_LogType).Value,
-                                                    .ip = myItem.Cells(ColumnIndex_IPAddress).Value,
-                                                    .hostname = myItem.Cells(ColumnIndex_Hostname).Value,
-                                                    .appName = myItem.Cells(ColumnIndex_RemoteProcess).Value,
-                                                    .log = myItem.Cells(ColumnIndex_LogText).Value,
-                                                    .DateObject = myItem.DateObject,
-                                                    .BoolAlerted = myItem.BoolAlerted,
-                                                    .rawLogData = myItem.RawLogData,
-                                                    .alertText = myItem.AlertText
-                                                  })
+                            collectionOfSavedData.Add(myItem.ToSavedDataClass())
                         End If
                     End If
                 Next
@@ -62,6 +54,8 @@ Namespace DataHandling
                 ElseIf fileInfo.Extension.Equals(".json", StringComparison.OrdinalIgnoreCase) Then
                     WriteFileAtomically(saveFileDialog.FileName, Newtonsoft.Json.JsonConvert.SerializeObject(collectionOfSavedData, Newtonsoft.Json.Formatting.Indented))
                 ElseIf fileInfo.Extension.Equals(".csv", StringComparison.OrdinalIgnoreCase) Then
+                    WriteFileAtomically(saveFileDialog.FileName, csvStringBuilder.ToString.Trim)
+                ElseIf fileInfo.Extension.Equals(".txt", StringComparison.OrdinalIgnoreCase) Then
                     WriteFileAtomically(saveFileDialog.FileName, csvStringBuilder.ToString.Trim)
                 End If
 
@@ -85,10 +79,12 @@ Namespace DataHandling
         End Sub
 
         Public Sub ExportAllLogs(rows As DataGridViewRowCollection)
-            Dim saveFileDialog As New SaveFileDialog With {.Title = "Export Data...", .Filter = "CSV (Comma Separated Value)|*.csv|JSON File|*.json|XML File|*.xml"}
+            Dim saveFileDialog As New SaveFileDialog With {.Title = "Export Data...", .Filter = "CSV (Comma Separated Value)|*.csv|JSON File|*.json|XML File|*.xml|Text File|*.txt"}
 
             If saveFileDialog.ShowDialog() = DialogResult.OK Then
                 Dim fileInfo As New FileInfo(saveFileDialog.FileName)
+
+                If fileInfo.Extension.Equals(".txt") AndAlso MsgBox($"Exporting log data to a simple text file results in only the log itself, no extra data.{vbCrLf}{vbCrLf}Are you sure you want to export the data to a text file?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Export to Text File?") = MsgBoxResult.No Then Exit Sub
 
                 Dim collectionOfSavedData As New List(Of SavedData)
                 Dim myItem As MyDataGridViewRow
@@ -115,20 +111,10 @@ Namespace DataHandling
                             strAlerted = If(myItem.BoolAlerted, "Yes", "No")
 
                             csvStringBuilder.AppendLine($"{strTime},{strServerTime},{strLogType},{strSourceIP},{strHostname},{strRemoteProcess},{strLogText},{strAlerted},{strRawLog},{strAlertText}")
+                        ElseIf fileInfo.Extension.Equals(".txt", StringComparison.OrdinalIgnoreCase) Then
+                            csvStringBuilder.AppendLine(myItem.RawLogData)
                         Else
-                            collectionOfSavedData.Add(New SavedData With {
-                                                   .time = myItem.Cells(ColumnIndex_ComputedTime).Value,
-                                                   .ServerDate = myItem.ServerDate,
-                                                   .logType = myItem.Cells(ColumnIndex_LogType).Value,
-                                                   .ip = myItem.Cells(ColumnIndex_IPAddress).Value,
-                                                   .hostname = myItem.Cells(ColumnIndex_Hostname).Value,
-                                                   .appName = myItem.Cells(ColumnIndex_RemoteProcess).Value,
-                                                   .log = myItem.Cells(ColumnIndex_LogText).Value,
-                                                   .DateObject = myItem.DateObject,
-                                                   .BoolAlerted = myItem.BoolAlerted,
-                                                   .rawLogData = myItem.RawLogData,
-                                                   .alertText = myItem.AlertText
-                                                  })
+                            collectionOfSavedData.Add(myItem.ToSavedDataClass())
                         End If
                     End If
                 Next
@@ -142,6 +128,8 @@ Namespace DataHandling
                 ElseIf fileInfo.Extension.Equals(".json", StringComparison.OrdinalIgnoreCase) Then
                     WriteFileAtomically(saveFileDialog.FileName, Newtonsoft.Json.JsonConvert.SerializeObject(collectionOfSavedData, Newtonsoft.Json.Formatting.Indented))
                 ElseIf fileInfo.Extension.Equals(".csv", StringComparison.OrdinalIgnoreCase) Then
+                    WriteFileAtomically(saveFileDialog.FileName, csvStringBuilder.ToString.Trim)
+                ElseIf fileInfo.Extension.Equals(".txt", StringComparison.OrdinalIgnoreCase) Then
                     WriteFileAtomically(saveFileDialog.FileName, csvStringBuilder.ToString.Trim)
                 End If
 

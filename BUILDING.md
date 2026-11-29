@@ -1,45 +1,22 @@
-## Building from Source
+## Building from source
 
-### Prerequisites
-Install dependencies using winget:
+Free SysLog is a Windows Forms application targeting .NET 10 on Windows 10 (version 2004) or later.
+
+1. Install the .NET 10 SDK and the .NET desktop development workload in Visual Studio 2022 or later.
+2. Clone this repository.
+3. Build from the repository root:
+
 ```powershell
-winget install -e --id Git.Git
-winget install -e --id Microsoft.NuGet
-winget install -e --id Microsoft.VisualStudio.2022.BuildTools --override "--quiet --wait --add Microsoft.VisualStudio.Workload.MSBuildTools --add Microsoft.VisualStudio.Workload.NetDesktopBuildTools --includeRecommended"
-winget install -e --id Microsoft.DotNet.Framework.DeveloperPack_4 --version 4.8.1
+dotnet restore '.\Free SysLog.sln'
+dotnet build '.\Free SysLog.sln' --configuration Release
 ```
 
-### Clone the Repository
+The executable and its required image assets are written to `Free SysLog\bin\Release\net10.0-windows10.0.19041.0\`.
+
+To make a Windows x64 deployment folder:
+
 ```powershell
-git clone https://github.com/trparky/Free-SysLog.git
-cd .\Free-SysLog\
+dotnet publish '.\Free SysLog\Free SysLog.vbproj' --configuration Release --runtime win-x64 --self-contained true --output '.\publish'
 ```
 
-### Switch to Dev Branch (Optional, use only if you want to use potentially unstable and untested code)
-```powershell
-git switch dev
-```
-
-### Restore Required Packages
-```powershell
-nuget restore ".\Free SysLog.sln"
-```
-
-### Compile Time
-```powershell
-& "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe" ".\Free SysLog.sln" /t:Rebuild /p:Configuration=Debug
-& "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe" ".\Free SysLog.sln" /t:Rebuild /p:Configuration=Release
-```
-
-### Copy Images
-```powershell
-Copy-Item -Path '.\Free SysLog\Resources\error.png' -Destination '.\Free SysLog\bin\Release\'
-Copy-Item -Path '.\Free SysLog\Resources\info.png' -Destination '.\Free SysLog\bin\Release\'
-Copy-Item -Path '.\Free SysLog\Resources\warning.png' -Destination '.\Free SysLog\bin\Release\'
-Copy-Item -Path '.\Free SysLog\Resources\error.png' -Destination '.\Free SysLog\bin\Debug\'
-Copy-Item -Path '.\Free SysLog\Resources\info.png' -Destination '.\Free SysLog\bin\Debug\'
-Copy-Item -Path '.\Free SysLog\Resources\warning.png' -Destination '.\Free SysLog\bin\Debug\'
-```
-
-### Final Notes
-The compiled program is located in the Bin folder. There are two versions, Debug and Release. If running in a production environment, run the Release build.
+The application still uses the bundled Cyotek color picker assembly. The CrashReporter.NET package is a .NET Framework package and may require further work for full runtime compatibility on .NET 10. Test notification, crash reporting, and scheduled task flows on Windows before releasing.

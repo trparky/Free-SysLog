@@ -4,7 +4,7 @@ Imports System.Net.NetworkInformation
 Imports System.Net.Sockets
 Imports System.Text
 Imports System.Text.RegularExpressions
-Imports Microsoft.Toolkit.Uwp.Notifications
+Imports CommunityToolkit.WinUI.Notifications
 Imports System.Runtime.InteropServices
 Imports System.IO
 
