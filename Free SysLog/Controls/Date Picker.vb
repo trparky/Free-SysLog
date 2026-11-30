@@ -20,12 +20,12 @@
 
         _startLabel = New Label() With {
             .AutoSize = True,
-            .Location = New Point(0, _calendar.Bottom + 8)
+            .Location = New Point(0, _calendar.Bottom + 10)
         }
 
         _endLabel = New Label() With {
             .AutoSize = True,
-            .Location = New Point(0, _calendar.Bottom + 28)
+            .Location = New Point(0, _calendar.Bottom + 30)
         }
 
         Controls.Add(_calendar)
@@ -34,7 +34,7 @@
 
         Size = New Size(
             _calendar.Width,
-            _calendar.Bottom + 55
+            _endLabel.Bottom + 5
         )
 
         AddHandler _calendar.DateChanged, AddressOf Calendar_DateChanged

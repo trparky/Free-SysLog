@@ -28,58 +28,63 @@ Partial Class frmCalendar
         Me.DateRangeCalendar = New Free_SysLog.DateRangeCalendar()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.SuspendLayout()
-        '
+        ' 
         'btnOK
-        '
-        Me.btnOK.Location = New System.Drawing.Point(3, 3)
+        ' 
+        Me.btnOK.Location = New System.Drawing.Point(4, 3)
+        Me.btnOK.Margin = New System.Windows.Forms.Padding(4, 3, 4, 3)
         Me.btnOK.Name = "btnOK"
-        Me.btnOK.Size = New System.Drawing.Size(109, 23)
+        Me.btnOK.Size = New System.Drawing.Size(109, 27)
         Me.btnOK.TabIndex = 5
         Me.btnOK.Text = "OK"
         Me.btnOK.UseVisualStyleBackColor = True
-        '
-        'TableLayoutPanel1
-        '
+        ' 
+        ' TableLayoutPanel1
+        ' 
         Me.TableLayoutPanel1.ColumnCount = 2
-        Me.TableLayoutPanel1.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
-        Me.TableLayoutPanel1.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
+        Me.TableLayoutPanel1.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50.0F))
+        Me.TableLayoutPanel1.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50.0F))
         Me.TableLayoutPanel1.Controls.Add(Me.btnCancel, 1, 0)
         Me.TableLayoutPanel1.Controls.Add(Me.btnOK, 0, 0)
-        Me.TableLayoutPanel1.Location = New System.Drawing.Point(12, 200)
+        Me.TableLayoutPanel1.Location = New System.Drawing.Point(14, 222)
+        Me.TableLayoutPanel1.Margin = New System.Windows.Forms.Padding(4, 3, 4, 3)
         Me.TableLayoutPanel1.Name = "TableLayoutPanel1"
         Me.TableLayoutPanel1.RowCount = 1
-        Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
-        Me.TableLayoutPanel1.Size = New System.Drawing.Size(231, 31)
+        Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50.0F))
+        Me.TableLayoutPanel1.Size = New System.Drawing.Size(235, 36)
         Me.TableLayoutPanel1.TabIndex = 6
-        '
-        'btnCancel
-        '
-        Me.btnCancel.Location = New System.Drawing.Point(118, 3)
+        ' 
+        ' btnCancel
+        ' 
+        Me.btnCancel.Location = New System.Drawing.Point(121, 3)
+        Me.btnCancel.Margin = New System.Windows.Forms.Padding(4, 3, 4, 3)
         Me.btnCancel.Name = "btnCancel"
-        Me.btnCancel.Size = New System.Drawing.Size(110, 23)
+        Me.btnCancel.Size = New System.Drawing.Size(110, 27)
         Me.btnCancel.TabIndex = 6
         Me.btnCancel.Text = "Cancel"
         Me.btnCancel.UseVisualStyleBackColor = True
-        '
-        'DateRangeCalendar
-        '
+        ' 
+        ' DateRangeCalendar
+        ' 
         Me.DateRangeCalendar.EndDate = New Date(2026, 10, 22, 0, 0, 0, 0)
-        Me.DateRangeCalendar.Location = New System.Drawing.Point(15, 1)
+        Me.DateRangeCalendar.Location = New Point(14, 12)
+        Me.DateRangeCalendar.Margin = New System.Windows.Forms.Padding(4, 3, 4, 3)
         Me.DateRangeCalendar.MaxDate = New Date(9998, 12, 31, 0, 0, 0, 0)
         Me.DateRangeCalendar.MinDate = New Date(1753, 1, 1, 0, 0, 0, 0)
         Me.DateRangeCalendar.Name = "DateRangeCalendar"
-        Me.DateRangeCalendar.Size = New System.Drawing.Size(228, 207)
+        Me.DateRangeCalendar.Size = New System.Drawing.Size(235, 204)
         Me.DateRangeCalendar.StartDate = New Date(2026, 10, 22, 0, 0, 0, 0)
         Me.DateRangeCalendar.TabIndex = 7
-        '
+        ' 
         'frmCalendar
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        ' 
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0F, 15.0F)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(253, 237)
+        Me.ClientSize = New System.Drawing.Size(255, 267)
         Me.Controls.Add(Me.TableLayoutPanel1)
         Me.Controls.Add(Me.DateRangeCalendar)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
+        Me.Margin = New System.Windows.Forms.Padding(4, 3, 4, 3)
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "frmCalendar"
