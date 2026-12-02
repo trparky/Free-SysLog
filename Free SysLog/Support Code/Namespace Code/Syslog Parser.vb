@@ -292,7 +292,7 @@ Namespace SyslogParser
                     Dim matches As String() = strRawLogText.Split(vbCrLf)
 
                     ' Check to see if we have anything to work with before we go into the loop.
-                    If matches.Any() Then
+                    If matches.Length <> 0 Then
                         ' Now work with each syslog entry.
                         For Each strMatch As String In matches
                             If Not String.IsNullOrWhiteSpace(strMatch) Then
