@@ -2014,7 +2014,7 @@ Public Class Form1
         StartAutoSaveTask()
     End Sub
 
-    Public Sub ShowSingleInstanceWindow(Of T As {Form, New})(ByRef instance As T, ownerIcon As Icon)
+    Public Shared Sub ShowSingleInstanceWindow(Of T As {Form, New})(ByRef instance As T, ownerIcon As Icon)
         If instance IsNot Nothing AndAlso Not instance.IsDisposed Then
             instance.WindowState = FormWindowState.Normal
             instance.BringToFront()
@@ -2025,7 +2025,7 @@ Public Class Form1
         End If
     End Sub
 
-    Public Sub ShowSingleInstanceWindow(Of T As Form)(ByRef instance As T, createForm As Func(Of T))
+    Public Shared Sub ShowSingleInstanceWindow(Of T As Form)(ByRef instance As T, createForm As Func(Of T))
         If instance IsNot Nothing AndAlso Not instance.IsDisposed Then
             instance.WindowState = FormWindowState.Normal
             instance.BringToFront()
