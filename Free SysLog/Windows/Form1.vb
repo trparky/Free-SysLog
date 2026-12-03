@@ -519,7 +519,7 @@ Public Class Form1
 
         AddHandler worker.DoWork, Sub()
                                       Dim regExOptions As RegexOptions = If(boolIsCaseInsensitiveSearch, RegexOptions.Compiled + RegexOptions.IgnoreCase, RegexOptions.Compiled)
-                                      Dim regexCompiledObject As Regex = New Regex(strSearchTerms, regExOptions)
+                                      Dim regexCompiledObject As New Regex(strSearchTerms, regExOptions)
 
                                       For Each item As MyDataGridViewRow In snapshotOfLogs
                                           If item IsNot Nothing Then
