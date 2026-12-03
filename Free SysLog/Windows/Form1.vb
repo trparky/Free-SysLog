@@ -1416,7 +1416,7 @@ Public Class Form1
     End Sub
 
     Private Sub ClearNotificationLimits_Click(sender As Object, e As EventArgs) Handles ClearNotificationLimits.Click
-        If NotificationLimiter.lastNotificationTime IsNot Nothing AndAlso NotificationLimiter.lastNotificationTime.Any() Then
+        If NotificationLimiter.lastNotificationTime IsNot Nothing AndAlso Not NotificationLimiter.lastNotificationTime.IsEmpty Then
             NotificationLimiter.lastNotificationTime.Clear()
             MsgBox("Done.", MsgBoxStyle.Information, Text)
         End If
