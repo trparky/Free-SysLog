@@ -170,10 +170,10 @@ Namespace SyslogParser
 
             Dim parsedDate As Date
             Dim userCulture As Globalization.CultureInfo = Globalization.CultureInfo.CurrentCulture
-            Dim isEuropeanDateFormat As Boolean = userCulture.DateTimeFormat.ShortDatePattern.StartsWith("d")
+            Dim isEuropeanDateFormat As Boolean = userCulture.DateTimeFormat.ShortDatePattern.StartsWith("d"c)
 
             Try
-                If timestamp.EndsWith("Z") Then
+                If timestamp.EndsWith("Z"c) Then
                     ' RFC 3339/ISO 8601 format with UTC timezone and optional milliseconds
                     parsedDate = ParseUtcTimestamp(timestamp)
                 ElseIf HasTimezoneOffset(timestamp) Then
@@ -182,7 +182,7 @@ Namespace SyslogParser
                 ElseIf timestamp.Length >= 15 AndAlso Char.IsLetter(timestamp(0)) Then
                     ' "MMM dd HH:mm:ss" format (like "Sep  4 22:39:12")
                     parsedDate = ParseSyslogTimestamp(timestamp)
-                ElseIf timestamp.Contains("/") Then
+                ElseIf timestamp.Contains("/"c) Then
                     ' Slash-delimited format with optional AM/PM
                     parsedDate = ParseSlashTimestamp(timestamp, isEuropeanDateFormat)
                 Else
@@ -208,17 +208,17 @@ Namespace SyslogParser
             Dim workingTimestamp As String = timestamp
 
             ' Handle timestamp with extra colon before milliseconds (e.g., "yyyy-MM-ddTHH:mm:ss:fffZ")
-            If workingTimestamp.Contains(":") AndAlso workingTimestamp.Count(Function(c) c = ":") = 3 Then
-                workingTimestamp = workingTimestamp.Remove(workingTimestamp.LastIndexOf(":"), 1).Insert(workingTimestamp.LastIndexOf(":"), ".")
+            If workingTimestamp.Contains(":"c) AndAlso workingTimestamp.Count(Function(c) c = ":"c) = 3 Then
+                workingTimestamp = workingTimestamp.Remove(workingTimestamp.LastIndexOf(":"c), 1).Insert(workingTimestamp.LastIndexOf(":"c), ".")
             End If
 
-            Dim format As String = If(workingTimestamp.Contains("."), "yyyy-MM-ddTHH:mm:ss.fffZ", "yyyy-MM-ddTHH:mm:ssZ")
+            Dim format As String = If(workingTimestamp.Contains("."c), "yyyy-MM-ddTHH:mm:ss.fffZ", "yyyy-MM-ddTHH:mm:ssZ")
             Return Date.ParseExact(workingTimestamp, format, Globalization.CultureInfo.InvariantCulture, Globalization.DateTimeStyles.AdjustToUniversal)
         End Function
 
         ''' <summary>Parses timestamp with timezone offset.</summary>
         Private Function ParseTimestampWithOffset(timestamp As String) As Date
-            Dim format As String = If(timestamp.Contains("."), "yyyy-MM-ddTHH:mm:ss.fffzzz", "yyyy-MM-ddTHH:mm:sszzz")
+            Dim format As String = If(timestamp.Contains("."c), "yyyy-MM-ddTHH:mm:ss.fffzzz", "yyyy-MM-ddTHH:mm:sszzz")
             Dim parsedDateOffset As DateTimeOffset = DateTimeOffset.ParseExact(timestamp, format, Globalization.CultureInfo.InvariantCulture)
             Return parsedDateOffset.DateTime
         End Function
@@ -292,7 +292,7 @@ Namespace SyslogParser
                     Dim matches As String() = strRawLogText.Split(vbCrLf)
 
                     ' Check to see if we have anything to work with before we go into the loop.
-                    If matches.Any() Then
+                    If matches.Length <> 0 Then
                         ' Now work with each syslog entry.
                         For Each strMatch As String In matches
                             If Not String.IsNullOrWhiteSpace(strMatch) Then

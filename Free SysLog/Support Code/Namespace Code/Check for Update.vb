@@ -55,7 +55,7 @@ Namespace checkForUpdates
         ''' <summary>This parses the XML updata data and determines if an update is needed.</summary>
         ''' <param name="xmlData">The XML data from the web site.</param>
         ''' <returns>A Boolean value indicating if the program has been updated or not.</returns>
-        Private Function ProcessUpdateXMLData(xmlData As String, ByRef remoteVersion As String, ByRef remoteBuild As String) As ProcessUpdateXMLResponse
+        Private Shared Function ProcessUpdateXMLData(xmlData As String, ByRef remoteVersion As String, ByRef remoteBuild As String) As ProcessUpdateXMLResponse
             If String.IsNullOrWhiteSpace(xmlData) Then Return ProcessUpdateXMLResponse.noData ' The XML data is empty or null, so we return a noData value.
 
             Try
@@ -93,9 +93,9 @@ Namespace checkForUpdates
             Return ProcessUpdateXMLResponse.noUpdateNeeded
         End Function
 
-        Private Function CanWriteToFolder(folderPath As String) As Boolean
+        Private Shared Function CanWriteToFolder(folderPath As String) As Boolean
             ' We make sure we get valid folder path by taking off the leading slash.
-            If folderPath.EndsWith("\") Then folderPath = folderPath.Substring(0, folderPath.Length - 1)
+            If folderPath.EndsWith("\"c) Then folderPath = folderPath.Substring(0, folderPath.Length - 1)
             If String.IsNullOrEmpty(folderPath) OrElse Not Directory.Exists(folderPath) Then Return False
 
             Try
@@ -120,8 +120,8 @@ Namespace checkForUpdates
         End Function
 
         Private Shared Function SHA256ChecksumStream(ByRef stream As Stream) As String
-            Using SHA256Engine As New Security.Cryptography.SHA256CryptoServiceProvider
-                Return BitConverter.ToString(SHA256Engine.ComputeHash(stream)).ToLower().Replace("-", "").Trim
+            Using SHA256Engine As Security.Cryptography.SHA256 = Security.Cryptography.SHA256.Create()
+                Return Convert.ToHexStringLower(SHA256Engine.ComputeHash(stream))
             End Using
         End Function
 
