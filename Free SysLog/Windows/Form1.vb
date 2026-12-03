@@ -547,7 +547,7 @@ Public Class Form1
         AddHandler worker.RunWorkerCompleted, Sub()
                                                   snapshotOfLogs.Clear()
 
-                                                  If listOfSearchResults.Any() Then
+                                                  If listOfSearchResults.Count <> 0 Then
                                                       Dim searchResultsWindow As New IgnoredLogsAndSearchResults(Me, IgnoreOrSearchWindowDisplayMode.search) With {.MainProgramForm = Me, .Icon = Icon, .LogsToBeDisplayed = listOfSearchResults, .Text = "Search Results"}
                                                       searchResultsWindow.LogsLoadedInLabel.Visible = True
                                                       searchResultsWindow.LogsLoadedInLabel.Text = $"Search took {MyRoundingFunction(stopWatch.Elapsed.TotalMilliseconds / 1000, 2)} seconds"
@@ -1201,7 +1201,7 @@ Public Class Form1
             Dim task As TaskScheduler.Task = Nothing
 
             If TaskHandling.GetTaskObject(taskService, $"Free SysLog for {Environment.UserName}", task) Then
-                If task.Definition.Triggers.Any() Then
+                If task.Definition.Triggers.Count <> 0 Then
                     Dim trigger As TaskScheduler.Trigger = task.Definition.Triggers(0)
                     If trigger.TriggerType = Microsoft.Win32.TaskScheduler.TaskTriggerType.Logon Then dblSeconds = DirectCast(trigger, TaskScheduler.LogonTrigger).Delay.TotalSeconds
                 End If
@@ -1222,7 +1222,7 @@ Public Class Form1
                         Dim task As TaskScheduler.Task = Nothing
 
                         If TaskHandling.GetTaskObject(taskService, $"Free SysLog for {Environment.UserName}", task) Then
-                            If task.Definition.Triggers.Any() Then
+                            If task.Definition.Triggers.Count <> 0 Then
                                 Dim trigger As TaskScheduler.Trigger = task.Definition.Triggers(0)
 
                                 If trigger.TriggerType = Microsoft.Win32.TaskScheduler.TaskTriggerType.Logon Then
@@ -1241,7 +1241,7 @@ Public Class Form1
                     Dim task As TaskScheduler.Task = Nothing
 
                     If TaskHandling.GetTaskObject(taskService, $"Free SysLog for {Environment.UserName}", task) Then
-                        If task.Definition.Triggers.Any() Then
+                        If task.Definition.Triggers.Count <> 0 Then
                             Dim trigger As TaskScheduler.Trigger = task.Definition.Triggers(0)
 
                             If trigger.TriggerType = Microsoft.Win32.TaskScheduler.TaskTriggerType.Logon Then
@@ -1513,7 +1513,7 @@ Public Class Form1
         AddHandler worker.RunWorkerCompleted, Sub()
                                                   snapshotOfLogs.Clear()
 
-                                                  If listOfSearchResults.Any() Then
+                                                  If listOfSearchResults.Count <> 0 Then
                                                       Dim searchResultsWindow As New IgnoredLogsAndSearchResults(Me, IgnoreOrSearchWindowDisplayMode.search) With {.MainProgramForm = Me, .Icon = Icon, .LogsToBeDisplayed = listOfSearchResults, .Text = "Search Results"}
                                                       searchResultsWindow.LogsLoadedInLabel.Visible = True
                                                       searchResultsWindow.LogsLoadedInLabel.Text = $"Search took {MyRoundingFunction(stopWatch.Elapsed.TotalMilliseconds / 1000, 2)} seconds"
@@ -1768,7 +1768,7 @@ Public Class Form1
                 Dim listOfLogEntries As New List(Of MyDataGridViewRow)
                 Dim stopwatch As Stopwatch = Stopwatch.StartNew
 
-                If collectionOfSavedData.Any() Then
+                If collectionOfSavedData.Count <> 0 Then
                     Dim intProgress As Integer = 0
 
                     Invoke(Sub() LoadingProgressBar.Visible = True)
