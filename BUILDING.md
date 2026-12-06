@@ -1,22 +1,25 @@
-## Building from source
+## Building from Source
 
-Free SysLog is a Windows Forms application targeting .NET 10 on Windows 10 (version 2004) or later.
+### Prerequisites
+Install dependencies using winget:
+```powershell
+winget install -e --id Git.Git
+winget install -e --id Microsoft.DotNet.SDK.10
+```
 
-1. Install the .NET 10 SDK and the .NET desktop development workload in Visual Studio 2022 or later.
-2. Clone this repository.
-3. Build from the repository root:
+### Clone the Repository
+```powershell
+git clone https://github.com/trparky/Free-SysLog.git
+cd .\Free SysLog\
+```
 
+### Restore Required Packages
 ```powershell
 dotnet restore '.\Free SysLog.sln'
-dotnet build '.\Free SysLog.sln' --configuration Release
 ```
 
-The executable and its required image assets are written to `Free SysLog\bin\Release\net10.0-windows10.0.19041.0\`.
-
-To make a Windows x64 deployment folder:
-
+### Compile Time
 ```powershell
+dotnet build '.\Free SysLog.sln' --configuration Release
 dotnet publish '.\Free SysLog\Free SysLog.vbproj' --configuration Release --runtime win-x64 --self-contained true --output '.\publish'
 ```
-
-The application still uses the bundled Cyotek color picker assembly. The CrashReporter.NET package is a .NET Framework package and may require further work for full runtime compatibility on .NET 10. Test notification, crash reporting, and scheduled task flows on Windows before releasing.
