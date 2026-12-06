@@ -519,7 +519,7 @@ Public Class Form1
 
         AddHandler worker.DoWork, Sub()
                                       Dim regExOptions As RegexOptions = If(boolIsCaseInsensitiveSearch, RegexOptions.Compiled + RegexOptions.IgnoreCase, RegexOptions.Compiled)
-                                      Dim regexCompiledObject As Regex = New Regex(strSearchTerms, regExOptions)
+                                      Dim regexCompiledObject As New Regex(strSearchTerms, regExOptions)
 
                                       For Each item As MyDataGridViewRow In snapshotOfLogs
                                           If item IsNot Nothing Then
@@ -547,7 +547,7 @@ Public Class Form1
         AddHandler worker.RunWorkerCompleted, Sub()
                                                   snapshotOfLogs.Clear()
 
-                                                  If listOfSearchResults.Any() Then
+                                                  If listOfSearchResults.Count <> 0 Then
                                                       Dim searchResultsWindow As New IgnoredLogsAndSearchResults(Me, IgnoreOrSearchWindowDisplayMode.search) With {.MainProgramForm = Me, .Icon = Icon, .LogsToBeDisplayed = listOfSearchResults, .Text = "Search Results"}
                                                       searchResultsWindow.LogsLoadedInLabel.Visible = True
                                                       searchResultsWindow.LogsLoadedInLabel.Text = $"Search took {MyRoundingFunction(stopWatch.Elapsed.TotalMilliseconds / 1000, 2)} seconds"
@@ -1201,7 +1201,7 @@ Public Class Form1
             Dim task As TaskScheduler.Task = Nothing
 
             If TaskHandling.GetTaskObject(taskService, $"Free SysLog for {Environment.UserName}", task) Then
-                If task.Definition.Triggers.Any() Then
+                If task.Definition.Triggers.Count <> 0 Then
                     Dim trigger As TaskScheduler.Trigger = task.Definition.Triggers(0)
                     If trigger.TriggerType = Microsoft.Win32.TaskScheduler.TaskTriggerType.Logon Then dblSeconds = DirectCast(trigger, TaskScheduler.LogonTrigger).Delay.TotalSeconds
                 End If
@@ -1222,7 +1222,7 @@ Public Class Form1
                         Dim task As TaskScheduler.Task = Nothing
 
                         If TaskHandling.GetTaskObject(taskService, $"Free SysLog for {Environment.UserName}", task) Then
-                            If task.Definition.Triggers.Any() Then
+                            If task.Definition.Triggers.Count <> 0 Then
                                 Dim trigger As TaskScheduler.Trigger = task.Definition.Triggers(0)
 
                                 If trigger.TriggerType = Microsoft.Win32.TaskScheduler.TaskTriggerType.Logon Then
@@ -1241,7 +1241,7 @@ Public Class Form1
                     Dim task As TaskScheduler.Task = Nothing
 
                     If TaskHandling.GetTaskObject(taskService, $"Free SysLog for {Environment.UserName}", task) Then
-                        If task.Definition.Triggers.Any() Then
+                        If task.Definition.Triggers.Count <> 0 Then
                             Dim trigger As TaskScheduler.Trigger = task.Definition.Triggers(0)
 
                             If trigger.TriggerType = Microsoft.Win32.TaskScheduler.TaskTriggerType.Logon Then
@@ -1416,7 +1416,7 @@ Public Class Form1
     End Sub
 
     Private Sub ClearNotificationLimits_Click(sender As Object, e As EventArgs) Handles ClearNotificationLimits.Click
-        If NotificationLimiter.lastNotificationTime IsNot Nothing AndAlso NotificationLimiter.lastNotificationTime.Any() Then
+        If NotificationLimiter.lastNotificationTime IsNot Nothing AndAlso Not NotificationLimiter.lastNotificationTime.IsEmpty Then
             NotificationLimiter.lastNotificationTime.Clear()
             MsgBox("Done.", MsgBoxStyle.Information, Text)
         End If
@@ -1513,7 +1513,7 @@ Public Class Form1
         AddHandler worker.RunWorkerCompleted, Sub()
                                                   snapshotOfLogs.Clear()
 
-                                                  If listOfSearchResults.Any() Then
+                                                  If listOfSearchResults.Count <> 0 Then
                                                       Dim searchResultsWindow As New IgnoredLogsAndSearchResults(Me, IgnoreOrSearchWindowDisplayMode.search) With {.MainProgramForm = Me, .Icon = Icon, .LogsToBeDisplayed = listOfSearchResults, .Text = "Search Results"}
                                                       searchResultsWindow.LogsLoadedInLabel.Visible = True
                                                       searchResultsWindow.LogsLoadedInLabel.Text = $"Search took {MyRoundingFunction(stopWatch.Elapsed.TotalMilliseconds / 1000, 2)} seconds"
@@ -1768,7 +1768,7 @@ Public Class Form1
                 Dim listOfLogEntries As New List(Of MyDataGridViewRow)
                 Dim stopwatch As Stopwatch = Stopwatch.StartNew
 
-                If collectionOfSavedData.Any() Then
+                If collectionOfSavedData.Count <> 0 Then
                     Dim intProgress As Integer = 0
 
                     Invoke(Sub() LoadingProgressBar.Visible = True)
@@ -2014,7 +2014,7 @@ Public Class Form1
         StartAutoSaveTask()
     End Sub
 
-    Public Sub ShowSingleInstanceWindow(Of T As {Form, New})(ByRef instance As T, ownerIcon As Icon)
+    Public Shared Sub ShowSingleInstanceWindow(Of T As {Form, New})(ByRef instance As T, ownerIcon As Icon)
         If instance IsNot Nothing AndAlso Not instance.IsDisposed Then
             instance.WindowState = FormWindowState.Normal
             instance.BringToFront()
@@ -2025,7 +2025,7 @@ Public Class Form1
         End If
     End Sub
 
-    Public Sub ShowSingleInstanceWindow(Of T As Form)(ByRef instance As T, createForm As Func(Of T))
+    Public Shared Sub ShowSingleInstanceWindow(Of T As Form)(ByRef instance As T, createForm As Func(Of T))
         If instance IsNot Nothing AndAlso Not instance.IsDisposed Then
             instance.WindowState = FormWindowState.Normal
             instance.BringToFront()
@@ -2394,7 +2394,7 @@ Public Class Form1
                                                                                    Dim selectedRow As MyDataGridViewRow = Logs.Rows.Cast(Of MyDataGridViewRow).FirstOrDefault(Function(foundRowObject As MyDataGridViewRow) foundRowObject.GUID = rowGUID)
 
                                                                                    If selectedRow Is Nothing Then
-                                                                                       Invoke(Sub() Logs.Rows.Add(SyslogParser.MakeLocalDataGridRowEntry($"Unable to find a corresponding log with a GUID of ""{rowGUID.ToString}"".", Logs)))
+                                                                                       Invoke(Sub() Logs.Rows.Add(SyslogParser.MakeLocalDataGridRowEntry($"Unable to find a corresponding log with a GUID of ""{rowGUID}"".", Logs)))
                                                                                    Else
                                                                                        OpenLogViewerWindow(selectedRow.Cells(ColumnIndex_LogText).Value, selectedRow.AlertText, selectedRow.Cells(ColumnIndex_ComputedTime).Value, selectedRow.Cells(ColumnIndex_IPAddress).Value, selectedRow.RawLogData, selectedRow.alertType)
                                                                                    End If
