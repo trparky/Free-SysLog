@@ -11,6 +11,7 @@ Namespace checkForUpdates
         Public Const strProgramName As String = "Free SysLog"
         Public Const strGitHubRepoName As String = "Free-SysLog"
         Public Const strTomsUpdaterGitHubRepoName As String = "TomsUpdater"
+        Public Const programCode As String = "freesyslog"
         ' Change these variables whenever you import this module into a program's code to handle software updates.
 
         Public ReadOnly versionInfo As New Version(Application.ProductVersion)
@@ -18,13 +19,6 @@ Namespace checkForUpdates
     End Module
 
     Class CheckForUpdatesClass
-        ' Change these variables whenever you import this module into a program's code to handle software updates.
-        Private Const updaterURL As String = "https://www.toms-world.org/download/updater.exe"
-        Private Const updaterSHA256URL As String = "https://www.toms-world.org/download/updater.exe.sha2"
-        Private Const programUpdateCheckerXMLFile As String = "https://www.toms-world.org/updates/freesyslog_update.xml"
-        Private Const programCode As String = "freesyslog"
-        ' Change these variables whenever you import this module into a program's code to handle software updates.
-
         Public windowObject As Form1
 
         Public Sub New(inputWindowObject As Form1)
@@ -167,13 +161,14 @@ Namespace checkForUpdates
                 End If
 
                 Dim strUpdaterURL As String = $"https://github.com/trparky/{strTomsUpdaterGitHubRepoName}/releases/download/{strUpdaterTag}/updater.exe"
+                Dim updaterSHA256URL As String = $"https://github.com/trparky/{strTomsUpdaterGitHubRepoName}/releases/download/{strUpdaterTag}/updater.exe.sha2"
 
                 Using memoryStream As New MemoryStream()
                     If boolDebugBuild Or My.Settings.boolDebug Then
                         MakeLogEntry("Downloading updater module.")
                     End If
 
-                    If Not httpHelper.DownloadFile(updaterURL, memoryStream, False) Then
+                    If Not httpHelper.DownloadFile(strUpdaterURL, memoryStream, False) Then
                         MakeLogEntry("There was an error while downloading required updater module.")
 
                         windowObject.Invoke(Sub() MsgBox("There was an error while downloading required updater module.", MsgBoxStyle.Critical, strMessageBoxTitleText))
