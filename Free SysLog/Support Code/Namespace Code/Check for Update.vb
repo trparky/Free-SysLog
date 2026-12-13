@@ -2,12 +2,15 @@
 Imports System.Text.RegularExpressions
 Imports System.Xml
 Imports Free_SysLog.SupportCode
+Imports Newtonsoft.Json.Linq
 
 Namespace checkForUpdates
     Module checkForUpdatesModule
         ' Change these variables whenever you import this module into a program's code to handle software updates.
         Public Const strMessageBoxTitleText As String = "Free SysLog"
         Public Const strProgramName As String = "Free SysLog"
+        Public Const strGitHubRepoName As String = "Free-SysLog"
+        Public Const strTomsUpdaterGitHubRepoName As String = "TomsUpdater"
         ' Change these variables whenever you import this module into a program's code to handle software updates.
 
         Public ReadOnly versionInfo As New Version(Application.ProductVersion)
@@ -28,6 +31,24 @@ Namespace checkForUpdates
             windowObject = inputWindowObject
         End Sub
 
+        Public Shared Function GetLatestVersionFromTagOnGitHub(repo As String, boolStripV As Boolean) As String
+            Dim HttpHelper As HttpHelper = CreateNewHTTPHelperObject()
+            Dim strJSONData As String = Nothing
+
+            If HttpHelper.GetWebData($"https://api.github.com/repos/trparky/{repo}/releases/latest", strJSONData, False) Then
+                Dim release As JObject = JObject.Parse(strJSONData)
+                Dim latestTag As String = release.Value(Of String)("tag_name")
+
+                If String.IsNullOrWhiteSpace(latestTag) Then Return Nothing
+
+                If boolStripV Then latestTag = latestTag.TrimStart("v"c)
+
+                Return latestTag
+            Else
+                Return Nothing
+            End If
+        End Function
+
         Private Shared Function ExtractFileFromZIPFile(ByRef memoryStream As MemoryStream, fileToExtract As String, fileToWriteExtractedFileTo As String) As Boolean
             Try
                 Using zipFileObject As New Compression.ZipArchive(memoryStream, Compression.ZipArchiveMode.Read)
@@ -40,57 +61,6 @@ Namespace checkForUpdates
             Catch ex As Exception
                 Return False ' Something went wrong, return False.
             End Try
-        End Function
-
-        Enum ProcessUpdateXMLResponse As Byte
-            noUpdateNeeded
-            newVersion
-            newerVersionThanWebSite
-            parseError
-            exceptionError
-            noData
-            requiredDataMissing
-        End Enum
-
-        ''' <summary>This parses the XML updata data and determines if an update is needed.</summary>
-        ''' <param name="xmlData">The XML data from the web site.</param>
-        ''' <returns>A Boolean value indicating if the program has been updated or not.</returns>
-        Private Shared Function ProcessUpdateXMLData(xmlData As String, ByRef remoteVersion As String, ByRef remoteBuild As String) As ProcessUpdateXMLResponse
-            If String.IsNullOrWhiteSpace(xmlData) Then Return ProcessUpdateXMLResponse.noData ' The XML data is empty or null, so we return a noData value.
-
-            Try
-                Dim xmlDocument As New XmlDocument() ' First we create an XML Document Object.
-                xmlDocument.Load(New StringReader(xmlData)) ' Now we try and parse the XML data.
-                Dim xmlNode As XmlNode = xmlDocument.SelectSingleNode("/xmlroot")
-
-                If xmlNode Is Nothing Then Return ProcessUpdateXMLResponse.parseError ' Something went wrong, so we return a parseError value.
-
-                remoteVersion = xmlNode.SelectSingleNode("version")?.InnerText?.Trim()
-                remoteBuild = xmlNode.SelectSingleNode("build")?.InnerText?.Trim()
-
-                Dim intInternalVersionFromXML As Integer = 0
-                If xmlNode.SelectSingleNode("internalversion") IsNot Nothing Then
-                    If Integer.TryParse(xmlNode.SelectSingleNode("internalversion").InnerText.Trim, intInternalVersionFromXML) Then
-                        If intInternalVersionFromXML = versionInfo.Revision Then ' If the internal version from the XML file matches the internal version from the program itself, we return a noUpdateNeeded value.
-                            Return ProcessUpdateXMLResponse.noUpdateNeeded
-                        ElseIf intInternalVersionFromXML > versionInfo.Revision Then ' If the internal version from the XML file is greater than the internal version from the program itself, we return a newVersion value.
-                            Return ProcessUpdateXMLResponse.newVersion
-                        ElseIf intInternalVersionFromXML < versionInfo.Revision Then
-                            Return ProcessUpdateXMLResponse.newerVersionThanWebSite ' If the internal version from the XML file is less than the internal version from the program itself, we return a newerVersionThanWebSite value.
-                        End If
-                    Else
-                        Return ProcessUpdateXMLResponse.parseError ' Something went wrong, so we return a parseError value.
-                    End If
-                Else
-                    Return ProcessUpdateXMLResponse.requiredDataMissing ' The internalversion node was missing from the XML file, which shouldn't happen, so we return an requiredDataMissing value.
-                End If
-            Catch ex As Exception
-                ' Something went wrong so we return an exceptionError value.
-                Return ProcessUpdateXMLResponse.exceptionError
-            End Try
-
-            ' We return a noUpdateNeeded flag.
-            Return ProcessUpdateXMLResponse.noUpdateNeeded
         End Function
 
         Private Shared Function CanWriteToFolder(folderPath As String) As Boolean
@@ -188,6 +158,16 @@ Namespace checkForUpdates
             Try
                 Dim httpHelper As HttpHelper = CreateNewHTTPHelperObject()
 
+                Dim strUpdaterTag As String = GetLatestVersionFromTagOnGitHub(strTomsUpdaterGitHubRepoName, False)
+                Dim strProgramTag As String = GetLatestVersionFromTagOnGitHub(strGitHubRepoName, False)
+
+                If String.IsNullOrWhiteSpace(strUpdaterTag) OrElse String.IsNullOrWhiteSpace(strProgramTag) Then
+                    windowObject.Invoke(Sub() MsgBox("Failed to retrieve the latest version information. Update process aborted.", MsgBoxStyle.Critical, strMessageBoxTitleText))
+                    Exit Sub
+                End If
+
+                Dim strUpdaterURL As String = $"https://github.com/trparky/{strTomsUpdaterGitHubRepoName}/releases/download/{strUpdaterTag}/updater.exe"
+
                 Using memoryStream As New MemoryStream()
                     If boolDebugBuild Or My.Settings.boolDebug Then
                         MakeLogEntry("Downloading updater module.")
@@ -228,7 +208,7 @@ Namespace checkForUpdates
 
                 Dim startInfo As New ProcessStartInfo With {
                     .FileName = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, strUpdaterEXE),
-                    .Arguments = $"--programcode={programCode}"
+                    .Arguments = $"--programcode={programCode} --tag={strProgramTag}"
                 }
                 If Not CanWriteToFolder(AppDomain.CurrentDomain.BaseDirectory) Then startInfo.Verb = "runas"
                 Process.Start(startInfo)
@@ -306,25 +286,28 @@ Namespace checkForUpdates
                                     End Sub)
             Else
                 Try
-                    Dim xmlData As String = Nothing
-                    Dim httpHelper As HttpHelper = CreateNewHTTPHelperObject()
-                    Dim boolDebugBuild As Boolean = boolDebugBuild Or My.Settings.boolDebug
+                    Dim strVersionFromGitHub As String = GetLatestVersionFromTagOnGitHub(strGitHubRepoName, True)
 
-                    If httpHelper.GetWebData(programUpdateCheckerXMLFile, xmlData, False) Then
-                        Dim remoteVersion As String = Nothing
-                        Dim remoteBuild As String = Nothing
-                        Dim response As ProcessUpdateXMLResponse = ProcessUpdateXMLData(xmlData, remoteVersion, remoteBuild)
+                    If Not String.IsNullOrWhiteSpace(strVersionFromGitHub) Then
+                        Dim latestVersionFromGitHub As New Version(strVersionFromGitHub)
+                        Dim remoteVersion As String = $"{latestVersionFromGitHub.Major}.{latestVersionFromGitHub.Minor}"
+                        Dim strRemoteBuild As String = latestVersionFromGitHub.Build.ToString()
+                        Dim boolDebugBuild As Boolean = boolDebugBuild Or My.Settings.boolDebug
 
-                        If boolDebugBuild Then
-                            MakeLogEntry($"The following data was received from the URL ""{programUpdateCheckerXMLFile}""...{vbCrLf}{SyslogParser.ConvertLineFeeds(xmlData)}")
-                        End If
-
-                        If response = ProcessUpdateXMLResponse.newVersion Then
+                        If latestVersionFromGitHub.Revision = versionInfo.Revision AndAlso boolShowMessageBox Then
                             If boolDebugBuild Then
-                                MakeLogEntry($"New version detected... {remoteVersion} Build {remoteBuild}.")
+                                MakeLogEntry("You already have the latest version, there is no need to update this program.")
                             End If
 
-                            If BackgroundThreadMessageBox($"An update to {strProgramName} (version {remoteVersion} Build {remoteBuild}) is available to be downloaded, do you want to download and update to this new version?", strMessageBoxTitleText) = MsgBoxResult.Yes Then
+                            If boolShowMessageBox Then
+                                windowObject.Invoke(Sub() MsgBox($"You already have the latest version, there is no need to update this program.{vbCrLf}{vbCrLf}Your current version is v{versionString}.", MsgBoxStyle.Information, strMessageBoxTitleText))
+                            End If
+                        ElseIf latestVersionFromGitHub.Revision > versionInfo.Revision Then
+                            If boolDebugBuild Then
+                                MakeLogEntry($"New version detected... {remoteVersion} Build {strRemoteBuild}.")
+                            End If
+
+                            If BackgroundThreadMessageBox($"An update to {strProgramName} (version {remoteVersion} Build {strRemoteBuild}) is available to be downloaded, do you want to download and update to this new version?", strMessageBoxTitleText) = MsgBoxResult.Yes Then
                                 If boolDebugBuild Then
                                     MakeLogEntry("Beginning program update process.")
                                 End If
@@ -333,27 +316,7 @@ Namespace checkForUpdates
                             Else
                                 windowObject.Invoke(Sub() MsgBox("The update will not be downloaded.", MsgBoxStyle.Information, strMessageBoxTitleText))
                             End If
-                        ElseIf response = ProcessUpdateXMLResponse.noData AndAlso boolShowMessageBox Then
-                            windowObject.Invoke(Sub() MsgBox("The the XML data was null or empty, check for update aborted.", MsgBoxStyle.Critical, strMessageBoxTitleText))
-                        ElseIf response = ProcessUpdateXMLResponse.requiredDataMissing AndAlso boolShowMessageBox Then
-                            windowObject.Invoke(Sub() MsgBox("Required data was not found in the XML data, check for update aborted.", MsgBoxStyle.Critical, strMessageBoxTitleText))
-                        ElseIf response = ProcessUpdateXMLResponse.noUpdateNeeded Then
-                            If boolDebugBuild Then
-                                MakeLogEntry("You already have the latest version, there is no need to update this program.")
-                            End If
-
-                            If boolShowMessageBox Then
-                                windowObject.Invoke(Sub() MsgBox($"You already have the latest version, there is no need to update this program.{vbCrLf}{vbCrLf}Your current version is v{versionString}.", MsgBoxStyle.Information, strMessageBoxTitleText))
-                            End If
-                        ElseIf response = ProcessUpdateXMLResponse.parseError Or response = ProcessUpdateXMLResponse.exceptionError Then
-                            If boolDebugBuild Then
-                                MakeLogEntry($"There was an error when trying to parse the response from the server. The XML data from the server is below...{vbCrLf}{vbCrLf}{xmlData}")
-                            End If
-
-                            If boolShowMessageBox Then
-                                windowObject.Invoke(Sub() MsgBox("There was an error when trying to parse the response from the server.", MsgBoxStyle.Critical, strMessageBoxTitleText))
-                            End If
-                        ElseIf response = ProcessUpdateXMLResponse.newerVersionThanWebSite Then
+                        ElseIf latestVersionFromGitHub.Revision < versionInfo.Revision AndAlso boolShowMessageBox Then
                             If boolDebugBuild Then
                                 MakeLogEntry("This is weird, you have a version that's newer than what's listed on the web site.")
                             End If
@@ -363,13 +326,7 @@ Namespace checkForUpdates
                             End If
                         End If
                     Else
-                        If boolDebugBuild Then
-                            MakeLogEntry("There was an error checking for updates.")
-                        End If
-
-                        If boolShowMessageBox Then
-                            windowObject.Invoke(Sub() MsgBox("There was an error checking for updates.", MsgBoxStyle.Information, strMessageBoxTitleText))
-                        End If
+                        If boolShowMessageBox Then windowObject.Invoke(Sub() MsgBox("The the data from GitHub was null or empty, check for update aborted.", MsgBoxStyle.Critical, strMessageBoxTitleText))
                     End If
                 Catch ex As Exception
                     ' Ok, we crashed but who cares; but we log it.
