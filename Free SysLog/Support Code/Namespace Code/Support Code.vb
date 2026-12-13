@@ -569,11 +569,11 @@ Namespace SupportCode
             notification.SetToastDuration(If(My.Settings.NotificationLength = 0, ToastDuration.Short, ToastDuration.Long))
 
             If tipIcon = ToolTipIcon.Error Then
-                strIconPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "error.png")
+                strIconPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "error.png")
             ElseIf tipIcon = ToolTipIcon.Warning Then
-                strIconPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "warning.png")
+                strIconPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "warning.png")
             ElseIf tipIcon = ToolTipIcon.Info Then
-                strIconPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "info.png")
+                strIconPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "info.png")
             End If
 
             If My.Settings.IncludeButtonsOnNotifications Then
