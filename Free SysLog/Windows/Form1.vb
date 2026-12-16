@@ -1791,13 +1791,8 @@ Public Class Form1
                            Logs.Rows.Clear()
 
                            If listOfLogEntries.Count > 2000 Then
-                               Dim intBatchSize As Integer = 250
-
                                Threading.Tasks.Task.Run(Sub()
-                                                            For index As Integer = 0 To listOfLogEntries.Count - 1 Step intBatchSize
-                                                                Dim batch As MyDataGridViewRow() = listOfLogEntries.Skip(index).Take(intBatchSize).ToArray()
-                                                                Invoke(Sub() Logs.Rows.AddRange(batch)) ' Invoke needed for UI updates
-                                                            Next
+                                                            AddItemsToDataGridViewInSteps(listOfLogEntries, Logs, 250)
 
                                                             Invoke(Sub()
                                                                        SelectLatestLogEntry()

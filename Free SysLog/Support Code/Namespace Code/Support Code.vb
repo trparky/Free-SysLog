@@ -115,6 +115,20 @@ Namespace SupportCode
 
         Public boolIsRunningUnderWine As Boolean = WineSupport.IsRunningUnderWine()
 
+        Public Sub AddItemsToDataGridViewInSteps(itemsToAdd As List(Of MyDataGridViewRow), dgv As DataGridView, batchSize As Integer)
+            If batchSize <= 0 Then Throw New ArgumentOutOfRangeException(NameOf(batchSize))
+
+            Dim count As Integer
+            Dim batch As MyDataGridViewRow()
+
+            For index As Integer = 0 To itemsToAdd.Count - 1 Step batchSize
+                count = Math.Min(batchSize, itemsToAdd.Count - index)
+                batch = itemsToAdd.GetRange(index, count).ToArray()
+
+                dgv.Invoke(Sub() dgv.Rows.AddRange(batch))
+            Next
+        End Sub
+
         Public Sub AddToBytesWrittenToDiskLock(intBytesWrittenToDisk As Integer)
             Threading.Interlocked.Add(longBytesWrittenToDisk, intBytesWrittenToDisk)
 

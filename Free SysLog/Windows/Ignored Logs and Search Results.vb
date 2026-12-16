@@ -214,9 +214,7 @@ Public Class IgnoredLogsAndSearchResults
 
             Threading.ThreadPool.QueueUserWorkItem(Sub()
                                                        SyncLock IgnoredLogsAndSearchResultsInstanceLockObject
-                                                           For Each item As MyDataGridViewRow In LogsToBeDisplayed
-                                                               Logs.Invoke(Sub() Logs.Rows.Add(item))
-                                                           Next
+                                                           AddItemsToDataGridViewInSteps(LogsToBeDisplayed, Logs, 250)
 
                                                            Invoke(Sub()
                                                                       Logs.Visible = True
