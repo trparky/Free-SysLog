@@ -415,7 +415,7 @@ Public Class IgnoredLogsAndSearchResults
         Alerts.Show()
     End Sub
 
-    Private Sub Ignored_Logs_and_Search_Results_Closing(sender As Object, e As CancelEventArgs) Handles Me.Closing
+    Private Sub Ignored_Logs_and_Search_Results_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
         SyncLock IgnoredLogsAndSearchResultsInstanceLockObject
             IgnoredLogsAndSearchResultsInstance = Nothing
         End SyncLock
