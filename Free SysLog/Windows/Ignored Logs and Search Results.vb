@@ -165,6 +165,7 @@ Public Class IgnoredLogsAndSearchResults
             Size = My.Settings.ignoredWindowSize
             Location = VerifyWindowLocation(My.Settings.ignoredWindowLocation, Me)
         ElseIf _WindowDisplayMode = IgnoreOrSearchWindowDisplayMode.search Then
+            ChkColLogsAutoFill.Location = New Point(14, 439)
             Size = My.Settings.searchWindowSize
             Location = VerifyWindowLocation(My.Settings.searchWindowLocation, Me)
         ElseIf _WindowDisplayMode = IgnoreOrSearchWindowDisplayMode.viewer Then
