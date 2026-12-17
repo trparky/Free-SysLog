@@ -81,7 +81,6 @@ Public Class ViewLogBackups
         Dim intFileCount, intHiddenFileCount As Integer
         Dim longTotalLogCount, longUsedDiskSpace, longUsedDiskSpaceIncludingHidden As Long
         Dim intNumberOfCompressedFiles As Integer = 0
-        Dim dateMinimumLockObject As New Object
         Dim stopwatch As Stopwatch = Stopwatch.StartNew
 
         dateMinimumFromLoadingFiles = Date.MinValue
@@ -104,11 +103,9 @@ Public Class ViewLogBackups
                                                                                Exit Sub
                                                                            End If
 
-                                                                           SyncLock dateMinimumLockObject
-                                                                               If dateMinimumFromLoadingFiles = Date.MinValue OrElse file.LastWriteTime < dateMinimumFromLoadingFiles Then
-                                                                                   dateMinimumFromLoadingFiles = file.LastWriteTime
-                                                                               End If
-                                                                           End SyncLock
+                                                                           If dateMinimumFromLoadingFiles = Date.MinValue OrElse file.LastWriteTime < dateMinimumFromLoadingFiles Then
+                                                                               dateMinimumFromLoadingFiles = file.LastWriteTime
+                                                                           End If
 
                                                                            Interlocked.Add(longUsedDiskSpace, file.Length)
 
