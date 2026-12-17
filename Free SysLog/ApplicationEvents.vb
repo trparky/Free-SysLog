@@ -99,10 +99,11 @@ Namespace My
         End Sub
 
         Private Function LoadUniqueLogTypesAndProcesses(boolProcessAllFiles As Boolean) As uniqueObjectsClass
-            Dim filesInDirectory As IO.FileInfo() = New IO.DirectoryInfo(strPathToDataBackupFolder).GetFiles()
             Dim uniqueObjects As New uniqueObjectsClass
 
             If boolProcessAllFiles Then
+                Dim filesInDirectory As IO.FileInfo() = New IO.DirectoryInfo(strPathToDataBackupFolder).GetFiles()
+
                 Threading.Tasks.Parallel.ForEach(filesInDirectory, parallelForEachLoopOptions, Sub(file As IO.FileInfo)
                                                                                                    Dim collectionOfSavedData As New List(Of SavedData)
                                                                                                    Dim strFileContents As String = String.Empty
