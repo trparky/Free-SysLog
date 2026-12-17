@@ -427,7 +427,7 @@ Public Class ViewLogBackups
                                                                                                                  End Using
                                                                                                              End If
 
-                                                                                                             If dataFromFile.Any() Then
+                                                                                                             If dataFromFile.Count() <> 0 Then
                                                                                                                  For Each item As SavedData In dataFromFile
                                                                                                                      If strLimitBy.Equals("Log Type", StringComparison.OrdinalIgnoreCase) Then
                                                                                                                          boolDoesLogMatchLimitedSearch = String.Equals(item.logType, strLimiter, StringComparison.OrdinalIgnoreCase)
@@ -859,7 +859,7 @@ Public Class ViewLogBackups
                                                                                                              End Using
                                                                                                          End If
 
-                                                                                                         If dataFromFile.Any() Then
+                                                                                                         If dataFromFile.Count() <> 0 Then
                                                                                                              For Each item As SavedData In dataFromFile
                                                                                                                  If strLimitBy.Equals("Log Type", StringComparison.OrdinalIgnoreCase) Then
                                                                                                                      boolDidWeHaveAMatch = String.Equals(item.logType, strLimiter, StringComparison.OrdinalIgnoreCase)

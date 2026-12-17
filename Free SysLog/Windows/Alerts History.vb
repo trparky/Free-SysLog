@@ -137,7 +137,7 @@ Public Class Alerts_History
                                                                                                        End Using
                                                                                                    End If
 
-                                                                                                   If dataFromFile.Any() Then
+                                                                                                   If dataFromFile.Count() <> 0 Then
                                                                                                        Parallel.ForEach(dataFromFile, SupportCode.parallelForEachLoopOptions, Sub(SavedData As SavedData)
                                                                                                                                                                                   If SavedData.BoolAlerted Then
                                                                                                                                                                                       data.Add(New AlertsHistory With {
@@ -158,7 +158,7 @@ Public Class Alerts_History
 
                 data.Sort(Function(x As AlertsHistoryDataGridViewRow, y As AlertsHistoryDataGridViewRow) y.alertDate.CompareTo(x.alertDate))
 
-                If data.Any() Then
+                If data.Count() <> 0 Then
                     lblNumberOfAlerts.Text = $"Number of Alerts: {data.Count:N0}"
 
                     AlertHistoryList.SuspendLayout()
@@ -247,7 +247,7 @@ Public Class Alerts_History
                 End If
             Next
 
-            If listOfSearchResults.Any() Then
+            If listOfSearchResults.Count() <> 0 Then
                 AlertHistoryList.SuspendLayout()
                 AlertHistoryList.Rows.Clear()
                 AlertHistoryList.Rows.AddRange(listOfSearchResults.ToArray())

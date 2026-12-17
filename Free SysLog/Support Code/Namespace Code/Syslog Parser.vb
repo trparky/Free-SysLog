@@ -327,7 +327,7 @@ Namespace SyslogParser
                     Dim boolRecordIgnoredLog As Boolean = False
                     Dim strPriorityString As String = Nothing
 
-                    If My.Settings.ProcessReplacementsInSyslogDataFirst AndAlso replacementsList IsNot Nothing AndAlso replacementsList.Any() Then
+                    If My.Settings.ProcessReplacementsInSyslogDataFirst AndAlso replacementsList IsNot Nothing AndAlso replacementsList.Count() <> 0 Then
                         strRawLogText = ProcessReplacements(strRawLogText)
                     End If
 
@@ -359,13 +359,13 @@ Namespace SyslogParser
 
                     ' Step 3: Handle the ignored logs and alerts
                     If Not My.Settings.ProcessReplacementsInSyslogDataFirst Then
-                        If ignoredList IsNot Nothing AndAlso ignoredList.Any() Then
+                        If ignoredList IsNot Nothing AndAlso ignoredList.Count() <> 0 Then
                             boolIgnored = ProcessIgnoredLogPreferences(strRawLogText, strAppName, strIgnoredPattern, boolRecordIgnoredLog)
                         End If
 
-                        If replacementsList IsNot Nothing AndAlso replacementsList.Any() Then strMessage = ProcessReplacements(strMessage)
+                        If replacementsList IsNot Nothing AndAlso replacementsList.Count() <> 0 Then strMessage = ProcessReplacements(strMessage)
                     Else
-                        If ignoredList IsNot Nothing AndAlso ignoredList.Any() Then
+                        If ignoredList IsNot Nothing AndAlso ignoredList.Count() <> 0 Then
                             boolIgnored = ProcessIgnoredLogPreferences(strRawLogText, strAppName, strIgnoredPattern, boolRecordIgnoredLog)
                         End If
                     End If
@@ -398,7 +398,7 @@ Namespace SyslogParser
 
                     Dim rowGUID As Guid = Guid.NewGuid
 
-                    If alertsList IsNot Nothing AndAlso alertsList.Any() Then boolAlerted = ProcessAlerts(strMessage, strAlertText, Now.ToString, strSourceIP, strRawLogText, AlertType, rowGUID)
+                    If alertsList IsNot Nothing AndAlso alertsList.Count() <> 0 Then boolAlerted = ProcessAlerts(strMessage, strAlertText, Now.ToString, strSourceIP, strRawLogText, AlertType, rowGUID)
 
                     ' Step 4: Add to log list, separating header and message
                     If Not My.Settings.OnlySaveAlertedLogs OrElse boolAlerted Then

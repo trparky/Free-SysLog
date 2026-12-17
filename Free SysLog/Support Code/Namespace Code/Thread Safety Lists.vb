@@ -150,7 +150,7 @@ Namespace ThreadSafetyLists
 
         Public Function Any() As Boolean
             SyncLock _lock
-                Return _list.Any()
+                Return _list.Count() <> 0
             End SyncLock
         End Function
 

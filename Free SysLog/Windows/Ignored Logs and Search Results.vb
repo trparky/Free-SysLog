@@ -376,7 +376,7 @@ Public Class IgnoredLogsAndSearchResults
                 End Using
             End If
 
-            If collectionOfSavedData.Any() Then
+            If collectionOfSavedData.Count() <> 0 Then
                 collectionOfSavedData.Sort(Function(x As SavedData, y As SavedData) x.DateObject.CompareTo(y.DateObject))
 
                 Logs.Invoke(Sub()
@@ -465,7 +465,7 @@ Public Class IgnoredLogsAndSearchResults
                                   End Sub
 
         AddHandler worker.RunWorkerCompleted, Sub()
-                                                  If listOfSearchResults.Any() Then
+                                                  If listOfSearchResults.Count() <> 0 Then
                                                       Dim searchResultsWindow As New IgnoredLogsAndSearchResults(Me, IgnoreOrSearchWindowDisplayMode.search) With {.MainProgramForm = MainProgramForm, .Icon = Icon, .LogsToBeDisplayed = listOfSearchResults, .Text = "Search Results"}
                                                       searchResultsWindow.ChkColLogsAutoFill.Checked = My.Settings.colLogAutoFill
                                                       searchResultsWindow.ShowDialog(Me)
