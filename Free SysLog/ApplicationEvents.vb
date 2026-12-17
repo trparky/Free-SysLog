@@ -61,7 +61,9 @@ Namespace My
                     ' Check if backup file exists
                     If IO.File.Exists(strPathToConfigBackupFile) Then
                         ' Attempt to load the settings from the backup file
-                        If Not SaveAppSettings.LoadApplicationSettingsFromFile(strPathToConfigBackupFile, "Free Syslog") Then
+                        If SaveAppSettings.LoadApplicationSettingsFromFile(strPathToConfigBackupFile, "Free Syslog") Then
+                            MsgBox("Program configuration has been restored from a backup successfully.", MsgBoxStyle.Information, "Configuration Loaded")
+                        Else
                             MsgBox("There was an error loading the previous configuration, the program will launch with a clean config.", MsgBoxStyle.Critical, "Error Loading Configuration")
                         End If
                     End If
