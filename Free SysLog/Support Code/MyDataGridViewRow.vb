@@ -60,7 +60,8 @@ Public Class MyDataGridViewRow
             .DateObject = DateObject,
             .BoolAlerted = BoolAlerted,
             .rawLogData = RawLogData,
-            .alertText = AlertText
+            .alertText = AlertText,
+            .alertType = alertType
         }
     End Function
 End Class
