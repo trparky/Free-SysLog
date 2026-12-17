@@ -387,7 +387,7 @@ Public Class ViewLogBackups
         AddHandler worker.DoWork, Sub()
                                       Try
                                           Dim regExOptions As RegexOptions = If(boolIsCaseInsensitiveSearch, RegexOptions.Compiled + RegexOptions.IgnoreCase, RegexOptions.Compiled)
-                                          Dim regexCompiledObject As Regex = New Regex(strSearchTerms, regExOptions)
+                                          Dim regexCompiledObject As New Regex(strSearchTerms, regExOptions)
 
                                           Dim filesInDirectory As FileInfo()
 
