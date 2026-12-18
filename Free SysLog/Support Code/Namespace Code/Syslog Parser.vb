@@ -101,9 +101,7 @@ Namespace SyslogParser
 
                                   If ParentForm.ChkEnableAutoScroll.Checked And ParentForm.Logs.Rows.Count > 0 And ParentForm.intSortColumnIndex = 0 Then
                                       boolIsProgrammaticScroll = True
-                                      ParentForm.Logs.BeginInvoke(Sub()
-                                                                      ParentForm.Logs.FirstDisplayedScrollingRowIndex = If(ParentForm.sortOrder = SortOrder.Ascending, ParentForm.Logs.Rows.Count - 1, 0)
-                                                                  End Sub)
+                                      ParentForm.Logs.FirstDisplayedScrollingRowIndex = If(ParentForm.sortOrder = SortOrder.Ascending, ParentForm.Logs.Rows.Count - 1, 0)
                                   End If
                               End Sub)
         End Sub
@@ -520,10 +518,10 @@ Namespace SyslogParser
                                        End Sub)
                 If ParentForm.intSortColumnIndex = 0 And ParentForm.sortOrder = SortOrder.Descending Then InitializeMyDataGridViewRowComparer.InitializeMyDataGridViewRowComparer(ParentForm.Logs, ParentForm.intSortColumnIndex, ListSortDirection.Descending)
 
-                ParentForm.NotifyIcon.Text = $"Free SysLog{vbCrLf}Last log received at {currentDate}."
-                ParentForm.UpdateLogCount()
 
                 ParentForm.Invoke(Sub()
+                                      ParentForm.NotifyIcon.Text = $"Free SysLog{vbCrLf}Last log received at {currentDate}."
+                                      ParentForm.UpdateLogCount()
                                       ParentForm.BtnSaveLogsToDisk.Enabled = True
                                       ParentForm.SelectLatestLogEntry()
                                   End Sub)
@@ -545,30 +543,32 @@ Namespace SyslogParser
                                                                              )
                     NewIgnoredItem.IgnoredPattern = strIgnoredPattern
 
-                    If ParentForm.IgnoredLogs.Count < My.Settings.LimitNumberOfIgnoredLogs Then
-                        ParentForm.IgnoredLogs.Add(NewIgnoredItem)
-                    Else
-                        While ParentForm.IgnoredLogs.Count >= My.Settings.LimitNumberOfIgnoredLogs
-                            ParentForm.IgnoredLogs.TryRemoveAt(0)
-                        End While
+                    ParentForm.Invoke(Sub()
+                                          If ParentForm.IgnoredLogs.Count < My.Settings.LimitNumberOfIgnoredLogs Then
+                                              ParentForm.IgnoredLogs.Add(NewIgnoredItem)
+                                          Else
+                                              While ParentForm.IgnoredLogs.Count >= My.Settings.LimitNumberOfIgnoredLogs
+                                                  ParentForm.IgnoredLogs.TryRemoveAt(0)
+                                              End While
 
-                        ParentForm.IgnoredLogs.Add(NewIgnoredItem)
-                    End If
+                                              ParentForm.IgnoredLogs.Add(NewIgnoredItem)
+                                          End If
 
-                    If My.Settings.recordIgnoredLogs Then
-                        ParentForm.LblNumberOfIgnoredIncomingLogs.Text = $"Number of Ignored Incoming Logs: {ParentForm.IgnoredLogs.Count:N0}"
-                    Else
-                        ParentForm.ZerooutIgnoredLogsCounterToolStripMenuItem.Enabled = True
-                        ParentForm.LblNumberOfIgnoredIncomingLogs.Text = $"Number of Ignored Incoming Logs: {longNumberOfIgnoredLogs:N0}"
-                    End If
+                                          If My.Settings.recordIgnoredLogs Then
+                                              ParentForm.LblNumberOfIgnoredIncomingLogs.Text = $"Number of Ignored Incoming Logs: {ParentForm.IgnoredLogs.Count:N0}"
+                                          Else
+                                              ParentForm.ZerooutIgnoredLogsCounterToolStripMenuItem.Enabled = True
+                                              ParentForm.LblNumberOfIgnoredIncomingLogs.Text = $"Number of Ignored Incoming Logs: {longNumberOfIgnoredLogs:N0}"
+                                          End If
+                                      End Sub)
 
                     SyncLock IgnoredLogsAndSearchResultsInstanceLockObject
-                        If IgnoredLogsAndSearchResultsInstance IsNot Nothing Then IgnoredLogsAndSearchResultsInstance.AddIgnoredDatagrid(NewIgnoredItem)
+                        If IgnoredLogsAndSearchResultsInstance IsNot Nothing Then IgnoredLogsAndSearchResultsInstance.Invoke(Sub() IgnoredLogsAndSearchResultsInstance.AddIgnoredDatagrid(NewIgnoredItem))
                     End SyncLock
 
                     ParentForm.Invoke(Sub() ParentForm.ClearIgnoredLogsToolStripMenuItem.Enabled = True)
                 Else
-                    ParentForm.LblNumberOfIgnoredIncomingLogs.Text = $"Number of Ignored Incoming Logs: {longNumberOfIgnoredLogs:N0}"
+                    ParentForm.Invoke(Sub() ParentForm.LblNumberOfIgnoredIncomingLogs.Text = $"Number of Ignored Incoming Logs: {longNumberOfIgnoredLogs:N0}")
                 End If
             End If
         End Sub

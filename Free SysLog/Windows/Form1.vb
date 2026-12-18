@@ -1995,6 +1995,11 @@ Public Class Form1
     End Function
 
     Public Sub UpdateLogCount()
+        If InvokeRequired Then
+            Invoke(Sub() UpdateLogCount())
+            Return
+        End If
+
         BtnClearLog.Enabled = Logs.Rows.Count <> 0
         NumberOfLogs.Text = $"Number of Log Entries: {Logs.Rows.Count:N0}"
     End Sub
