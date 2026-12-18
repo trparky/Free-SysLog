@@ -1,5 +1,4 @@
-﻿Imports CrashReporterDotNET
-Imports Microsoft.VisualBasic.ApplicationServices
+﻿Imports Microsoft.VisualBasic.ApplicationServices
 Imports Free_SysLog.SupportCode
 
 Namespace My
@@ -10,8 +9,6 @@ Namespace My
     ' StartupNextInstance: Raised when launching a single-instance application and the application is already active.
     ' NetworkAvailabilityChanged: Raised when the network connection is connected or disconnected.
     Partial Friend Class MyApplication
-        Private _reportCrash As ReportCrash
-
         ' This function parses the command line arguments passed to the program and returns a dictionary of key-value pairs.
         ' The keys are the argument names and the values are the argument values. If an argument is a boolean flag
         ' (i.e., it doesn't have a value), then the value is set to True.
@@ -75,24 +72,6 @@ Namespace My
                 ' Mark as not the first run
                 My.Settings.FirstRun = False
                 My.Settings.Save()
-            End If
-
-            If Not Debugger.IsAttached Then
-                AddHandler System.Windows.Forms.Application.ThreadException, Sub(exSender, args) SendReport(args.Exception, "I crashed!")
-                AddHandler AppDomain.CurrentDomain.UnhandledException, Sub(exSender, args) SendReport(DirectCast(args.ExceptionObject, Exception), "I crashed!")
-
-                _reportCrash = New ReportCrash("5v22h1sh@anonaddy.me") With {
-                    .Silent = True,
-                    .ShowScreenshotTab = True,
-                    .IncludeScreenshot = False,
-                    .AnalyzeWithDoctorDump = True,
-                    .DoctorDumpSettings = New DoctorDumpSettings With {
-                        .ApplicationID = New Guid("72ab07a3-16e5-4362-b661-b686561b2731"),
-                        .OpenReportInBrowser = True
-                    }
-                }
-
-                _reportCrash.RetryFailedReports()
             End If
 
             If Not IO.Directory.Exists(strPathToDataFolder) Then IO.Directory.CreateDirectory(strPathToDataFolder)
@@ -170,11 +149,5 @@ Namespace My
 
             Return uniqueObjects
         End Function
-
-        Public Sub SendReport(exception As Exception, Optional developerMessage As String = "")
-            _reportCrash.DeveloperMessage = developerMessage
-            _reportCrash.Silent = False
-            _reportCrash.Send(exception)
-        End Sub
     End Class
 End Namespace
