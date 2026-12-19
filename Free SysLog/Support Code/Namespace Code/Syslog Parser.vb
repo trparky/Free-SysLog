@@ -562,9 +562,7 @@ Namespace SyslogParser
                                           End If
                                       End Sub)
 
-                    SyncLock IgnoredLogsAndSearchResultsInstanceLockObject
-                        If IgnoredLogsAndSearchResultsInstance IsNot Nothing Then IgnoredLogsAndSearchResultsInstance.Invoke(Sub() IgnoredLogsAndSearchResultsInstance.AddIgnoredDatagrid(NewIgnoredItem))
-                    End SyncLock
+                    If IgnoredLogsAndSearchResultsInstance IsNot Nothing Then IgnoredLogsAndSearchResultsInstance.AddIgnoredDatagrid(NewIgnoredItem)
 
                     ParentForm.Invoke(Sub() ParentForm.ClearIgnoredLogsToolStripMenuItem.Enabled = True)
                 Else
