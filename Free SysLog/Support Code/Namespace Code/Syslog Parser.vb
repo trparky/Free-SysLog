@@ -371,27 +371,27 @@ Namespace SyslogParser
                     If Not String.IsNullOrWhiteSpace(strPriority) Then strPriorityString = $"{strTuplePriority.Severity}, {strTuplePriority.Facility}"
 
                     If Not boolIgnored Then
-                        Dim strLimitBy As String = Nothing
+                        ParentForm.boxLimitBy.Invoke(Sub()
+                                                         Dim strLimitBy As String = ParentForm.boxLimitBy.Text
 
-                        ParentForm.boxLimitBy.Invoke(Sub() strLimitBy = ParentForm.boxLimitBy.Text)
+                                                         With recentUniqueObjects
+                                                             If Not String.IsNullOrWhiteSpace(strPriorityString) AndAlso .logTypes.Add(strPriorityString) AndAlso strLimitBy.Equals("Log Type", StringComparison.OrdinalIgnoreCase) Then
+                                                                 ParentForm.boxLimiter.Items.Add(strPriorityString)
+                                                             End If
 
-                        With recentUniqueObjects
-                            If Not String.IsNullOrWhiteSpace(strPriorityString) AndAlso .logTypes.Add(strPriorityString) AndAlso strLimitBy.Equals("Log Type", StringComparison.OrdinalIgnoreCase) Then
-                                ParentForm.boxLimiter.Items.Add(strPriorityString)
-                            End If
+                                                             If .processes.Add(strAppName) AndAlso strLimitBy.Equals("Remote Process", StringComparison.OrdinalIgnoreCase) Then
+                                                                 ParentForm.boxLimiter.Items.Add(strAppName)
+                                                             End If
 
-                            If .processes.Add(strAppName) AndAlso strLimitBy.Equals("Remote Process", StringComparison.OrdinalIgnoreCase) Then
-                                ParentForm.boxLimiter.Items.Add(strAppName)
-                            End If
+                                                             If .hostNames.Add(strHostname) AndAlso strLimitBy.Equals("Source Hostname", StringComparison.OrdinalIgnoreCase) Then
+                                                                 ParentForm.boxLimiter.Items.Add(strHostname)
+                                                             End If
 
-                            If .hostNames.Add(strHostname) AndAlso strLimitBy.Equals("Source Hostname", StringComparison.OrdinalIgnoreCase) Then
-                                ParentForm.boxLimiter.Items.Add(strHostname)
-                            End If
-
-                            If .ipAddresses.Add(strSourceIP) AndAlso strLimitBy.Equals("Source IP Address", StringComparison.OrdinalIgnoreCase) Then
-                                ParentForm.boxLimiter.Items.Add(strSourceIP)
-                            End If
-                        End With
+                                                             If .ipAddresses.Add(strSourceIP) AndAlso strLimitBy.Equals("Source IP Address", StringComparison.OrdinalIgnoreCase) Then
+                                                                 ParentForm.boxLimiter.Items.Add(strSourceIP)
+                                                             End If
+                                                         End With
+                                                     End Sub)
                     End If
 
                     Dim rowGUID As Guid = Guid.NewGuid
@@ -516,10 +516,11 @@ Namespace SyslogParser
                                            newItem.GUID = rowGUID
                                            ParentForm.Logs.Rows.Add(newItem)
                                        End Sub)
-                If ParentForm.intSortColumnIndex = 0 And ParentForm.sortOrder = SortOrder.Descending Then InitializeMyDataGridViewRowComparer.InitializeMyDataGridViewRowComparer(ParentForm.Logs, ParentForm.intSortColumnIndex, ListSortDirection.Descending)
 
 
                 ParentForm.Invoke(Sub()
+                                      If ParentForm.intSortColumnIndex = 0 And ParentForm.sortOrder = SortOrder.Descending Then InitializeMyDataGridViewRowComparer.InitializeMyDataGridViewRowComparer(ParentForm.Logs, ParentForm.intSortColumnIndex, ListSortDirection.Descending)
+
                                       ParentForm.NotifyIcon.Text = $"Free SysLog{vbCrLf}Last log received at {currentDate}."
                                       ParentForm.UpdateLogCount()
                                       ParentForm.BtnSaveLogsToDisk.Enabled = True
