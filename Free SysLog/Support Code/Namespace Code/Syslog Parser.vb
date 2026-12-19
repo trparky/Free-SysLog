@@ -563,9 +563,10 @@ Namespace SyslogParser
                                           End If
                                       End Sub)
 
-                    If IgnoredLogsAndSearchResultsInstance IsNot Nothing Then IgnoredLogsAndSearchResultsInstance.AddIgnoredDatagrid(NewIgnoredItem)
-
-                    ParentForm.Invoke(Sub() ParentForm.ClearIgnoredLogsToolStripMenuItem.Enabled = True)
+                    ParentForm.Invoke(Sub()
+                                          IgnoredLogsAndSearchResultsInstance?.AddIgnoredDatagrid(NewIgnoredItem)
+                                          ParentForm.ClearIgnoredLogsToolStripMenuItem.Enabled = True
+                                      End Sub)
                 Else
                     ParentForm.Invoke(Sub() ParentForm.LblNumberOfIgnoredIncomingLogs.Text = $"Number of Ignored Incoming Logs: {longNumberOfIgnoredLogs:N0}")
                 End If
