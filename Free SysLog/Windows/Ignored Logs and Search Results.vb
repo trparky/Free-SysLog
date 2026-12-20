@@ -135,8 +135,6 @@ Public Class IgnoredLogsAndSearchResults
             Logs.ColumnHeadersDefaultCellStyle.Font = My.Settings.font
         End If
 
-        ColLog.AutoSizeMode = If(My.Settings.colLogAutoFill, DataGridViewAutoSizeColumnMode.Fill, DataGridViewAutoSizeColumnMode.NotSet)
-
         Logs.RowsDefaultCellStyle.Padding = New Padding(0, 2, 0, 2)
 
         If _WindowDisplayMode = IgnoreOrSearchWindowDisplayMode.ignored Then
@@ -205,17 +203,17 @@ Public Class IgnoredLogsAndSearchResults
             Threading.ThreadPool.QueueUserWorkItem(Sub()
                                                        SyncLock IgnoredLogsAndSearchResultsInstanceLockObject
                                                            AddItemsToDataGridViewInSteps(LogsToBeDisplayed, Logs, 250)
-
-                                                           Invoke(Sub()
-                                                                      Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
-                                                                  End Sub)
                                                        End SyncLock
+
+                                                       Invoke(Sub()
+                                                                  Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                                                                  ColLog.AutoSizeMode = If(My.Settings.colLogAutoFill, DataGridViewAutoSizeColumnMode.Fill, DataGridViewAutoSizeColumnMode.NotSet)
+                                                              End Sub)
+                                                       boolDoneLoading = True
                                                    End Sub)
         ElseIf _WindowDisplayMode = IgnoreOrSearchWindowDisplayMode.viewer AndAlso boolLoadExternalData AndAlso Not String.IsNullOrEmpty(strFileToLoad) Then
             Threading.ThreadPool.QueueUserWorkItem(Sub() LoadData(strFileToLoad))
         End If
-
-        boolDoneLoading = True
     End Sub
 
     Public Sub AddIgnoredDatagrid(ItemToAdd As MyDataGridViewRow)
@@ -382,6 +380,7 @@ Public Class IgnoredLogsAndSearchResults
 
                 Logs.Invoke(Sub()
                                 Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                                ColLog.AutoSizeMode = If(My.Settings.colLogAutoFill, DataGridViewAutoSizeColumnMode.Fill, DataGridViewAutoSizeColumnMode.NotSet)
                                 LogsLoadedInLabel.Visible = True
                                 LogsLoadedInLabel.Text = $"Logs Loaded In: {MyRoundingFunction(stopWatch.Elapsed.TotalMilliseconds / 1000, 2)} seconds"
                                 Logs.Sort(Logs.Columns(0), ListSortDirection.Ascending)
