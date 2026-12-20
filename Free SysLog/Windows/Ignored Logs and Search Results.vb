@@ -136,7 +136,6 @@ Public Class IgnoredLogsAndSearchResults
         End If
 
         ColLog.AutoSizeMode = If(My.Settings.colLogAutoFill, DataGridViewAutoSizeColumnMode.Fill, DataGridViewAutoSizeColumnMode.NotSet)
-        Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
 
         Logs.RowsDefaultCellStyle.Padding = New Padding(0, 2, 0, 2)
 
@@ -196,9 +195,6 @@ Public Class IgnoredLogsAndSearchResults
         ChkKeepIgnoredLogsPastUserLimit.Visible = _WindowDisplayMode = IgnoreOrSearchWindowDisplayMode.ignored
 
         If _WindowDisplayMode <> IgnoreOrSearchWindowDisplayMode.viewer Then
-            Logs.Visible = False
-            Logs.SuspendLayout()
-
             If _WindowDisplayMode = IgnoreOrSearchWindowDisplayMode.ignored Then
                 ColAlerts.Visible = False
                 LblCount.Text = $"Number of ignored logs: {LogsToBeDisplayed.Count:N0}"
@@ -211,9 +207,7 @@ Public Class IgnoredLogsAndSearchResults
                                                            AddItemsToDataGridViewInSteps(LogsToBeDisplayed, Logs, 250)
 
                                                            Invoke(Sub()
-                                                                      Logs.Visible = True
-                                                                      Logs.ResumeLayout()
-                                                                      lblPleaseWait.Visible = False
+                                                                      Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                                                                   End Sub)
                                                        End SyncLock
                                                    End Sub)
@@ -375,9 +369,7 @@ Public Class IgnoredLogsAndSearchResults
 
                 Logs.Invoke(Sub()
                                 Logs.Rows.Clear()
-                                Logs.SuspendLayout()
                                 LblCount.Text = $"Number of logs: {collectionOfSavedData.Count:N0}"
-                                Logs.Visible = False
                             End Sub)
 
                 For Each item As SavedData In collectionOfSavedData
@@ -385,8 +377,7 @@ Public Class IgnoredLogsAndSearchResults
                 Next
 
                 Logs.Invoke(Sub()
-                                Logs.Visible = True
-                                Logs.ResumeLayout()
+                                Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
                                 LogsLoadedInLabel.Visible = True
                                 LogsLoadedInLabel.Text = $"Logs Loaded In: {MyRoundingFunction(stopWatch.Elapsed.TotalMilliseconds / 1000, 2)} seconds"
                                 Logs.Sort(Logs.Columns(0), ListSortDirection.Ascending)
