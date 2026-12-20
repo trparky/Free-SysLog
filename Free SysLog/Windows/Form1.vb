@@ -64,6 +64,7 @@ Public Class Form1
         Threading.Thread.Sleep(100)
         SelectLatestLogEntry()
         Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+        ColLog.AutoSizeMode = If(My.Settings.colLogAutoFill, DataGridViewAutoSizeColumnMode.Fill, DataGridViewAutoSizeColumnMode.NotSet)
         boolIsProgrammaticScroll = False
     End Sub
 
@@ -949,6 +950,7 @@ Public Class Form1
 
         If hitTest.Type = DataGridViewHitTestType.ColumnHeader Then
             Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+            ColLog.AutoSizeMode = If(My.Settings.colLogAutoFill, DataGridViewAutoSizeColumnMode.Fill, DataGridViewAutoSizeColumnMode.NotSet)
         End If
     End Sub
 
@@ -1789,6 +1791,7 @@ Public Class Form1
                 Invoke(Sub()
                            Logs.SuspendLayout()
                            Logs.Rows.Clear()
+                           Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None
 
                            If listOfLogEntries.Count > 2000 Then
                                Threading.Tasks.Task.Run(Sub()
@@ -1800,6 +1803,7 @@ Public Class Form1
                                                                        Logs.SelectedRows(0).Selected = False
                                                                        UpdateLogCount()
                                                                        Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                                                                       ColLog.AutoSizeMode = If(My.Settings.colLogAutoFill, DataGridViewAutoSizeColumnMode.Fill, DataGridViewAutoSizeColumnMode.NotSet)
                                                                        Logs.ResumeLayout()
                                                                    End Sub)
                                                         End Sub)
@@ -1811,7 +1815,9 @@ Public Class Form1
 
                                Logs.SelectedRows(0).Selected = False
                                UpdateLogCount()
+
                                Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                               ColLog.AutoSizeMode = If(My.Settings.colLogAutoFill, DataGridViewAutoSizeColumnMode.Fill, DataGridViewAutoSizeColumnMode.NotSet)
                            End If
                        End Sub)
             Catch ex As Newtonsoft.Json.JsonSerializationException
@@ -2078,8 +2084,6 @@ Public Class Form1
             NotificationLengthShort.Checked = False
             NotificationLengthLong.Checked = True
         End If
-
-        ColLog.AutoSizeMode = If(My.Settings.colLogAutoFill, DataGridViewAutoSizeColumnMode.Fill, DataGridViewAutoSizeColumnMode.NotSet)
 
         ShowLogAsAlertedEvenIfLimitedByTime.Checked = My.Settings.ShowAsAlertedEvenIfLimitedByTime
         OnlySaveAlertedLogs.Checked = My.Settings.OnlySaveAlertedLogs
