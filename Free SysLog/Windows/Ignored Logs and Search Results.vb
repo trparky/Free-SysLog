@@ -372,9 +372,13 @@ Public Class IgnoredLogsAndSearchResults
                                 LblCount.Text = $"Number of logs: {collectionOfSavedData.Count:N0}"
                             End Sub)
 
+                Dim listOfMyDataGridViewRows As New List(Of MyDataGridViewRow)
+
                 For Each item As SavedData In collectionOfSavedData
-                    Logs.Invoke(Sub() Logs.Rows.Add(item.MakeDataGridRow(Logs)))
+                    listOfMyDataGridViewRows.Add(item.MakeDataGridRow(Logs))
                 Next
+
+                AddItemsToDataGridViewInSteps(listOfMyDataGridViewRows, Logs, 250)
 
                 Logs.Invoke(Sub()
                                 Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
