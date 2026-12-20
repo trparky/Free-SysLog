@@ -368,7 +368,7 @@ Public Class ViewLogBackups
         Dim strSearchTerms As String = TxtSearchTerms.Text
         Dim boolShowSearchResults As Boolean = True
         Dim boolDoesLogMatchLimitedSearch As Boolean = True
-        Dim listOfSearchResults As New HashSet(Of MyDataGridViewRow)()
+        Dim listOfSearchResults As New ConcurrentHashSet(Of MyDataGridViewRow)()
         Dim listOfSearchResults2 As New List(Of MyDataGridViewRow)
         Dim searchResultsWindow As New IgnoredLogsAndSearchResults(Me, IgnoreOrSearchWindowDisplayMode.search) With {.MainProgramForm = MyParentForm, .Icon = Icon, .Text = "Search Results"}
         searchResultsWindow.ChkColLogsAutoFill.Checked = My.Settings.colLogAutoFill
