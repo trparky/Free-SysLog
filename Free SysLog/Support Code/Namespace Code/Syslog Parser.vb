@@ -12,7 +12,7 @@ Namespace SyslogParser
         Private ReadOnly rfc5424TransformRegex As New Regex("<{0,1}(?<priority>[0-9]{0,})>{0,1}(?<timestamp>(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) {1,2}[0-9]{1,2} [0-2][0-9]:[0-5][0-9]:[0-5][0-9]) (?<hostname>(?:\\.|[^\n\r ])+)(?: \:){0,1} \[{0,1}(?<appname>(?:\\.|[^\n\r:]+))\]{0,1}:{0,1} {0,1}(?<message>.+?)(?=\s*<\d+>|$)", RegexOptions.Compiled) ' PERFECT!
 
         Private ReadOnly embeddedCommandParsingRegEx As New Regex("([A-Z_][A-Z0-9_]*)\(([^()]*)\)", RegexOptions.Compiled)
-        Private ReadOnly embeddedCommandParsingCheck As New Regex("\b(UPPER(?:CASE)?|LOWER(?:CASE)?|TRIM|NSLOOKUP)\(", RegexOptions.Compiled Or RegexOptions.IgnoreCase)
+        Private ReadOnly embeddedCommandParsingCheck As New Regex("\b(IF|UPPER(?:CASE)?|LOWER(?:CASE)?|TRIM|NSLOOKUP)\s*\(", RegexOptions.Compiled Or RegexOptions.IgnoreCase)
 
         Private ReadOnly TimeStampOffsetRegexMatch As New Regex("[+-]\d{2}:\d{2}$", RegexOptions.Compiled)
 
@@ -599,6 +599,39 @@ Namespace SyslogParser
             Dim byteIterationGuard As Byte = 0
 
             While True
+                ' IF must be handled before the simple command regex so nested arguments
+                ' are split correctly and only the selected result is evaluated.
+                Dim ifMatch As Match = Regex.Match(strInput, "\\bIF\\s*\\(", RegexOptions.IgnoreCase)
+
+                If ifMatch.Success Then
+                    Dim openParen As Integer = strInput.IndexOf("("c, ifMatch.Index)
+                    Dim closeParen As Integer = FindMatchingParen(strInput, openParen)
+
+                    If closeParen >= 0 Then
+                        Dim arguments As List(Of String) =
+                            SplitTopLevelArguments(strInput.Substring(openParen + 1, closeParen - openParen - 1))
+
+                        If arguments.Count = 3 Then
+                            Dim conditionExpression As String = arguments(0).Trim()
+                            Dim conditionResult As String = ProcessEmbeddedCommands(conditionExpression)
+                            Dim boolCondition As Boolean = Not String.IsNullOrWhiteSpace(conditionResult)
+                            Dim selectedExpression As String = If(boolCondition, arguments(1).Trim(), arguments(2).Trim())
+                            Dim selectedResult As String
+
+                            ' Reuse the condition value when the true result repeats the same expression.
+                            If boolCondition AndAlso selectedExpression.Equals(conditionExpression, StringComparison.OrdinalIgnoreCase) Then
+                                selectedResult = conditionResult
+                            Else
+                                selectedResult = ProcessEmbeddedCommands(selectedExpression)
+                            End If
+
+                            strInput = strInput.Remove(ifMatch.Index, closeParen - ifMatch.Index + 1).
+                                               Insert(ifMatch.Index, selectedResult)
+                            Continue While
+                        End If
+                    End If
+                End If
+
                 match = embeddedCommandParsingRegEx.Match(strInput)
 
                 If Not match.Success Then Exit While
@@ -639,6 +672,69 @@ Namespace SyslogParser
             End While
 
             Return strInput
+        End Function
+
+        Private Function FindMatchingParen(value As String, openParen As Integer) As Integer
+            Dim depth As Integer = 0
+            Dim inString As Boolean = False
+            Dim index As Integer = openParen
+
+            While index < value.Length
+                Dim ch As Char = value(index)
+
+                If ch = """"c Then
+                    If inString AndAlso index + 1 < value.Length AndAlso value(index + 1) = """"c Then
+                        index += 1
+                    Else
+                        inString = Not inString
+                    End If
+                ElseIf Not inString Then
+                    If ch = "("c Then
+                        depth += 1
+                    ElseIf ch = ")"c Then
+                        depth -= 1
+                        If depth = 0 Then Return index
+                    End If
+                End If
+
+                index += 1
+            End While
+
+            Return -1
+        End Function
+
+        Private Function SplitTopLevelArguments(value As String) As List(Of String)
+            Dim arguments As New List(Of String)
+            Dim depth As Integer = 0
+            Dim inString As Boolean = False
+            Dim argumentStart As Integer = 0
+            Dim index As Integer = 0
+
+            While index < value.Length
+                Dim ch As Char = value(index)
+
+                If ch = """"c Then
+                    If inString AndAlso index + 1 < value.Length AndAlso value(index + 1) = """"c Then
+                        index += 1
+                    Else
+                        inString = Not inString
+                    End If
+                ElseIf Not inString Then
+                    If ch = "("c Then
+                        depth += 1
+                    ElseIf ch = ")"c Then
+                        depth -= 1
+                    ElseIf ch = ","c AndAlso depth = 0 Then
+                        arguments.Add(value.Substring(argumentStart, index - argumentStart))
+                        argumentStart = index + 1
+                    End If
+                End If
+
+                index += 1
+            End While
+
+            arguments.Add(value.Substring(argumentStart))
+            Return arguments
         End Function
 
         Private Function SecondsToTime(strInput As String) As String
