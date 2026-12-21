@@ -84,11 +84,12 @@ Partial Class ViewLogBackups
         FileList.ContextMenuStrip = ContextMenuStrip1
         FileList.Location = New Point(15, 14)
         FileList.Margin = New Padding(4, 3, 4, 3)
+        FileList.MinimumSize = New Size(1070, 411)
         FileList.Name = "FileList"
         FileList.ReadOnly = True
         FileList.RowHeadersVisible = False
         FileList.SelectionMode = DataGridViewSelectionMode.FullRowSelect
-        FileList.Size = New Size(1113, 411)
+        FileList.Size = New Size(1070, 411)
         FileList.TabIndex = 36
         ' 
         ' ColFileName
@@ -258,7 +259,7 @@ Partial Class ViewLogBackups
         StatusStrip1.Location = New Point(0, 553)
         StatusStrip1.Name = "StatusStrip1"
         StatusStrip1.Padding = New Padding(1, 0, 16, 0)
-        StatusStrip1.Size = New Size(1142, 22)
+        StatusStrip1.Size = New Size(1098, 22)
         StatusStrip1.TabIndex = 5
         StatusStrip1.Text = "StatusStrip1"
         ' 
@@ -351,7 +352,7 @@ Partial Class ViewLogBackups
         ' 
         ChkShowHidden.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
         ChkShowHidden.AutoSize = True
-        ChkShowHidden.Location = New Point(950, 468)
+        ChkShowHidden.Location = New Point(922, 469)
         ChkShowHidden.Margin = New Padding(4, 3, 4, 3)
         ChkShowHidden.Name = "ChkShowHidden"
         ChkShowHidden.Size = New Size(123, 19)
@@ -363,7 +364,7 @@ Partial Class ViewLogBackups
         ' 
         ChkIgnoreSearchResultsLimits.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
         ChkIgnoreSearchResultsLimits.AutoSize = True
-        ChkIgnoreSearchResultsLimits.Location = New Point(950, 437)
+        ChkIgnoreSearchResultsLimits.Location = New Point(922, 437)
         ChkIgnoreSearchResultsLimits.Margin = New Padding(4, 3, 4, 3)
         ChkIgnoreSearchResultsLimits.Name = "ChkIgnoreSearchResultsLimits"
         ChkIgnoreSearchResultsLimits.Size = New Size(173, 19)
@@ -483,9 +484,9 @@ Partial Class ViewLogBackups
         ' 
         ' ViewLogBackups
         ' 
-        AutoScaleDimensions = New SizeF(7.0F, 15.0F)
+        AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(1142, 575)
+        ClientSize = New Size(1098, 575)
         Controls.Add(radSearchAlertText)
         Controls.Add(radSearchLogText)
         Controls.Add(btnViewLogsWithLimits)
@@ -513,7 +514,7 @@ Partial Class ViewLogBackups
         Margin = New Padding(4, 3, 4, 3)
         MaximizeBox = False
         MinimizeBox = False
-        MinimumSize = New Size(1158, 459)
+        MinimumSize = New Size(1114, 614)
         Name = "ViewLogBackups"
         Text = "View Log Backups"
         CType(FileList, ComponentModel.ISupportInitialize).EndInit()
