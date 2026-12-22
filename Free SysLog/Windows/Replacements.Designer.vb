@@ -22,345 +22,361 @@ Partial Class Replacements
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.components = New System.ComponentModel.Container()
+        components = New ComponentModel.Container()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Replacements))
-        Me.ReplacementsListView = New System.Windows.Forms.ListView()
-        Me.Replace = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.ReplaceWith = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.Regex = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.CaseSensitive = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.ColEnabled = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.ListViewMenu = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.EnableDisableToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.BtnAdd = New System.Windows.Forms.Button()
-        Me.BtnDelete = New System.Windows.Forms.Button()
-        Me.BtnEdit = New System.Windows.Forms.Button()
-        Me.BtnEnableDisable = New System.Windows.Forms.Button()
-        Me.BtnExport = New System.Windows.Forms.Button()
-        Me.BtnImport = New System.Windows.Forms.Button()
-        Me.btnDeleteAll = New System.Windows.Forms.Button()
-        Me.BtnDown = New System.Windows.Forms.Button()
-        Me.BtnUp = New System.Windows.Forms.Button()
-        Me.SeparatingLine = New System.Windows.Forms.Label()
-        Me.ChkEnabled = New System.Windows.Forms.CheckBox()
-        Me.ChkCaseSensitive = New System.Windows.Forms.CheckBox()
-        Me.ChkRegex = New System.Windows.Forms.CheckBox()
-        Me.TxtReplaceWith = New System.Windows.Forms.TextBox()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.TxtReplace = New System.Windows.Forms.TextBox()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.BtnCancel = New System.Windows.Forms.Button()
-        Me.lblReplacementNotes = New System.Windows.Forms.Label()
-        Me.chkShowTipPopups = New System.Windows.Forms.CheckBox()
-        Me.ListViewMenu.SuspendLayout()
-        Me.SuspendLayout()
-        '
-        'ReplacementsListView
-        '
-        Me.ReplacementsListView.AllowColumnReorder = True
-        Me.ReplacementsListView.AllowDrop = True
-        Me.ReplacementsListView.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.ReplacementsListView.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.Replace, Me.ReplaceWith, Me.Regex, Me.CaseSensitive, Me.ColEnabled})
-        Me.ReplacementsListView.ContextMenuStrip = Me.ListViewMenu
-        Me.ReplacementsListView.FullRowSelect = True
-        Me.ReplacementsListView.HideSelection = False
-        Me.ReplacementsListView.Location = New System.Drawing.Point(12, 12)
-        Me.ReplacementsListView.Name = "ReplacementsListView"
-        Me.ReplacementsListView.Size = New System.Drawing.Size(940, 334)
-        Me.ReplacementsListView.TabIndex = 4
-        Me.ReplacementsListView.UseCompatibleStateImageBehavior = False
-        Me.ReplacementsListView.View = System.Windows.Forms.View.Details
-        '
-        'Replace
-        '
-        Me.Replace.Text = "Replace"
-        Me.Replace.Width = 345
-        '
-        'ReplaceWith
-        '
-        Me.ReplaceWith.Text = "With"
-        Me.ReplaceWith.Width = 345
-        '
-        'Regex
-        '
-        Me.Regex.Text = "Regex"
-        '
-        'CaseSensitive
-        '
-        Me.CaseSensitive.Text = "Case Sensitive"
-        Me.CaseSensitive.Width = 91
-        '
-        'ColEnabled
-        '
-        Me.ColEnabled.Text = "Enabled"
-        '
-        'ListViewMenu
-        '
-        Me.ListViewMenu.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.EnableDisableToolStripMenuItem})
-        Me.ListViewMenu.Name = "ContextMenuStrip1"
-        Me.ListViewMenu.Size = New System.Drawing.Size(153, 26)
-        '
-        'EnableDisableToolStripMenuItem
-        '
-        Me.EnableDisableToolStripMenuItem.Name = "EnableDisableToolStripMenuItem"
-        Me.EnableDisableToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
-        Me.EnableDisableToolStripMenuItem.Text = "Enable/Disable"
-        '
-        'BtnAdd
-        '
-        Me.BtnAdd.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnAdd.Location = New System.Drawing.Point(12, 518)
-        Me.BtnAdd.Name = "BtnAdd"
-        Me.BtnAdd.Size = New System.Drawing.Size(75, 23)
-        Me.BtnAdd.TabIndex = 5
-        Me.BtnAdd.Text = "Add"
-        Me.BtnAdd.UseVisualStyleBackColor = True
-        '
-        'BtnDelete
-        '
-        Me.BtnDelete.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnDelete.Enabled = False
-        Me.BtnDelete.Location = New System.Drawing.Point(12, 352)
-        Me.BtnDelete.Name = "BtnDelete"
-        Me.BtnDelete.Size = New System.Drawing.Size(75, 23)
-        Me.BtnDelete.TabIndex = 6
-        Me.BtnDelete.Text = "Delete"
-        Me.BtnDelete.UseVisualStyleBackColor = True
-        '
-        'BtnEdit
-        '
-        Me.BtnEdit.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnEdit.Enabled = False
-        Me.BtnEdit.Location = New System.Drawing.Point(93, 352)
-        Me.BtnEdit.Name = "BtnEdit"
-        Me.BtnEdit.Size = New System.Drawing.Size(75, 23)
-        Me.BtnEdit.TabIndex = 7
-        Me.BtnEdit.Text = "Edit"
-        Me.BtnEdit.UseVisualStyleBackColor = True
-        '
-        'BtnEnableDisable
-        '
-        Me.BtnEnableDisable.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnEnableDisable.Enabled = False
-        Me.BtnEnableDisable.Location = New System.Drawing.Point(174, 352)
-        Me.BtnEnableDisable.Name = "BtnEnableDisable"
-        Me.BtnEnableDisable.Size = New System.Drawing.Size(75, 23)
-        Me.BtnEnableDisable.TabIndex = 9
-        Me.BtnEnableDisable.Text = "Disable"
-        Me.BtnEnableDisable.UseVisualStyleBackColor = True
-        '
-        'BtnExport
-        '
-        Me.BtnExport.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnExport.Location = New System.Drawing.Point(826, 352)
-        Me.BtnExport.Name = "BtnExport"
-        Me.BtnExport.Size = New System.Drawing.Size(75, 23)
-        Me.BtnExport.TabIndex = 14
-        Me.BtnExport.Text = "Export"
-        Me.BtnExport.UseVisualStyleBackColor = True
-        '
-        'BtnImport
-        '
-        Me.BtnImport.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnImport.Location = New System.Drawing.Point(907, 352)
-        Me.BtnImport.Name = "BtnImport"
-        Me.BtnImport.Size = New System.Drawing.Size(75, 23)
-        Me.BtnImport.TabIndex = 13
-        Me.BtnImport.Text = "Import"
-        Me.BtnImport.UseVisualStyleBackColor = True
-        '
-        'btnDeleteAll
-        '
-        Me.btnDeleteAll.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.btnDeleteAll.Location = New System.Drawing.Point(255, 352)
-        Me.btnDeleteAll.Name = "btnDeleteAll"
-        Me.btnDeleteAll.Size = New System.Drawing.Size(75, 23)
-        Me.btnDeleteAll.TabIndex = 17
-        Me.btnDeleteAll.Text = "Delete All"
-        Me.btnDeleteAll.UseVisualStyleBackColor = True
-        '
-        'BtnDown
-        '
-        Me.BtnDown.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnDown.Location = New System.Drawing.Point(958, 323)
-        Me.BtnDown.Name = "BtnDown"
-        Me.BtnDown.Size = New System.Drawing.Size(24, 23)
-        Me.BtnDown.TabIndex = 19
-        Me.BtnDown.Text = "▼"
-        Me.BtnDown.UseVisualStyleBackColor = True
-        '
-        'BtnUp
-        '
-        Me.BtnUp.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnUp.Location = New System.Drawing.Point(958, 12)
-        Me.BtnUp.Name = "BtnUp"
-        Me.BtnUp.Size = New System.Drawing.Size(24, 23)
-        Me.BtnUp.TabIndex = 18
-        Me.BtnUp.Text = "▲"
-        Me.BtnUp.UseVisualStyleBackColor = True
-        '
-        'SeparatingLine
-        '
-        Me.SeparatingLine.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.SeparatingLine.BackColor = System.Drawing.Color.Black
-        Me.SeparatingLine.Location = New System.Drawing.Point(-1, 384)
-        Me.SeparatingLine.Name = "SeparatingLine"
-        Me.SeparatingLine.Size = New System.Drawing.Size(996, 1)
-        Me.SeparatingLine.TabIndex = 26
-        '
-        'ChkEnabled
-        '
-        Me.ChkEnabled.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ChkEnabled.AutoSize = True
-        Me.ChkEnabled.Checked = True
-        Me.ChkEnabled.CheckState = System.Windows.Forms.CheckState.Checked
-        Me.ChkEnabled.Location = New System.Drawing.Point(714, 495)
-        Me.ChkEnabled.Name = "ChkEnabled"
-        Me.ChkEnabled.Size = New System.Drawing.Size(71, 17)
-        Me.ChkEnabled.TabIndex = 33
-        Me.ChkEnabled.Text = "Enabled?"
-        Me.ChkEnabled.UseVisualStyleBackColor = True
-        '
-        'ChkCaseSensitive
-        '
-        Me.ChkCaseSensitive.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ChkCaseSensitive.AutoSize = True
-        Me.ChkCaseSensitive.Location = New System.Drawing.Point(539, 495)
-        Me.ChkCaseSensitive.Name = "ChkCaseSensitive"
-        Me.ChkCaseSensitive.Size = New System.Drawing.Size(102, 17)
-        Me.ChkCaseSensitive.TabIndex = 32
-        Me.ChkCaseSensitive.Text = "Case Sensitive?"
-        Me.ChkCaseSensitive.UseVisualStyleBackColor = True
-        '
-        'ChkRegex
-        '
-        Me.ChkRegex.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ChkRegex.AutoSize = True
-        Me.ChkRegex.Location = New System.Drawing.Point(12, 495)
-        Me.ChkRegex.Name = "ChkRegex"
-        Me.ChkRegex.Size = New System.Drawing.Size(478, 17)
-        Me.ChkRegex.TabIndex = 31
-        Me.ChkRegex.Text = "Regex? (Be careful with Regex, a broken regex pattern could cause the program to " &
-    "malfunction)"
-        Me.ChkRegex.UseVisualStyleBackColor = True
-        '
-        'TxtReplaceWith
-        '
-        Me.TxtReplaceWith.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.TxtReplaceWith.Location = New System.Drawing.Point(62, 469)
-        Me.TxtReplaceWith.Name = "TxtReplaceWith"
-        Me.TxtReplaceWith.Size = New System.Drawing.Size(920, 20)
-        Me.TxtReplaceWith.TabIndex = 30
-        '
-        'Label2
-        '
-        Me.Label2.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.Label2.AutoSize = True
-        Me.Label2.Location = New System.Drawing.Point(27, 472)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(29, 13)
-        Me.Label2.TabIndex = 29
-        Me.Label2.Text = "With"
-        '
-        'TxtReplace
-        '
-        Me.TxtReplace.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.TxtReplace.Location = New System.Drawing.Point(62, 417)
-        Me.TxtReplace.Name = "TxtReplace"
-        Me.TxtReplace.Size = New System.Drawing.Size(920, 20)
-        Me.TxtReplace.TabIndex = 28
-        '
-        'Label1
-        '
-        Me.Label1.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(9, 420)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(47, 13)
-        Me.Label1.TabIndex = 27
-        Me.Label1.Text = "Replace"
-        '
-        'Label3
-        '
-        Me.Label3.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(17, 395)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(92, 13)
-        Me.Label3.TabIndex = 34
-        Me.Label3.Text = "Add Replacement"
-        '
-        'BtnCancel
-        '
-        Me.BtnCancel.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnCancel.Location = New System.Drawing.Point(93, 518)
-        Me.BtnCancel.Name = "BtnCancel"
-        Me.BtnCancel.Size = New System.Drawing.Size(75, 23)
-        Me.BtnCancel.TabIndex = 46
-        Me.BtnCancel.Text = "Cancel"
-        Me.BtnCancel.UseVisualStyleBackColor = True
-        '
-        'lblReplacementNotes
-        '
-        Me.lblReplacementNotes.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.lblReplacementNotes.AutoSize = True
-        Me.lblReplacementNotes.Location = New System.Drawing.Point(59, 440)
-        Me.lblReplacementNotes.Name = "lblReplacementNotes"
-        Me.lblReplacementNotes.Size = New System.Drawing.Size(921, 26)
-        Me.lblReplacementNotes.TabIndex = 47
-        Me.lblReplacementNotes.Text = resources.GetString("lblReplacementNotes.Text")
-        '
-        'chkShowTipPopups
-        '
-        Me.chkShowTipPopups.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.chkShowTipPopups.AutoSize = True
-        Me.chkShowTipPopups.Location = New System.Drawing.Point(336, 356)
-        Me.chkShowTipPopups.Name = "chkShowTipPopups"
-        Me.chkShowTipPopups.Size = New System.Drawing.Size(110, 17)
-        Me.chkShowTipPopups.TabIndex = 59
-        Me.chkShowTipPopups.Text = "Show Tip Popups"
-        Me.chkShowTipPopups.UseVisualStyleBackColor = True
-        '
-        'Replacements
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(994, 553)
-        Me.Controls.Add(Me.chkShowTipPopups)
-        Me.Controls.Add(Me.lblReplacementNotes)
-        Me.Controls.Add(Me.BtnCancel)
-        Me.Controls.Add(Me.Label3)
-        Me.Controls.Add(Me.ChkEnabled)
-        Me.Controls.Add(Me.ChkCaseSensitive)
-        Me.Controls.Add(Me.ChkRegex)
-        Me.Controls.Add(Me.TxtReplaceWith)
-        Me.Controls.Add(Me.Label2)
-        Me.Controls.Add(Me.TxtReplace)
-        Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.SeparatingLine)
-        Me.Controls.Add(Me.BtnDown)
-        Me.Controls.Add(Me.BtnUp)
-        Me.Controls.Add(Me.btnDeleteAll)
-        Me.Controls.Add(Me.BtnExport)
-        Me.Controls.Add(Me.BtnImport)
-        Me.Controls.Add(Me.BtnEnableDisable)
-        Me.Controls.Add(Me.BtnEdit)
-        Me.Controls.Add(Me.BtnDelete)
-        Me.Controls.Add(Me.BtnAdd)
-        Me.Controls.Add(Me.ReplacementsListView)
-        Me.KeyPreview = True
-        Me.MinimumSize = New System.Drawing.Size(1010, 592)
-        Me.Name = "Replacements"
-        Me.Text = "Replacements"
-        Me.ListViewMenu.ResumeLayout(False)
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        ReplacementsListView = New ListView()
+        Replace = New ColumnHeader()
+        ReplaceWith = New ColumnHeader()
+        Regex = New ColumnHeader()
+        CaseSensitive = New ColumnHeader()
+        ColEnabled = New ColumnHeader()
+        ListViewMenu = New ContextMenuStrip(components)
+        EnableDisableToolStripMenuItem = New ToolStripMenuItem()
+        BtnAdd = New Button()
+        BtnDelete = New Button()
+        BtnEdit = New Button()
+        BtnEnableDisable = New Button()
+        BtnExport = New Button()
+        BtnImport = New Button()
+        btnDeleteAll = New Button()
+        BtnDown = New Button()
+        BtnUp = New Button()
+        SeparatingLine = New Label()
+        ChkEnabled = New CheckBox()
+        ChkCaseSensitive = New CheckBox()
+        ChkRegex = New CheckBox()
+        TxtReplaceWith = New TextBox()
+        Label2 = New Label()
+        TxtReplace = New TextBox()
+        Label1 = New Label()
+        Label3 = New Label()
+        BtnCancel = New Button()
+        lblReplacementNotes = New Label()
+        chkShowTipPopups = New CheckBox()
+        ListViewMenu.SuspendLayout()
+        SuspendLayout()
+        ' 
+        ' ReplacementsListView
+        ' 
+        ReplacementsListView.AllowColumnReorder = True
+        ReplacementsListView.AllowDrop = True
+        ReplacementsListView.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        ReplacementsListView.Columns.AddRange(New ColumnHeader() {Replace, ReplaceWith, Regex, CaseSensitive, ColEnabled})
+        ReplacementsListView.ContextMenuStrip = ListViewMenu
+        ReplacementsListView.FullRowSelect = True
+        ReplacementsListView.Location = New Point(14, 14)
+        ReplacementsListView.Margin = New Padding(4, 3, 4, 3)
+        ReplacementsListView.Name = "ReplacementsListView"
+        ReplacementsListView.Size = New Size(1096, 385)
+        ReplacementsListView.TabIndex = 4
+        ReplacementsListView.UseCompatibleStateImageBehavior = False
+        ReplacementsListView.View = View.Details
+        ' 
+        ' Replace
+        ' 
+        Replace.Text = "Replace"
+        Replace.Width = 345
+        ' 
+        ' ReplaceWith
+        ' 
+        ReplaceWith.Text = "With"
+        ReplaceWith.Width = 345
+        ' 
+        ' Regex
+        ' 
+        Regex.Text = "Regex"
+        ' 
+        ' CaseSensitive
+        ' 
+        CaseSensitive.Text = "Case Sensitive"
+        CaseSensitive.Width = 91
+        ' 
+        ' ColEnabled
+        ' 
+        ColEnabled.Text = "Enabled"
+        ' 
+        ' ListViewMenu
+        ' 
+        ListViewMenu.Items.AddRange(New ToolStripItem() {EnableDisableToolStripMenuItem})
+        ListViewMenu.Name = "ContextMenuStrip1"
+        ListViewMenu.Size = New Size(153, 26)
+        ' 
+        ' EnableDisableToolStripMenuItem
+        ' 
+        EnableDisableToolStripMenuItem.Name = "EnableDisableToolStripMenuItem"
+        EnableDisableToolStripMenuItem.Size = New Size(152, 22)
+        EnableDisableToolStripMenuItem.Text = "Enable/Disable"
+        ' 
+        ' BtnAdd
+        ' 
+        BtnAdd.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnAdd.Location = New Point(14, 598)
+        BtnAdd.Margin = New Padding(4, 3, 4, 3)
+        BtnAdd.Name = "BtnAdd"
+        BtnAdd.Size = New Size(88, 27)
+        BtnAdd.TabIndex = 5
+        BtnAdd.Text = "Add"
+        BtnAdd.UseVisualStyleBackColor = True
+        ' 
+        ' BtnDelete
+        ' 
+        BtnDelete.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnDelete.Enabled = False
+        BtnDelete.Location = New Point(14, 406)
+        BtnDelete.Margin = New Padding(4, 3, 4, 3)
+        BtnDelete.Name = "BtnDelete"
+        BtnDelete.Size = New Size(88, 27)
+        BtnDelete.TabIndex = 6
+        BtnDelete.Text = "Delete"
+        BtnDelete.UseVisualStyleBackColor = True
+        ' 
+        ' BtnEdit
+        ' 
+        BtnEdit.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnEdit.Enabled = False
+        BtnEdit.Location = New Point(108, 406)
+        BtnEdit.Margin = New Padding(4, 3, 4, 3)
+        BtnEdit.Name = "BtnEdit"
+        BtnEdit.Size = New Size(88, 27)
+        BtnEdit.TabIndex = 7
+        BtnEdit.Text = "Edit"
+        BtnEdit.UseVisualStyleBackColor = True
+        ' 
+        ' BtnEnableDisable
+        ' 
+        BtnEnableDisable.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnEnableDisable.Enabled = False
+        BtnEnableDisable.Location = New Point(203, 406)
+        BtnEnableDisable.Margin = New Padding(4, 3, 4, 3)
+        BtnEnableDisable.Name = "BtnEnableDisable"
+        BtnEnableDisable.Size = New Size(88, 27)
+        BtnEnableDisable.TabIndex = 9
+        BtnEnableDisable.Text = "Disable"
+        BtnEnableDisable.UseVisualStyleBackColor = True
+        ' 
+        ' BtnExport
+        ' 
+        BtnExport.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnExport.Location = New Point(964, 406)
+        BtnExport.Margin = New Padding(4, 3, 4, 3)
+        BtnExport.Name = "BtnExport"
+        BtnExport.Size = New Size(88, 27)
+        BtnExport.TabIndex = 14
+        BtnExport.Text = "Export"
+        BtnExport.UseVisualStyleBackColor = True
+        ' 
+        ' BtnImport
+        ' 
+        BtnImport.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnImport.Location = New Point(1058, 406)
+        BtnImport.Margin = New Padding(4, 3, 4, 3)
+        BtnImport.Name = "BtnImport"
+        BtnImport.Size = New Size(88, 27)
+        BtnImport.TabIndex = 13
+        BtnImport.Text = "Import"
+        BtnImport.UseVisualStyleBackColor = True
+        ' 
+        ' btnDeleteAll
+        ' 
+        btnDeleteAll.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        btnDeleteAll.Location = New Point(298, 406)
+        btnDeleteAll.Margin = New Padding(4, 3, 4, 3)
+        btnDeleteAll.Name = "btnDeleteAll"
+        btnDeleteAll.Size = New Size(88, 27)
+        btnDeleteAll.TabIndex = 17
+        btnDeleteAll.Text = "Delete All"
+        btnDeleteAll.UseVisualStyleBackColor = True
+        ' 
+        ' BtnDown
+        ' 
+        BtnDown.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnDown.Location = New Point(1118, 373)
+        BtnDown.Margin = New Padding(4, 3, 4, 3)
+        BtnDown.Name = "BtnDown"
+        BtnDown.Size = New Size(28, 27)
+        BtnDown.TabIndex = 19
+        BtnDown.Text = "▼"
+        BtnDown.UseVisualStyleBackColor = True
+        ' 
+        ' BtnUp
+        ' 
+        BtnUp.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        BtnUp.Location = New Point(1118, 14)
+        BtnUp.Margin = New Padding(4, 3, 4, 3)
+        BtnUp.Name = "BtnUp"
+        BtnUp.Size = New Size(28, 27)
+        BtnUp.TabIndex = 18
+        BtnUp.Text = "▲"
+        BtnUp.UseVisualStyleBackColor = True
+        ' 
+        ' SeparatingLine
+        ' 
+        SeparatingLine.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        SeparatingLine.BackColor = Color.Black
+        SeparatingLine.Location = New Point(-1, 443)
+        SeparatingLine.Margin = New Padding(4, 0, 4, 0)
+        SeparatingLine.Name = "SeparatingLine"
+        SeparatingLine.Size = New Size(1162, 1)
+        SeparatingLine.TabIndex = 26
+        ' 
+        ' ChkEnabled
+        ' 
+        ChkEnabled.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ChkEnabled.AutoSize = True
+        ChkEnabled.Checked = True
+        ChkEnabled.CheckState = CheckState.Checked
+        ChkEnabled.Location = New Point(833, 572)
+        ChkEnabled.Margin = New Padding(4, 3, 4, 3)
+        ChkEnabled.Name = "ChkEnabled"
+        ChkEnabled.Size = New Size(73, 19)
+        ChkEnabled.TabIndex = 33
+        ChkEnabled.Text = "Enabled?"
+        ChkEnabled.UseVisualStyleBackColor = True
+        ' 
+        ' ChkCaseSensitive
+        ' 
+        ChkCaseSensitive.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ChkCaseSensitive.AutoSize = True
+        ChkCaseSensitive.Location = New Point(629, 572)
+        ChkCaseSensitive.Margin = New Padding(4, 3, 4, 3)
+        ChkCaseSensitive.Name = "ChkCaseSensitive"
+        ChkCaseSensitive.Size = New Size(105, 19)
+        ChkCaseSensitive.TabIndex = 32
+        ChkCaseSensitive.Text = "Case Sensitive?"
+        ChkCaseSensitive.UseVisualStyleBackColor = True
+        ' 
+        ' ChkRegex
+        ' 
+        ChkRegex.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ChkRegex.AutoSize = True
+        ChkRegex.Location = New Point(14, 572)
+        ChkRegex.Margin = New Padding(4, 3, 4, 3)
+        ChkRegex.Name = "ChkRegex"
+        ChkRegex.Size = New Size(526, 19)
+        ChkRegex.TabIndex = 31
+        ChkRegex.Text = "Regex? (Be careful with Regex, a broken regex pattern could cause the program to malfunction)"
+        ChkRegex.UseVisualStyleBackColor = True
+        ' 
+        ' TxtReplaceWith
+        ' 
+        TxtReplaceWith.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        TxtReplaceWith.Location = New Point(72, 541)
+        TxtReplaceWith.Margin = New Padding(4, 3, 4, 3)
+        TxtReplaceWith.Name = "TxtReplaceWith"
+        TxtReplaceWith.Size = New Size(1073, 23)
+        TxtReplaceWith.TabIndex = 30
+        ' 
+        ' Label2
+        ' 
+        Label2.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        Label2.AutoSize = True
+        Label2.Location = New Point(31, 545)
+        Label2.Margin = New Padding(4, 0, 4, 0)
+        Label2.Name = "Label2"
+        Label2.Size = New Size(32, 15)
+        Label2.TabIndex = 29
+        Label2.Text = "With"
+        ' 
+        ' TxtReplace
+        ' 
+        TxtReplace.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        TxtReplace.Location = New Point(72, 481)
+        TxtReplace.Margin = New Padding(4, 3, 4, 3)
+        TxtReplace.Name = "TxtReplace"
+        TxtReplace.Size = New Size(1073, 23)
+        TxtReplace.TabIndex = 28
+        ' 
+        ' Label1
+        ' 
+        Label1.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        Label1.AutoSize = True
+        Label1.Location = New Point(10, 485)
+        Label1.Margin = New Padding(4, 0, 4, 0)
+        Label1.Name = "Label1"
+        Label1.Size = New Size(48, 15)
+        Label1.TabIndex = 27
+        Label1.Text = "Replace"
+        ' 
+        ' Label3
+        ' 
+        Label3.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        Label3.AutoSize = True
+        Label3.Location = New Point(20, 456)
+        Label3.Margin = New Padding(4, 0, 4, 0)
+        Label3.Name = "Label3"
+        Label3.Size = New Size(101, 15)
+        Label3.TabIndex = 34
+        Label3.Text = "Add Replacement"
+        ' 
+        ' BtnCancel
+        ' 
+        BtnCancel.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnCancel.Location = New Point(108, 598)
+        BtnCancel.Margin = New Padding(4, 3, 4, 3)
+        BtnCancel.Name = "BtnCancel"
+        BtnCancel.Size = New Size(88, 27)
+        BtnCancel.TabIndex = 46
+        BtnCancel.Text = "Cancel"
+        BtnCancel.UseVisualStyleBackColor = True
+        ' 
+        ' lblReplacementNotes
+        ' 
+        lblReplacementNotes.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        lblReplacementNotes.AutoSize = True
+        lblReplacementNotes.Location = New Point(69, 508)
+        lblReplacementNotes.Margin = New Padding(4, 0, 4, 0)
+        lblReplacementNotes.Name = "lblReplacementNotes"
+        lblReplacementNotes.Size = New Size(1003, 30)
+        lblReplacementNotes.TabIndex = 47
+        lblReplacementNotes.Text = resources.GetString("lblReplacementNotes.Text")
+        ' 
+        ' chkShowTipPopups
+        ' 
+        chkShowTipPopups.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        chkShowTipPopups.AutoSize = True
+        chkShowTipPopups.Location = New Point(392, 412)
+        chkShowTipPopups.Margin = New Padding(4, 3, 4, 3)
+        chkShowTipPopups.Name = "chkShowTipPopups"
+        chkShowTipPopups.Size = New Size(118, 19)
+        chkShowTipPopups.TabIndex = 59
+        chkShowTipPopups.Text = "Show Tip Popups"
+        chkShowTipPopups.UseVisualStyleBackColor = True
+        ' 
+        ' Replacements
+        ' 
+        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(1160, 638)
+        Controls.Add(chkShowTipPopups)
+        Controls.Add(lblReplacementNotes)
+        Controls.Add(BtnCancel)
+        Controls.Add(Label3)
+        Controls.Add(ChkEnabled)
+        Controls.Add(ChkCaseSensitive)
+        Controls.Add(ChkRegex)
+        Controls.Add(TxtReplaceWith)
+        Controls.Add(Label2)
+        Controls.Add(TxtReplace)
+        Controls.Add(Label1)
+        Controls.Add(SeparatingLine)
+        Controls.Add(BtnDown)
+        Controls.Add(BtnUp)
+        Controls.Add(btnDeleteAll)
+        Controls.Add(BtnExport)
+        Controls.Add(BtnImport)
+        Controls.Add(BtnEnableDisable)
+        Controls.Add(BtnEdit)
+        Controls.Add(BtnDelete)
+        Controls.Add(BtnAdd)
+        Controls.Add(ReplacementsListView)
+        KeyPreview = True
+        Margin = New Padding(4, 3, 4, 3)
+        MinimumSize = New Size(1176, 677)
+        Name = "Replacements"
+        Text = "Replacements"
+        ListViewMenu.ResumeLayout(False)
+        ResumeLayout(False)
+        PerformLayout()
 
     End Sub
 

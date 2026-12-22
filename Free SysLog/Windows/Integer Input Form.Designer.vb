@@ -22,89 +22,95 @@ Partial Class IntegerInputForm
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.lblSetting = New System.Windows.Forms.Label()
-        Me.TxtSetting = New System.Windows.Forms.TextBox()
-        Me.BtnUp = New System.Windows.Forms.Button()
-        Me.BtnDown = New System.Windows.Forms.Button()
-        Me.BtnSave = New System.Windows.Forms.Button()
-        Me.BtnCancel = New System.Windows.Forms.Button()
-        Me.SuspendLayout()
-        '
-        'lblSetting
-        '
-        Me.lblSetting.AutoSize = True
-        Me.lblSetting.Location = New System.Drawing.Point(12, 9)
-        Me.lblSetting.Name = "lblSetting"
-        Me.lblSetting.Size = New System.Drawing.Size(40, 13)
-        Me.lblSetting.TabIndex = 0
-        Me.lblSetting.Text = "Setting"
-        '
-        'TxtSetting
-        '
-        Me.TxtSetting.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.TxtSetting.Location = New System.Drawing.Point(15, 26)
-        Me.TxtSetting.Name = "TxtSetting"
-        Me.TxtSetting.Size = New System.Drawing.Size(186, 20)
-        Me.TxtSetting.TabIndex = 1
-        '
-        'BtnUp
-        '
-        Me.BtnUp.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnUp.Location = New System.Drawing.Point(207, 9)
-        Me.BtnUp.Name = "BtnUp"
-        Me.BtnUp.Size = New System.Drawing.Size(24, 23)
-        Me.BtnUp.TabIndex = 2
-        Me.BtnUp.Text = "▲"
-        Me.BtnUp.UseVisualStyleBackColor = True
-        '
-        'BtnDown
-        '
-        Me.BtnDown.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnDown.Location = New System.Drawing.Point(207, 32)
-        Me.BtnDown.Name = "BtnDown"
-        Me.BtnDown.Size = New System.Drawing.Size(24, 23)
-        Me.BtnDown.TabIndex = 3
-        Me.BtnDown.Text = "▼"
-        Me.BtnDown.UseVisualStyleBackColor = True
-        '
-        'BtnSave
-        '
-        Me.BtnSave.Location = New System.Drawing.Point(15, 52)
-        Me.BtnSave.Name = "BtnSave"
-        Me.BtnSave.Size = New System.Drawing.Size(90, 23)
-        Me.BtnSave.TabIndex = 4
-        Me.BtnSave.Text = "Save"
-        Me.BtnSave.UseVisualStyleBackColor = True
-        '
-        'BtnCancel
-        '
-        Me.BtnCancel.Location = New System.Drawing.Point(111, 52)
-        Me.BtnCancel.Name = "BtnCancel"
-        Me.BtnCancel.Size = New System.Drawing.Size(90, 23)
-        Me.BtnCancel.TabIndex = 5
-        Me.BtnCancel.Text = "Cancel"
-        Me.BtnCancel.UseVisualStyleBackColor = True
-        '
-        'IntegerInputForm
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(243, 84)
-        Me.Controls.Add(Me.BtnCancel)
-        Me.Controls.Add(Me.BtnSave)
-        Me.Controls.Add(Me.BtnDown)
-        Me.Controls.Add(Me.BtnUp)
-        Me.Controls.Add(Me.TxtSetting)
-        Me.Controls.Add(Me.lblSetting)
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
-        Me.KeyPreview = True
-        Me.MaximizeBox = False
-        Me.MinimizeBox = False
-        Me.Name = "IntegerInputForm"
-        Me.Text = "Integer Input Form"
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        lblSetting = New Label()
+        TxtSetting = New TextBox()
+        BtnUp = New Button()
+        BtnDown = New Button()
+        BtnSave = New Button()
+        BtnCancel = New Button()
+        SuspendLayout()
+        ' 
+        ' lblSetting
+        ' 
+        lblSetting.AutoSize = True
+        lblSetting.Location = New Point(14, 10)
+        lblSetting.Margin = New Padding(4, 0, 4, 0)
+        lblSetting.Name = "lblSetting"
+        lblSetting.Size = New Size(44, 15)
+        lblSetting.TabIndex = 0
+        lblSetting.Text = "Setting"
+        ' 
+        ' TxtSetting
+        ' 
+        TxtSetting.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
+        TxtSetting.Location = New Point(18, 30)
+        TxtSetting.Margin = New Padding(4, 3, 4, 3)
+        TxtSetting.Name = "TxtSetting"
+        TxtSetting.Size = New Size(216, 23)
+        TxtSetting.TabIndex = 1
+        ' 
+        ' BtnUp
+        ' 
+        BtnUp.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        BtnUp.Location = New Point(241, 10)
+        BtnUp.Margin = New Padding(4, 3, 4, 3)
+        BtnUp.Name = "BtnUp"
+        BtnUp.Size = New Size(28, 27)
+        BtnUp.TabIndex = 2
+        BtnUp.Text = "▲"
+        BtnUp.UseVisualStyleBackColor = True
+        ' 
+        ' BtnDown
+        ' 
+        BtnDown.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        BtnDown.Location = New Point(241, 37)
+        BtnDown.Margin = New Padding(4, 3, 4, 3)
+        BtnDown.Name = "BtnDown"
+        BtnDown.Size = New Size(28, 27)
+        BtnDown.TabIndex = 3
+        BtnDown.Text = "▼"
+        BtnDown.UseVisualStyleBackColor = True
+        ' 
+        ' BtnSave
+        ' 
+        BtnSave.Location = New Point(18, 60)
+        BtnSave.Margin = New Padding(4, 3, 4, 3)
+        BtnSave.Name = "BtnSave"
+        BtnSave.Size = New Size(105, 27)
+        BtnSave.TabIndex = 4
+        BtnSave.Text = "Save"
+        BtnSave.UseVisualStyleBackColor = True
+        ' 
+        ' BtnCancel
+        ' 
+        BtnCancel.Location = New Point(130, 60)
+        BtnCancel.Margin = New Padding(4, 3, 4, 3)
+        BtnCancel.Name = "BtnCancel"
+        BtnCancel.Size = New Size(105, 27)
+        BtnCancel.TabIndex = 5
+        BtnCancel.Text = "Cancel"
+        BtnCancel.UseVisualStyleBackColor = True
+        ' 
+        ' IntegerInputForm
+        ' 
+        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(284, 97)
+        Controls.Add(BtnCancel)
+        Controls.Add(BtnSave)
+        Controls.Add(BtnDown)
+        Controls.Add(BtnUp)
+        Controls.Add(TxtSetting)
+        Controls.Add(lblSetting)
+        FormBorderStyle = FormBorderStyle.FixedSingle
+        KeyPreview = True
+        Margin = New Padding(4, 3, 4, 3)
+        MaximizeBox = False
+        MinimizeBox = False
+        Name = "IntegerInputForm"
+        Text = "Integer Input Form"
+        ResumeLayout(False)
+        PerformLayout()
 
     End Sub
 

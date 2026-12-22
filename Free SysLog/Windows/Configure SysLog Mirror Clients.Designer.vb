@@ -22,300 +22,317 @@ Partial Class ConfigureSysLogMirrorClients
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.components = New System.ComponentModel.Container()
-        Me.servers = New System.Windows.Forms.ListView()
-        Me.colServer = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.colPort = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.colEnabled = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.colName = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.ContextMenuStrip1 = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.EnableDisableToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.BtnAddServer = New System.Windows.Forms.Button()
-        Me.BtnEditServer = New System.Windows.Forms.Button()
-        Me.BtnDeleteServer = New System.Windows.Forms.Button()
-        Me.btnEnableDisable = New System.Windows.Forms.Button()
-        Me.BtnExport = New System.Windows.Forms.Button()
-        Me.BtnImport = New System.Windows.Forms.Button()
-        Me.btnDeleteAll = New System.Windows.Forms.Button()
-        Me.BtnDown = New System.Windows.Forms.Button()
-        Me.BtnUp = New System.Windows.Forms.Button()
-        Me.txtName = New System.Windows.Forms.TextBox()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.chkEnabled = New System.Windows.Forms.CheckBox()
-        Me.txtPort = New System.Windows.Forms.TextBox()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.txtIP = New System.Windows.Forms.TextBox()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.SeparatingLine = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.BtnCancel = New System.Windows.Forms.Button()
-        Me.ContextMenuStrip1.SuspendLayout()
-        Me.SuspendLayout()
-        '
-        'servers
-        '
-        Me.servers.AllowDrop = True
-        Me.servers.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.servers.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.colServer, Me.colPort, Me.colEnabled, Me.colName})
-        Me.servers.ContextMenuStrip = Me.ContextMenuStrip1
-        Me.servers.FullRowSelect = True
-        Me.servers.HideSelection = False
-        Me.servers.Location = New System.Drawing.Point(12, 12)
-        Me.servers.Name = "servers"
-        Me.servers.Size = New System.Drawing.Size(587, 200)
-        Me.servers.TabIndex = 0
-        Me.servers.UseCompatibleStateImageBehavior = False
-        Me.servers.View = System.Windows.Forms.View.Details
-        '
-        'colServer
-        '
-        Me.colServer.Text = "Server IP"
-        Me.colServer.Width = 250
-        '
-        'colPort
-        '
-        Me.colPort.Text = "Server Port"
-        Me.colPort.Width = 80
-        '
-        'colEnabled
-        '
-        Me.colEnabled.Text = "Enabled"
-        '
-        'colName
-        '
-        Me.colName.Text = "Server Name"
-        Me.colName.Width = 180
-        '
-        'ContextMenuStrip1
-        '
-        Me.ContextMenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.EnableDisableToolStripMenuItem})
-        Me.ContextMenuStrip1.Name = "ContextMenuStrip1"
-        Me.ContextMenuStrip1.Size = New System.Drawing.Size(153, 26)
-        '
-        'EnableDisableToolStripMenuItem
-        '
-        Me.EnableDisableToolStripMenuItem.Name = "EnableDisableToolStripMenuItem"
-        Me.EnableDisableToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
-        Me.EnableDisableToolStripMenuItem.Text = "Enable/Disable"
-        '
-        'BtnAddServer
-        '
-        Me.BtnAddServer.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnAddServer.Location = New System.Drawing.Point(12, 365)
-        Me.BtnAddServer.Name = "BtnAddServer"
-        Me.BtnAddServer.Size = New System.Drawing.Size(75, 23)
-        Me.BtnAddServer.TabIndex = 1
-        Me.BtnAddServer.Text = "Add Server"
-        Me.BtnAddServer.UseVisualStyleBackColor = True
-        '
-        'BtnEditServer
-        '
-        Me.BtnEditServer.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnEditServer.Enabled = False
-        Me.BtnEditServer.Location = New System.Drawing.Point(12, 218)
-        Me.BtnEditServer.Name = "BtnEditServer"
-        Me.BtnEditServer.Size = New System.Drawing.Size(75, 23)
-        Me.BtnEditServer.TabIndex = 2
-        Me.BtnEditServer.Text = "Edit Server"
-        Me.BtnEditServer.UseVisualStyleBackColor = True
-        '
-        'BtnDeleteServer
-        '
-        Me.BtnDeleteServer.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnDeleteServer.Enabled = False
-        Me.BtnDeleteServer.Location = New System.Drawing.Point(93, 218)
-        Me.BtnDeleteServer.Name = "BtnDeleteServer"
-        Me.BtnDeleteServer.Size = New System.Drawing.Size(82, 23)
-        Me.BtnDeleteServer.TabIndex = 3
-        Me.BtnDeleteServer.Text = "Delete Server"
-        Me.BtnDeleteServer.UseVisualStyleBackColor = True
-        '
-        'btnEnableDisable
-        '
-        Me.btnEnableDisable.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.btnEnableDisable.Enabled = False
-        Me.btnEnableDisable.Location = New System.Drawing.Point(181, 218)
-        Me.btnEnableDisable.Name = "btnEnableDisable"
-        Me.btnEnableDisable.Size = New System.Drawing.Size(75, 23)
-        Me.btnEnableDisable.TabIndex = 4
-        Me.btnEnableDisable.Text = "Enable"
-        Me.btnEnableDisable.UseVisualStyleBackColor = True
-        '
-        'BtnExport
-        '
-        Me.BtnExport.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnExport.Location = New System.Drawing.Point(469, 218)
-        Me.BtnExport.Name = "BtnExport"
-        Me.BtnExport.Size = New System.Drawing.Size(75, 23)
-        Me.BtnExport.TabIndex = 14
-        Me.BtnExport.Text = "Export"
-        Me.BtnExport.UseVisualStyleBackColor = True
-        '
-        'BtnImport
-        '
-        Me.BtnImport.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnImport.Location = New System.Drawing.Point(550, 218)
-        Me.BtnImport.Name = "BtnImport"
-        Me.BtnImport.Size = New System.Drawing.Size(75, 23)
-        Me.BtnImport.TabIndex = 13
-        Me.BtnImport.Text = "Import"
-        Me.BtnImport.UseVisualStyleBackColor = True
-        '
-        'btnDeleteAll
-        '
-        Me.btnDeleteAll.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.btnDeleteAll.Location = New System.Drawing.Point(262, 218)
-        Me.btnDeleteAll.Name = "btnDeleteAll"
-        Me.btnDeleteAll.Size = New System.Drawing.Size(75, 23)
-        Me.btnDeleteAll.TabIndex = 17
-        Me.btnDeleteAll.Text = "Delete All"
-        Me.btnDeleteAll.UseVisualStyleBackColor = True
-        '
-        'BtnDown
-        '
-        Me.BtnDown.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnDown.Location = New System.Drawing.Point(605, 189)
-        Me.BtnDown.Name = "BtnDown"
-        Me.BtnDown.Size = New System.Drawing.Size(24, 23)
-        Me.BtnDown.TabIndex = 19
-        Me.BtnDown.Text = "▼"
-        Me.BtnDown.UseVisualStyleBackColor = True
-        '
-        'BtnUp
-        '
-        Me.BtnUp.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnUp.Location = New System.Drawing.Point(605, 12)
-        Me.BtnUp.Name = "BtnUp"
-        Me.BtnUp.Size = New System.Drawing.Size(24, 23)
-        Me.BtnUp.TabIndex = 18
-        Me.BtnUp.Text = "▲"
-        Me.BtnUp.UseVisualStyleBackColor = True
-        '
-        'txtName
-        '
-        Me.txtName.Location = New System.Drawing.Point(76, 339)
-        Me.txtName.Name = "txtName"
-        Me.txtName.Size = New System.Drawing.Size(553, 20)
-        Me.txtName.TabIndex = 26
-        '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(35, 342)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(35, 13)
-        Me.Label3.TabIndex = 25
-        Me.Label3.Text = "Name"
-        '
-        'chkEnabled
-        '
-        Me.chkEnabled.AutoSize = True
-        Me.chkEnabled.Checked = True
-        Me.chkEnabled.CheckState = System.Windows.Forms.CheckState.Checked
-        Me.chkEnabled.Location = New System.Drawing.Point(149, 316)
-        Me.chkEnabled.Name = "chkEnabled"
-        Me.chkEnabled.Size = New System.Drawing.Size(71, 17)
-        Me.chkEnabled.TabIndex = 24
-        Me.chkEnabled.Text = "Enabled?"
-        Me.chkEnabled.UseVisualStyleBackColor = True
-        '
-        'txtPort
-        '
-        Me.txtPort.Location = New System.Drawing.Point(76, 313)
-        Me.txtPort.Name = "txtPort"
-        Me.txtPort.Size = New System.Drawing.Size(57, 20)
-        Me.txtPort.TabIndex = 23
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.Location = New System.Drawing.Point(44, 316)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(26, 13)
-        Me.Label2.TabIndex = 22
-        Me.Label2.Text = "Port"
-        '
-        'txtIP
-        '
-        Me.txtIP.Location = New System.Drawing.Point(76, 287)
-        Me.txtIP.Name = "txtIP"
-        Me.txtIP.Size = New System.Drawing.Size(553, 20)
-        Me.txtIP.TabIndex = 21
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(12, 290)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(58, 13)
-        Me.Label1.TabIndex = 20
-        Me.Label1.Text = "IP Address"
-        '
-        'SeparatingLine
-        '
-        Me.SeparatingLine.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.SeparatingLine.BackColor = System.Drawing.Color.Black
-        Me.SeparatingLine.Location = New System.Drawing.Point(-1, 250)
-        Me.SeparatingLine.Name = "SeparatingLine"
-        Me.SeparatingLine.Size = New System.Drawing.Size(650, 1)
-        Me.SeparatingLine.TabIndex = 27
-        '
-        'Label4
-        '
-        Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(12, 265)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(60, 13)
-        Me.Label4.TabIndex = 28
-        Me.Label4.Text = "Add Server"
-        '
-        'BtnCancel
-        '
-        Me.BtnCancel.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnCancel.Location = New System.Drawing.Point(93, 365)
-        Me.BtnCancel.Name = "BtnCancel"
-        Me.BtnCancel.Size = New System.Drawing.Size(75, 23)
-        Me.BtnCancel.TabIndex = 40
-        Me.BtnCancel.Text = "Cancel"
-        Me.BtnCancel.UseVisualStyleBackColor = True
-        '
-        'ConfigureSysLogMirrorClients
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(637, 400)
-        Me.Controls.Add(Me.BtnCancel)
-        Me.Controls.Add(Me.Label4)
-        Me.Controls.Add(Me.SeparatingLine)
-        Me.Controls.Add(Me.txtName)
-        Me.Controls.Add(Me.Label3)
-        Me.Controls.Add(Me.chkEnabled)
-        Me.Controls.Add(Me.txtPort)
-        Me.Controls.Add(Me.Label2)
-        Me.Controls.Add(Me.txtIP)
-        Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.BtnDown)
-        Me.Controls.Add(Me.BtnUp)
-        Me.Controls.Add(Me.btnDeleteAll)
-        Me.Controls.Add(Me.BtnExport)
-        Me.Controls.Add(Me.BtnImport)
-        Me.Controls.Add(Me.btnEnableDisable)
-        Me.Controls.Add(Me.BtnDeleteServer)
-        Me.Controls.Add(Me.BtnEditServer)
-        Me.Controls.Add(Me.BtnAddServer)
-        Me.Controls.Add(Me.servers)
-        Me.KeyPreview = True
-        Me.MaximizeBox = False
-        Me.MinimizeBox = False
-        Me.MinimumSize = New System.Drawing.Size(653, 439)
-        Me.Name = "ConfigureSysLogMirrorClients"
-        Me.Text = "Configure SysLog Mirror Clients"
-        Me.ContextMenuStrip1.ResumeLayout(False)
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        components = New ComponentModel.Container()
+        servers = New ListView()
+        colServer = New ColumnHeader()
+        colPort = New ColumnHeader()
+        colEnabled = New ColumnHeader()
+        colName = New ColumnHeader()
+        ContextMenuStrip1 = New ContextMenuStrip(components)
+        EnableDisableToolStripMenuItem = New ToolStripMenuItem()
+        BtnAddServer = New Button()
+        BtnEditServer = New Button()
+        BtnDeleteServer = New Button()
+        btnEnableDisable = New Button()
+        BtnExport = New Button()
+        BtnImport = New Button()
+        btnDeleteAll = New Button()
+        BtnDown = New Button()
+        BtnUp = New Button()
+        txtName = New TextBox()
+        Label3 = New Label()
+        chkEnabled = New CheckBox()
+        txtPort = New TextBox()
+        Label2 = New Label()
+        txtIP = New TextBox()
+        Label1 = New Label()
+        SeparatingLine = New Label()
+        Label4 = New Label()
+        BtnCancel = New Button()
+        ContextMenuStrip1.SuspendLayout()
+        SuspendLayout()
+        ' 
+        ' servers
+        ' 
+        servers.AllowDrop = True
+        servers.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        servers.Columns.AddRange(New ColumnHeader() {colServer, colPort, colEnabled, colName})
+        servers.ContextMenuStrip = ContextMenuStrip1
+        servers.FullRowSelect = True
+        servers.Location = New Point(14, 14)
+        servers.Margin = New Padding(4, 3, 4, 3)
+        servers.Name = "servers"
+        servers.Size = New Size(684, 230)
+        servers.TabIndex = 0
+        servers.UseCompatibleStateImageBehavior = False
+        servers.View = View.Details
+        ' 
+        ' colServer
+        ' 
+        colServer.Text = "Server IP"
+        colServer.Width = 250
+        ' 
+        ' colPort
+        ' 
+        colPort.Text = "Server Port"
+        colPort.Width = 80
+        ' 
+        ' colEnabled
+        ' 
+        colEnabled.Text = "Enabled"
+        ' 
+        ' colName
+        ' 
+        colName.Text = "Server Name"
+        colName.Width = 180
+        ' 
+        ' ContextMenuStrip1
+        ' 
+        ContextMenuStrip1.Items.AddRange(New ToolStripItem() {EnableDisableToolStripMenuItem})
+        ContextMenuStrip1.Name = "ContextMenuStrip1"
+        ContextMenuStrip1.Size = New Size(153, 26)
+        ' 
+        ' EnableDisableToolStripMenuItem
+        ' 
+        EnableDisableToolStripMenuItem.Name = "EnableDisableToolStripMenuItem"
+        EnableDisableToolStripMenuItem.Size = New Size(152, 22)
+        EnableDisableToolStripMenuItem.Text = "Enable/Disable"
+        ' 
+        ' BtnAddServer
+        ' 
+        BtnAddServer.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnAddServer.Location = New Point(14, 421)
+        BtnAddServer.Margin = New Padding(4, 3, 4, 3)
+        BtnAddServer.Name = "BtnAddServer"
+        BtnAddServer.Size = New Size(88, 27)
+        BtnAddServer.TabIndex = 1
+        BtnAddServer.Text = "Add Server"
+        BtnAddServer.UseVisualStyleBackColor = True
+        ' 
+        ' BtnEditServer
+        ' 
+        BtnEditServer.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnEditServer.Enabled = False
+        BtnEditServer.Location = New Point(14, 252)
+        BtnEditServer.Margin = New Padding(4, 3, 4, 3)
+        BtnEditServer.Name = "BtnEditServer"
+        BtnEditServer.Size = New Size(88, 27)
+        BtnEditServer.TabIndex = 2
+        BtnEditServer.Text = "Edit Server"
+        BtnEditServer.UseVisualStyleBackColor = True
+        ' 
+        ' BtnDeleteServer
+        ' 
+        BtnDeleteServer.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnDeleteServer.Enabled = False
+        BtnDeleteServer.Location = New Point(108, 252)
+        BtnDeleteServer.Margin = New Padding(4, 3, 4, 3)
+        BtnDeleteServer.Name = "BtnDeleteServer"
+        BtnDeleteServer.Size = New Size(96, 27)
+        BtnDeleteServer.TabIndex = 3
+        BtnDeleteServer.Text = "Delete Server"
+        BtnDeleteServer.UseVisualStyleBackColor = True
+        ' 
+        ' btnEnableDisable
+        ' 
+        btnEnableDisable.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        btnEnableDisable.Enabled = False
+        btnEnableDisable.Location = New Point(211, 252)
+        btnEnableDisable.Margin = New Padding(4, 3, 4, 3)
+        btnEnableDisable.Name = "btnEnableDisable"
+        btnEnableDisable.Size = New Size(88, 27)
+        btnEnableDisable.TabIndex = 4
+        btnEnableDisable.Text = "Enable"
+        btnEnableDisable.UseVisualStyleBackColor = True
+        ' 
+        ' BtnExport
+        ' 
+        BtnExport.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnExport.Location = New Point(547, 252)
+        BtnExport.Margin = New Padding(4, 3, 4, 3)
+        BtnExport.Name = "BtnExport"
+        BtnExport.Size = New Size(88, 27)
+        BtnExport.TabIndex = 14
+        BtnExport.Text = "Export"
+        BtnExport.UseVisualStyleBackColor = True
+        ' 
+        ' BtnImport
+        ' 
+        BtnImport.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnImport.Location = New Point(642, 252)
+        BtnImport.Margin = New Padding(4, 3, 4, 3)
+        BtnImport.Name = "BtnImport"
+        BtnImport.Size = New Size(88, 27)
+        BtnImport.TabIndex = 13
+        BtnImport.Text = "Import"
+        BtnImport.UseVisualStyleBackColor = True
+        ' 
+        ' btnDeleteAll
+        ' 
+        btnDeleteAll.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        btnDeleteAll.Location = New Point(306, 252)
+        btnDeleteAll.Margin = New Padding(4, 3, 4, 3)
+        btnDeleteAll.Name = "btnDeleteAll"
+        btnDeleteAll.Size = New Size(88, 27)
+        btnDeleteAll.TabIndex = 17
+        btnDeleteAll.Text = "Delete All"
+        btnDeleteAll.UseVisualStyleBackColor = True
+        ' 
+        ' BtnDown
+        ' 
+        BtnDown.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnDown.Location = New Point(706, 218)
+        BtnDown.Margin = New Padding(4, 3, 4, 3)
+        BtnDown.Name = "BtnDown"
+        BtnDown.Size = New Size(28, 27)
+        BtnDown.TabIndex = 19
+        BtnDown.Text = "▼"
+        BtnDown.UseVisualStyleBackColor = True
+        ' 
+        ' BtnUp
+        ' 
+        BtnUp.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        BtnUp.Location = New Point(706, 14)
+        BtnUp.Margin = New Padding(4, 3, 4, 3)
+        BtnUp.Name = "BtnUp"
+        BtnUp.Size = New Size(28, 27)
+        BtnUp.TabIndex = 18
+        BtnUp.Text = "▲"
+        BtnUp.UseVisualStyleBackColor = True
+        ' 
+        ' txtName
+        ' 
+        txtName.Location = New Point(89, 391)
+        txtName.Margin = New Padding(4, 3, 4, 3)
+        txtName.Name = "txtName"
+        txtName.Size = New Size(644, 23)
+        txtName.TabIndex = 26
+        ' 
+        ' Label3
+        ' 
+        Label3.AutoSize = True
+        Label3.Location = New Point(41, 395)
+        Label3.Margin = New Padding(4, 0, 4, 0)
+        Label3.Name = "Label3"
+        Label3.Size = New Size(39, 15)
+        Label3.TabIndex = 25
+        Label3.Text = "Name"
+        ' 
+        ' chkEnabled
+        ' 
+        chkEnabled.AutoSize = True
+        chkEnabled.Checked = True
+        chkEnabled.CheckState = CheckState.Checked
+        chkEnabled.Location = New Point(174, 365)
+        chkEnabled.Margin = New Padding(4, 3, 4, 3)
+        chkEnabled.Name = "chkEnabled"
+        chkEnabled.Size = New Size(73, 19)
+        chkEnabled.TabIndex = 24
+        chkEnabled.Text = "Enabled?"
+        chkEnabled.UseVisualStyleBackColor = True
+        ' 
+        ' txtPort
+        ' 
+        txtPort.Location = New Point(89, 361)
+        txtPort.Margin = New Padding(4, 3, 4, 3)
+        txtPort.Name = "txtPort"
+        txtPort.Size = New Size(66, 23)
+        txtPort.TabIndex = 23
+        ' 
+        ' Label2
+        ' 
+        Label2.AutoSize = True
+        Label2.Location = New Point(51, 365)
+        Label2.Margin = New Padding(4, 0, 4, 0)
+        Label2.Name = "Label2"
+        Label2.Size = New Size(29, 15)
+        Label2.TabIndex = 22
+        Label2.Text = "Port"
+        ' 
+        ' txtIP
+        ' 
+        txtIP.Location = New Point(89, 331)
+        txtIP.Margin = New Padding(4, 3, 4, 3)
+        txtIP.Name = "txtIP"
+        txtIP.Size = New Size(644, 23)
+        txtIP.TabIndex = 21
+        ' 
+        ' Label1
+        ' 
+        Label1.AutoSize = True
+        Label1.Location = New Point(14, 335)
+        Label1.Margin = New Padding(4, 0, 4, 0)
+        Label1.Name = "Label1"
+        Label1.Size = New Size(62, 15)
+        Label1.TabIndex = 20
+        Label1.Text = "IP Address"
+        ' 
+        ' SeparatingLine
+        ' 
+        SeparatingLine.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        SeparatingLine.BackColor = Color.Black
+        SeparatingLine.Location = New Point(-1, 288)
+        SeparatingLine.Margin = New Padding(4, 0, 4, 0)
+        SeparatingLine.Name = "SeparatingLine"
+        SeparatingLine.Size = New Size(758, 1)
+        SeparatingLine.TabIndex = 27
+        ' 
+        ' Label4
+        ' 
+        Label4.AutoSize = True
+        Label4.Location = New Point(14, 306)
+        Label4.Margin = New Padding(4, 0, 4, 0)
+        Label4.Name = "Label4"
+        Label4.Size = New Size(64, 15)
+        Label4.TabIndex = 28
+        Label4.Text = "Add Server"
+        ' 
+        ' BtnCancel
+        ' 
+        BtnCancel.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnCancel.Location = New Point(108, 421)
+        BtnCancel.Margin = New Padding(4, 3, 4, 3)
+        BtnCancel.Name = "BtnCancel"
+        BtnCancel.Size = New Size(88, 27)
+        BtnCancel.TabIndex = 40
+        BtnCancel.Text = "Cancel"
+        BtnCancel.UseVisualStyleBackColor = True
+        ' 
+        ' ConfigureSysLogMirrorClients
+        ' 
+        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(743, 462)
+        Controls.Add(BtnCancel)
+        Controls.Add(Label4)
+        Controls.Add(SeparatingLine)
+        Controls.Add(txtName)
+        Controls.Add(Label3)
+        Controls.Add(chkEnabled)
+        Controls.Add(txtPort)
+        Controls.Add(Label2)
+        Controls.Add(txtIP)
+        Controls.Add(Label1)
+        Controls.Add(BtnDown)
+        Controls.Add(BtnUp)
+        Controls.Add(btnDeleteAll)
+        Controls.Add(BtnExport)
+        Controls.Add(BtnImport)
+        Controls.Add(btnEnableDisable)
+        Controls.Add(BtnDeleteServer)
+        Controls.Add(BtnEditServer)
+        Controls.Add(BtnAddServer)
+        Controls.Add(servers)
+        KeyPreview = True
+        Margin = New Padding(4, 3, 4, 3)
+        MaximizeBox = False
+        MinimizeBox = False
+        MinimumSize = New Size(759, 501)
+        Name = "ConfigureSysLogMirrorClients"
+        Text = "Configure SysLog Mirror Clients"
+        ContextMenuStrip1.ResumeLayout(False)
+        ResumeLayout(False)
+        PerformLayout()
 
     End Sub
 

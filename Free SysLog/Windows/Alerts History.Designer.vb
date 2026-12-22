@@ -22,173 +22,180 @@ Partial Class Alerts_History
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.AlertHistoryList = New System.Windows.Forms.DataGridView()
-        Me.colTime = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.colAlertType = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.colAlert = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.BtnRefresh = New System.Windows.Forms.Button()
-        Me.StatusStrip1 = New System.Windows.Forms.StatusStrip()
-        Me.lblNumberOfAlerts = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.chkShowAlertsFromAllFiles = New System.Windows.Forms.CheckBox()
-        Me.colFileName = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.chkAlertTextColumnAutoFill = New System.Windows.Forms.CheckBox()
-        Me.lblTimeTakenToLoadData = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.chkIncludeHiddenFiles = New System.Windows.Forms.CheckBox()
-        Me.txtSearchTerms = New System.Windows.Forms.TextBox()
-        Me.btnSearch = New System.Windows.Forms.Button()
-        CType(Me.AlertHistoryList, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.StatusStrip1.SuspendLayout()
-        Me.SuspendLayout()
-        '
-        'AlertHistoryList
-        '
-        Me.AlertHistoryList.AllowUserToAddRows = False
-        Me.AlertHistoryList.AllowUserToOrderColumns = True
-        Me.AlertHistoryList.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.AlertHistoryList.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.AlertHistoryList.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.colTime, Me.colAlertType, Me.colAlert, Me.colFileName})
-        Me.AlertHistoryList.Location = New System.Drawing.Point(12, 12)
-        Me.AlertHistoryList.Name = "AlertHistoryList"
-        Me.AlertHistoryList.ReadOnly = True
-        Me.AlertHistoryList.RowHeadersVisible = False
-        Me.AlertHistoryList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.AlertHistoryList.Size = New System.Drawing.Size(1227, 381)
-        Me.AlertHistoryList.TabIndex = 0
-        '
-        'colTime
-        '
-        Me.colTime.HeaderText = "Time"
-        Me.colTime.Name = "colTime"
-        Me.colTime.ReadOnly = True
-        '
-        'colAlertType
-        '
-        Me.colAlertType.HeaderText = "Type"
-        Me.colAlertType.Name = "colAlertType"
-        Me.colAlertType.ReadOnly = True
-        '
-        'colAlert
-        '
-        Me.colAlert.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.colAlert.HeaderText = "Alert Text"
-        Me.colAlert.Name = "colAlert"
-        Me.colAlert.ReadOnly = True
-        '
-        'BtnRefresh
-        '
-        Me.BtnRefresh.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnRefresh.Location = New System.Drawing.Point(1139, 402)
-        Me.BtnRefresh.Name = "BtnRefresh"
-        Me.BtnRefresh.Size = New System.Drawing.Size(100, 23)
-        Me.BtnRefresh.TabIndex = 1
-        Me.BtnRefresh.Text = "&Refresh (F5)"
-        Me.BtnRefresh.UseVisualStyleBackColor = True
-        '
-        'StatusStrip1
-        '
-        Me.StatusStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.lblNumberOfAlerts, Me.lblTimeTakenToLoadData})
-        Me.StatusStrip1.Location = New System.Drawing.Point(0, 428)
-        Me.StatusStrip1.Name = "StatusStrip1"
-        Me.StatusStrip1.Size = New System.Drawing.Size(1251, 22)
-        Me.StatusStrip1.TabIndex = 2
-        Me.StatusStrip1.Text = "StatusStrip1"
-        '
-        'lblNumberOfAlerts
-        '
-        Me.lblNumberOfAlerts.Name = "lblNumberOfAlerts"
-        Me.lblNumberOfAlerts.Size = New System.Drawing.Size(101, 17)
-        Me.lblNumberOfAlerts.Text = "Number of Alerts:"
-        '
-        'chkShowAlertsFromAllFiles
-        '
-        Me.chkShowAlertsFromAllFiles.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.chkShowAlertsFromAllFiles.AutoSize = True
-        Me.chkShowAlertsFromAllFiles.Location = New System.Drawing.Point(836, 406)
-        Me.chkShowAlertsFromAllFiles.Name = "chkShowAlertsFromAllFiles"
-        Me.chkShowAlertsFromAllFiles.Size = New System.Drawing.Size(169, 17)
-        Me.chkShowAlertsFromAllFiles.TabIndex = 3
-        Me.chkShowAlertsFromAllFiles.Text = "Show Alert History from all files"
-        Me.chkShowAlertsFromAllFiles.UseVisualStyleBackColor = True
-        '
-        'colFileName
-        '
-        Me.colFileName.HeaderText = "File Name"
-        Me.colFileName.Name = "colFileName"
-        Me.colFileName.ReadOnly = True
-        Me.colFileName.Visible = False
-        '
-        'chkAlertTextColumnAutoFill
-        '
-        Me.chkAlertTextColumnAutoFill.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.chkAlertTextColumnAutoFill.AutoSize = True
-        Me.chkAlertTextColumnAutoFill.Location = New System.Drawing.Point(684, 406)
-        Me.chkAlertTextColumnAutoFill.Name = "chkAlertTextColumnAutoFill"
-        Me.chkAlertTextColumnAutoFill.Size = New System.Drawing.Size(146, 17)
-        Me.chkAlertTextColumnAutoFill.TabIndex = 4
-        Me.chkAlertTextColumnAutoFill.Text = "Alert Text Column AutoFill"
-        Me.chkAlertTextColumnAutoFill.UseVisualStyleBackColor = True
-        '
-        'lblTimeTakenToLoadData
-        '
-        Me.lblTimeTakenToLoadData.Margin = New System.Windows.Forms.Padding(25, 3, 0, 2)
-        Me.lblTimeTakenToLoadData.Name = "lblTimeTakenToLoadData"
-        Me.lblTimeTakenToLoadData.Size = New System.Drawing.Size(141, 17)
-        Me.lblTimeTakenToLoadData.Text = "Time Taken to Load Data:"
-        '
-        'chkIncludeHiddenFiles
-        '
-        Me.chkIncludeHiddenFiles.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.chkIncludeHiddenFiles.AutoSize = True
-        Me.chkIncludeHiddenFiles.Enabled = False
-        Me.chkIncludeHiddenFiles.Location = New System.Drawing.Point(1011, 406)
-        Me.chkIncludeHiddenFiles.Name = "chkIncludeHiddenFiles"
-        Me.chkIncludeHiddenFiles.Size = New System.Drawing.Size(122, 17)
-        Me.chkIncludeHiddenFiles.TabIndex = 5
-        Me.chkIncludeHiddenFiles.Text = "Include Hidden Files"
-        Me.chkIncludeHiddenFiles.UseVisualStyleBackColor = True
-        '
-        'txtSearchTerms
-        '
-        Me.txtSearchTerms.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.txtSearchTerms.Location = New System.Drawing.Point(12, 399)
-        Me.txtSearchTerms.Name = "txtSearchTerms"
-        Me.txtSearchTerms.Size = New System.Drawing.Size(193, 20)
-        Me.txtSearchTerms.TabIndex = 6
-        '
-        'btnSearch
-        '
-        Me.btnSearch.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.btnSearch.Location = New System.Drawing.Point(211, 397)
-        Me.btnSearch.Name = "btnSearch"
-        Me.btnSearch.Size = New System.Drawing.Size(118, 23)
-        Me.btnSearch.TabIndex = 7
-        Me.btnSearch.Text = "Search"
-        Me.btnSearch.UseVisualStyleBackColor = True
-        '
-        'Alerts_History
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1251, 450)
-        Me.Controls.Add(Me.chkAlertTextColumnAutoFill)
-        Me.Controls.Add(Me.chkShowAlertsFromAllFiles)
-        Me.Controls.Add(Me.StatusStrip1)
-        Me.Controls.Add(Me.BtnRefresh)
-        Me.Controls.Add(Me.AlertHistoryList)
-        Me.Controls.Add(Me.chkIncludeHiddenFiles)
-        Me.Controls.Add(Me.btnSearch)
-        Me.Controls.Add(Me.txtSearchTerms)
-        Me.KeyPreview = True
-        Me.MinimumSize = New System.Drawing.Size(1267, 489)
-        Me.Name = "Alerts_History"
-        Me.Text = "Alerts History"
-        CType(Me.AlertHistoryList, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.StatusStrip1.ResumeLayout(False)
-        Me.StatusStrip1.PerformLayout()
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        AlertHistoryList = New DataGridView()
+        colTime = New DataGridViewTextBoxColumn()
+        colAlertType = New DataGridViewTextBoxColumn()
+        colAlert = New DataGridViewTextBoxColumn()
+        colFileName = New DataGridViewTextBoxColumn()
+        BtnRefresh = New Button()
+        StatusStrip1 = New StatusStrip()
+        lblNumberOfAlerts = New ToolStripStatusLabel()
+        lblTimeTakenToLoadData = New ToolStripStatusLabel()
+        chkShowAlertsFromAllFiles = New CheckBox()
+        chkAlertTextColumnAutoFill = New CheckBox()
+        chkIncludeHiddenFiles = New CheckBox()
+        txtSearchTerms = New TextBox()
+        btnSearch = New Button()
+        CType(AlertHistoryList, ComponentModel.ISupportInitialize).BeginInit()
+        StatusStrip1.SuspendLayout()
+        SuspendLayout()
+        ' 
+        ' AlertHistoryList
+        ' 
+        AlertHistoryList.AllowUserToAddRows = False
+        AlertHistoryList.AllowUserToOrderColumns = True
+        AlertHistoryList.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        AlertHistoryList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        AlertHistoryList.Columns.AddRange(New DataGridViewColumn() {colTime, colAlertType, colAlert, colFileName})
+        AlertHistoryList.Location = New Point(14, 14)
+        AlertHistoryList.Margin = New Padding(4, 3, 4, 3)
+        AlertHistoryList.Name = "AlertHistoryList"
+        AlertHistoryList.ReadOnly = True
+        AlertHistoryList.RowHeadersVisible = False
+        AlertHistoryList.SelectionMode = DataGridViewSelectionMode.FullRowSelect
+        AlertHistoryList.Size = New Size(1432, 440)
+        AlertHistoryList.TabIndex = 0
+        ' 
+        ' colTime
+        ' 
+        colTime.HeaderText = "Time"
+        colTime.Name = "colTime"
+        colTime.ReadOnly = True
+        ' 
+        ' colAlertType
+        ' 
+        colAlertType.HeaderText = "Type"
+        colAlertType.Name = "colAlertType"
+        colAlertType.ReadOnly = True
+        ' 
+        ' colAlert
+        ' 
+        colAlert.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+        colAlert.HeaderText = "Alert Text"
+        colAlert.Name = "colAlert"
+        colAlert.ReadOnly = True
+        ' 
+        ' colFileName
+        ' 
+        colFileName.HeaderText = "File Name"
+        colFileName.Name = "colFileName"
+        colFileName.ReadOnly = True
+        colFileName.Visible = False
+        ' 
+        ' BtnRefresh
+        ' 
+        BtnRefresh.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnRefresh.Location = New Point(1329, 464)
+        BtnRefresh.Margin = New Padding(4, 3, 4, 3)
+        BtnRefresh.Name = "BtnRefresh"
+        BtnRefresh.Size = New Size(117, 27)
+        BtnRefresh.TabIndex = 1
+        BtnRefresh.Text = "&Refresh (F5)"
+        BtnRefresh.UseVisualStyleBackColor = True
+        ' 
+        ' StatusStrip1
+        ' 
+        StatusStrip1.Items.AddRange(New ToolStripItem() {lblNumberOfAlerts, lblTimeTakenToLoadData})
+        StatusStrip1.Location = New Point(0, 497)
+        StatusStrip1.Name = "StatusStrip1"
+        StatusStrip1.Padding = New Padding(1, 0, 16, 0)
+        StatusStrip1.Size = New Size(1460, 22)
+        StatusStrip1.TabIndex = 2
+        StatusStrip1.Text = "StatusStrip1"
+        ' 
+        ' lblNumberOfAlerts
+        ' 
+        lblNumberOfAlerts.Name = "lblNumberOfAlerts"
+        lblNumberOfAlerts.Size = New Size(101, 17)
+        lblNumberOfAlerts.Text = "Number of Alerts:"
+        ' 
+        ' lblTimeTakenToLoadData
+        ' 
+        lblTimeTakenToLoadData.Margin = New Padding(25, 3, 0, 2)
+        lblTimeTakenToLoadData.Name = "lblTimeTakenToLoadData"
+        lblTimeTakenToLoadData.Size = New Size(141, 17)
+        lblTimeTakenToLoadData.Text = "Time Taken to Load Data:"
+        ' 
+        ' chkShowAlertsFromAllFiles
+        ' 
+        chkShowAlertsFromAllFiles.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        chkShowAlertsFromAllFiles.AutoSize = True
+        chkShowAlertsFromAllFiles.Location = New Point(980, 469)
+        chkShowAlertsFromAllFiles.Margin = New Padding(4, 3, 4, 3)
+        chkShowAlertsFromAllFiles.Name = "chkShowAlertsFromAllFiles"
+        chkShowAlertsFromAllFiles.Size = New Size(192, 19)
+        chkShowAlertsFromAllFiles.TabIndex = 3
+        chkShowAlertsFromAllFiles.Text = "Show Alert History from all files"
+        chkShowAlertsFromAllFiles.UseVisualStyleBackColor = True
+        ' 
+        ' chkAlertTextColumnAutoFill
+        ' 
+        chkAlertTextColumnAutoFill.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        chkAlertTextColumnAutoFill.AutoSize = True
+        chkAlertTextColumnAutoFill.Location = New Point(803, 469)
+        chkAlertTextColumnAutoFill.Margin = New Padding(4, 3, 4, 3)
+        chkAlertTextColumnAutoFill.Name = "chkAlertTextColumnAutoFill"
+        chkAlertTextColumnAutoFill.Size = New Size(165, 19)
+        chkAlertTextColumnAutoFill.TabIndex = 4
+        chkAlertTextColumnAutoFill.Text = "Alert Text Column AutoFill"
+        chkAlertTextColumnAutoFill.UseVisualStyleBackColor = True
+        ' 
+        ' chkIncludeHiddenFiles
+        ' 
+        chkIncludeHiddenFiles.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        chkIncludeHiddenFiles.AutoSize = True
+        chkIncludeHiddenFiles.Enabled = False
+        chkIncludeHiddenFiles.Location = New Point(1189, 469)
+        chkIncludeHiddenFiles.Margin = New Padding(4, 3, 4, 3)
+        chkIncludeHiddenFiles.Name = "chkIncludeHiddenFiles"
+        chkIncludeHiddenFiles.Size = New Size(133, 19)
+        chkIncludeHiddenFiles.TabIndex = 5
+        chkIncludeHiddenFiles.Text = "Include Hidden Files"
+        chkIncludeHiddenFiles.UseVisualStyleBackColor = True
+        ' 
+        ' txtSearchTerms
+        ' 
+        txtSearchTerms.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        txtSearchTerms.Location = New Point(14, 460)
+        txtSearchTerms.Margin = New Padding(4, 3, 4, 3)
+        txtSearchTerms.Name = "txtSearchTerms"
+        txtSearchTerms.Size = New Size(224, 23)
+        txtSearchTerms.TabIndex = 6
+        ' 
+        ' btnSearch
+        ' 
+        btnSearch.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        btnSearch.Location = New Point(246, 458)
+        btnSearch.Margin = New Padding(4, 3, 4, 3)
+        btnSearch.Name = "btnSearch"
+        btnSearch.Size = New Size(138, 27)
+        btnSearch.TabIndex = 7
+        btnSearch.Text = "Search"
+        btnSearch.UseVisualStyleBackColor = True
+        ' 
+        ' Alerts_History
+        ' 
+        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(1460, 519)
+        Controls.Add(chkAlertTextColumnAutoFill)
+        Controls.Add(chkShowAlertsFromAllFiles)
+        Controls.Add(StatusStrip1)
+        Controls.Add(BtnRefresh)
+        Controls.Add(AlertHistoryList)
+        Controls.Add(chkIncludeHiddenFiles)
+        Controls.Add(btnSearch)
+        Controls.Add(txtSearchTerms)
+        KeyPreview = True
+        Margin = New Padding(4, 3, 4, 3)
+        MinimumSize = New Size(1476, 558)
+        Name = "Alerts_History"
+        Text = "Alerts History"
+        CType(AlertHistoryList, ComponentModel.ISupportInitialize).EndInit()
+        StatusStrip1.ResumeLayout(False)
+        StatusStrip1.PerformLayout()
+        ResumeLayout(False)
+        PerformLayout()
 
     End Sub
 

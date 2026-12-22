@@ -22,64 +22,69 @@ Partial Class ClearLogsOlderThan
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.LblLogCount = New System.Windows.Forms.Label()
-        Me.DateTimePicker = New System.Windows.Forms.DateTimePicker()
-        Me.LblOlderThan = New System.Windows.Forms.Label()
-        Me.BtnClearLogs = New System.Windows.Forms.Button()
-        Me.SuspendLayout()
-        '
-        'LblLogCount
-        '
-        Me.LblLogCount.AutoSize = True
-        Me.LblLogCount.Location = New System.Drawing.Point(12, 9)
-        Me.LblLogCount.Name = "lblLogCount"
-        Me.LblLogCount.Size = New System.Drawing.Size(124, 13)
-        Me.LblLogCount.TabIndex = 0
-        Me.LblLogCount.Text = "Number of Log Entries: 0"
-        '
-        'DateTimePicker
-        '
-        Me.DateTimePicker.Location = New System.Drawing.Point(134, 28)
-        Me.DateTimePicker.Name = "DateTimePicker"
-        Me.DateTimePicker.Size = New System.Drawing.Size(200, 20)
-        Me.DateTimePicker.TabIndex = 1
-        '
-        'LblOlderThan
-        '
-        Me.LblOlderThan.AutoSize = True
-        Me.LblOlderThan.Location = New System.Drawing.Point(12, 34)
-        Me.LblOlderThan.Name = "lblOlderThan"
-        Me.LblOlderThan.Size = New System.Drawing.Size(116, 13)
-        Me.LblOlderThan.TabIndex = 2
-        Me.LblOlderThan.Text = "Clear Logs older than..."
-        '
-        'BtnClearLogs
-        '
-        Me.BtnClearLogs.Enabled = False
-        Me.BtnClearLogs.Location = New System.Drawing.Point(12, 54)
-        Me.BtnClearLogs.Name = "btnClearLogs"
-        Me.BtnClearLogs.Size = New System.Drawing.Size(322, 23)
-        Me.BtnClearLogs.TabIndex = 3
-        Me.BtnClearLogs.Text = "Clear Logs"
-        Me.BtnClearLogs.UseVisualStyleBackColor = True
-        '
-        'Clear_logs_older_than
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(344, 88)
-        Me.Controls.Add(Me.BtnClearLogs)
-        Me.Controls.Add(Me.LblOlderThan)
-        Me.Controls.Add(Me.DateTimePicker)
-        Me.Controls.Add(Me.LblLogCount)
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
-        Me.KeyPreview = True
-        Me.MaximizeBox = False
-        Me.MinimizeBox = False
-        Me.Name = "Clear_logs_older_than"
-        Me.Text = "Clear logs older than..."
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        LblLogCount = New Label()
+        DateTimePicker = New DateTimePicker()
+        LblOlderThan = New Label()
+        BtnClearLogs = New Button()
+        SuspendLayout()
+        ' 
+        ' LblLogCount
+        ' 
+        LblLogCount.AutoSize = True
+        LblLogCount.Location = New Point(14, 10)
+        LblLogCount.Margin = New Padding(4, 0, 4, 0)
+        LblLogCount.Name = "LblLogCount"
+        LblLogCount.Size = New Size(138, 15)
+        LblLogCount.TabIndex = 0
+        LblLogCount.Text = "Number of Log Entries: 0"
+        ' 
+        ' DateTimePicker
+        ' 
+        DateTimePicker.Location = New Point(156, 32)
+        DateTimePicker.Margin = New Padding(4, 3, 4, 3)
+        DateTimePicker.Name = "DateTimePicker"
+        DateTimePicker.Size = New Size(233, 23)
+        DateTimePicker.TabIndex = 1
+        ' 
+        ' LblOlderThan
+        ' 
+        LblOlderThan.AutoSize = True
+        LblOlderThan.Location = New Point(14, 39)
+        LblOlderThan.Margin = New Padding(4, 0, 4, 0)
+        LblOlderThan.Name = "LblOlderThan"
+        LblOlderThan.Size = New Size(128, 15)
+        LblOlderThan.TabIndex = 2
+        LblOlderThan.Text = "Clear Logs older than..."
+        ' 
+        ' BtnClearLogs
+        ' 
+        BtnClearLogs.Enabled = False
+        BtnClearLogs.Location = New Point(14, 62)
+        BtnClearLogs.Margin = New Padding(4, 3, 4, 3)
+        BtnClearLogs.Name = "BtnClearLogs"
+        BtnClearLogs.Size = New Size(376, 27)
+        BtnClearLogs.TabIndex = 3
+        BtnClearLogs.Text = "Clear Logs"
+        BtnClearLogs.UseVisualStyleBackColor = True
+        ' 
+        ' ClearLogsOlderThan
+        ' 
+        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(401, 102)
+        Controls.Add(BtnClearLogs)
+        Controls.Add(LblOlderThan)
+        Controls.Add(DateTimePicker)
+        Controls.Add(LblLogCount)
+        FormBorderStyle = FormBorderStyle.FixedSingle
+        KeyPreview = True
+        Margin = New Padding(4, 3, 4, 3)
+        MaximizeBox = False
+        MinimizeBox = False
+        Name = "ClearLogsOlderThan"
+        Text = "Clear logs older than..."
+        ResumeLayout(False)
+        PerformLayout()
 
     End Sub
 

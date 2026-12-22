@@ -24,1061 +24,1068 @@ Partial Class Form1
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Me.components = New System.ComponentModel.Container()
-        Me.BtnOpenLogLocation = New System.Windows.Forms.ToolStripMenuItem()
-        Me.LimitNumberOfIgnoredLogs = New System.Windows.Forms.ToolStripMenuItem()
-        Me.BtnOpenLogForViewing = New System.Windows.Forms.ToolStripMenuItem()
-        Me.BtnClearLog = New System.Windows.Forms.ToolStripMenuItem()
-        Me.BtnClearAllLogs = New System.Windows.Forms.ToolStripMenuItem()
-        Me.LogsOlderThanToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.OlderThan1DayToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.OlderThan2DaysToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.OlderThan3DaysToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.OlderThanAWeekToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.AlertsHistory = New System.Windows.Forms.ToolStripMenuItem()
-        Me.BtnSaveLogsToDisk = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ExportAllLogsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.StatusStrip = New System.Windows.Forms.StatusStrip()
-        Me.NumberOfLogs = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.LblItemsSelected = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.LblAutoSaved = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.LblLogFileSize = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.LblNumberOfIgnoredIncomingLogs = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.LblAutoScrollStatus = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.lblProcessUptime = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.lblDataWrittenToDisk = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.ChkEnableAutoScroll = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ChkDisableAutoScrollUponScrolling = New System.Windows.Forms.ToolStripMenuItem()
-        Me.AutomaticallyCheckForUpdates = New System.Windows.Forms.ToolStripMenuItem()
-        Me.AskToOpenExplorerWhenSavingData = New System.Windows.Forms.ToolStripMenuItem()
-        Me.BtnCheckForUpdates = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ChkEnableAutoSave = New System.Windows.Forms.ToolStripMenuItem()
-        Me.DeleteOldLogsAtMidnight = New System.Windows.Forms.ToolStripMenuItem()
-        Me.BackupOldLogsAfterClearingAtMidnight = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ChkEnableStartAtUserStartup = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ChkEnableTCPSyslogServer = New System.Windows.Forms.ToolStripMenuItem()
-        Me.StartUpDelay = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolTip = New System.Windows.Forms.ToolTip(Me.components)
-        Me.ChkRegExSearch = New System.Windows.Forms.CheckBox()
-        Me.MenuStrip = New System.Windows.Forms.MenuStrip()
-        Me.MainMenuToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.AboutToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ImportExportSettingsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ExportToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ImportToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.OpenWindowsExplorerToAppConfigFile = New System.Windows.Forms.ToolStripMenuItem()
-        Me.StopServerStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripMenuSeparator = New System.Windows.Forms.ToolStripSeparator()
-        Me.CloseMe = New System.Windows.Forms.ToolStripMenuItem()
-        Me.LogFunctionsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ClearNotificationLimits = New System.Windows.Forms.ToolStripMenuItem()
-        Me.IgnoredLogsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ClearIgnoredLogsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ViewIgnoredLogsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ViewLogBackups = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ZerooutIgnoredLogsCounterToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.SettingsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.BackupFileNameDateFormatChooser = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ChangeAlternatingColorToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ChangeFont = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ChangeSyslogServerPortToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ClearIgnoredStatsAtMidnight = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CompressBackupLogFilesToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ConfigureAlertsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ConfigureHostnames = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ConfigureIgnoredWordsAndPhrasesToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ConfigureReplacementsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ConfigureSysLogMirrorServers = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ConfigureTimeBetweenSameNotifications = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ConfirmDelete = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ChkDebug = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ChkDeselectItemAfterMinimizingWindow = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ChangeLogAutosaveIntervalToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ChkEnableConfirmCloseToolStripItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.IPv6Support = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ChkEnableRecordingOfIgnoredLogs = New System.Windows.Forms.ToolStripMenuItem()
-        Me.IncludeButtonsOnNotifications = New System.Windows.Forms.ToolStripMenuItem()
-        Me.IncludeCommasInDHMS = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ColLogsAutoFill = New System.Windows.Forms.ToolStripMenuItem()
-        Me.MinimizeToClockTray = New System.Windows.Forms.ToolStripMenuItem()
-        Me.NotificationLength = New System.Windows.Forms.ToolStripMenuItem()
-        Me.NotificationLengthLong = New System.Windows.Forms.ToolStripMenuItem()
-        Me.NotificationLengthShort = New System.Windows.Forms.ToolStripMenuItem()
-        Me.OnlySaveAlertedLogs = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ProcessReplacementsInSyslogDataFirst = New System.Windows.Forms.ToolStripMenuItem()
-        Me.RemoveNumbersFromRemoteApp = New System.Windows.Forms.ToolStripMenuItem()
-        Me.SaveIgnoredLogCount = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ShowCloseButtonOnNotifications = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ShowLogAsAlertedEvenIfLimitedByTime = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ShowRawLogOnLogViewer = New System.Windows.Forms.ToolStripMenuItem()
-        Me.DonationStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.LblSearchLabel = New System.Windows.Forms.Label()
-        Me.TxtSearchTerms = New System.Windows.Forms.TextBox()
-        Me.BtnSearch = New System.Windows.Forms.Button()
-        Me.ChkCaseInsensitiveSearch = New System.Windows.Forms.CheckBox()
-        Me.Logs = New System.Windows.Forms.DataGridView()
-        Me.ColTime = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.colServerTime = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.colLogType = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColIPAddress = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColHostname = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColRemoteProcess = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColLog = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColAlerts = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.colDelete = New System.Windows.Forms.DataGridViewCheckBoxColumn()
-        Me.LogsMenu = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.CopyLogTextToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CopyRawLogTextToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CreateAlertToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CreateIgnoredLogToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CreateReplacementToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.DeleteLogsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.DeleteSimilarLogsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ExportsLogsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.OpenLogViewerToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.NotifyIcon = New System.Windows.Forms.NotifyIcon(Me.components)
-        Me.IconMenu = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.ReOpenToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.LogsHeaderMenu = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.LogsMenuHideAlertsColumn = New System.Windows.Forms.ToolStripMenuItem()
-        Me.LogsMenuHideHostnameColumn = New System.Windows.Forms.ToolStripMenuItem()
-        Me.LogsMenuHideLogTypeColumn = New System.Windows.Forms.ToolStripMenuItem()
-        Me.LogsMenuHideServerTimeColumn = New System.Windows.Forms.ToolStripMenuItem()
-        Me.btnShowLimit = New System.Windows.Forms.Button()
-        Me.LoadingProgressBar = New System.Windows.Forms.ProgressBar()
-        Me.boxLimiter = New System.Windows.Forms.ComboBox()
-        Me.boxLimitBy = New System.Windows.Forms.ComboBox()
-        Me.lblLimitBy = New System.Windows.Forms.Label()
-        Me.BottomMenu = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.EnableAutoScrollToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.StatusStrip.SuspendLayout()
-        Me.MenuStrip.SuspendLayout()
-        CType(Me.Logs, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.LogsMenu.SuspendLayout()
-        Me.IconMenu.SuspendLayout()
-        Me.LogsHeaderMenu.SuspendLayout()
-        Me.BottomMenu.SuspendLayout()
-        Me.SuspendLayout()
-        '
-        'BtnOpenLogLocation
-        '
-        Me.BtnOpenLogLocation.Name = "BtnOpenLogLocation"
-        Me.BtnOpenLogLocation.Size = New System.Drawing.Size(239, 22)
-        Me.BtnOpenLogLocation.Text = "Open Log File Location"
-        '
-        'LimitNumberOfIgnoredLogs
-        '
-        Me.LimitNumberOfIgnoredLogs.Name = "LimitNumberOfIgnoredLogs"
-        Me.LimitNumberOfIgnoredLogs.Size = New System.Drawing.Size(239, 22)
-        Me.LimitNumberOfIgnoredLogs.Text = "Limit Number of Ignored Logs"
-        Me.LimitNumberOfIgnoredLogs.ToolTipText = "Limits the number of ignored logs that stored in system RAM by the program."
-        '
-        'BtnOpenLogForViewing
-        '
-        Me.BtnOpenLogForViewing.Name = "BtnOpenLogForViewing"
-        Me.BtnOpenLogForViewing.Size = New System.Drawing.Size(239, 22)
-        Me.BtnOpenLogForViewing.Text = "Open Log File for Viewing"
-        '
-        'BtnClearLog
-        '
-        Me.BtnClearLog.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.BtnClearAllLogs, Me.LogsOlderThanToolStripMenuItem})
-        Me.BtnClearLog.Enabled = False
-        Me.BtnClearLog.Name = "BtnClearLog"
-        Me.BtnClearLog.Size = New System.Drawing.Size(239, 22)
-        Me.BtnClearLog.Text = "Clear Logs"
-        '
-        'BtnClearAllLogs
-        '
-        Me.BtnClearAllLogs.Name = "BtnClearAllLogs"
-        Me.BtnClearAllLogs.Size = New System.Drawing.Size(165, 22)
-        Me.BtnClearAllLogs.Text = "All Logs"
-        '
-        'LogsOlderThanToolStripMenuItem
-        '
-        Me.LogsOlderThanToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.OlderThan1DayToolStripMenuItem, Me.OlderThan2DaysToolStripMenuItem, Me.OlderThan3DaysToolStripMenuItem, Me.OlderThanAWeekToolStripMenuItem})
-        Me.LogsOlderThanToolStripMenuItem.Name = "LogsOlderThanToolStripMenuItem"
-        Me.LogsOlderThanToolStripMenuItem.Size = New System.Drawing.Size(165, 22)
-        Me.LogsOlderThanToolStripMenuItem.Text = "Logs older than..."
-        '
-        'OlderThan1DayToolStripMenuItem
-        '
-        Me.OlderThan1DayToolStripMenuItem.Name = "OlderThan1DayToolStripMenuItem"
-        Me.OlderThan1DayToolStripMenuItem.Size = New System.Drawing.Size(169, 22)
-        Me.OlderThan1DayToolStripMenuItem.Text = "Older than 1 day"
-        '
-        'OlderThan2DaysToolStripMenuItem
-        '
-        Me.OlderThan2DaysToolStripMenuItem.Name = "OlderThan2DaysToolStripMenuItem"
-        Me.OlderThan2DaysToolStripMenuItem.Size = New System.Drawing.Size(169, 22)
-        Me.OlderThan2DaysToolStripMenuItem.Text = "Older than 2 days"
-        '
-        'OlderThan3DaysToolStripMenuItem
-        '
-        Me.OlderThan3DaysToolStripMenuItem.Name = "OlderThan3DaysToolStripMenuItem"
-        Me.OlderThan3DaysToolStripMenuItem.Size = New System.Drawing.Size(169, 22)
-        Me.OlderThan3DaysToolStripMenuItem.Text = "Older than 3 days"
-        '
-        'OlderThanAWeekToolStripMenuItem
-        '
-        Me.OlderThanAWeekToolStripMenuItem.Name = "OlderThanAWeekToolStripMenuItem"
-        Me.OlderThanAWeekToolStripMenuItem.Size = New System.Drawing.Size(169, 22)
-        Me.OlderThanAWeekToolStripMenuItem.Text = "Older than a week"
-        '
-        'AlertsHistory
-        '
-        Me.AlertsHistory.Name = "AlertsHistory"
-        Me.AlertsHistory.Size = New System.Drawing.Size(239, 22)
-        Me.AlertsHistory.Text = "Alerts History"
-        '
-        'BtnSaveLogsToDisk
-        '
-        Me.BtnSaveLogsToDisk.Enabled = False
-        Me.BtnSaveLogsToDisk.Name = "BtnSaveLogsToDisk"
-        Me.BtnSaveLogsToDisk.Size = New System.Drawing.Size(239, 22)
-        Me.BtnSaveLogsToDisk.Text = "Save Logs to Disk"
-        '
-        'ExportAllLogsToolStripMenuItem
-        '
-        Me.ExportAllLogsToolStripMenuItem.Name = "ExportAllLogsToolStripMenuItem"
-        Me.ExportAllLogsToolStripMenuItem.Size = New System.Drawing.Size(239, 22)
-        Me.ExportAllLogsToolStripMenuItem.Text = "Export All Logs"
-        '
-        'StatusStrip
-        '
-        Me.StatusStrip.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.NumberOfLogs, Me.LblItemsSelected, Me.LblAutoSaved, Me.LblLogFileSize, Me.LblNumberOfIgnoredIncomingLogs, Me.LblAutoScrollStatus, Me.lblProcessUptime, Me.lblDataWrittenToDisk})
-        Me.StatusStrip.Location = New System.Drawing.Point(0, 424)
-        Me.StatusStrip.Name = "StatusStrip"
-        Me.StatusStrip.Size = New System.Drawing.Size(1175, 22)
-        Me.StatusStrip.TabIndex = 4
-        Me.StatusStrip.Text = "StatusStrip"
-        '
-        'NumberOfLogs
-        '
-        Me.NumberOfLogs.Margin = New System.Windows.Forms.Padding(0, 3, 25, 2)
-        Me.NumberOfLogs.Name = "NumberOfLogs"
-        Me.NumberOfLogs.Size = New System.Drawing.Size(138, 17)
-        Me.NumberOfLogs.Text = "Number of Log Entries: 0"
-        '
-        'LblItemsSelected
-        '
-        Me.LblItemsSelected.Margin = New System.Windows.Forms.Padding(0, 3, 25, 2)
-        Me.LblItemsSelected.Name = "LblItemsSelected"
-        Me.LblItemsSelected.Size = New System.Drawing.Size(91, 17)
-        Me.LblItemsSelected.Text = "Selected Logs: 0"
-        Me.LblItemsSelected.Visible = False
-        '
-        'LblAutoSaved
-        '
-        Me.LblAutoSaved.Margin = New System.Windows.Forms.Padding(0, 3, 25, 2)
-        Me.LblAutoSaved.Name = "LblAutoSaved"
-        Me.LblAutoSaved.Size = New System.Drawing.Size(193, 17)
-        Me.LblAutoSaved.Text = "Last Auto-Saved At: (Not Specified)"
-        '
-        'LblLogFileSize
-        '
-        Me.LblLogFileSize.Margin = New System.Windows.Forms.Padding(0, 3, 25, 2)
-        Me.LblLogFileSize.Name = "LblLogFileSize"
-        Me.LblLogFileSize.Size = New System.Drawing.Size(156, 17)
-        Me.LblLogFileSize.Text = "Log File Size: (Not Specified)"
-        '
-        'LblNumberOfIgnoredIncomingLogs
-        '
-        Me.LblNumberOfIgnoredIncomingLogs.Margin = New System.Windows.Forms.Padding(0, 3, 25, 2)
-        Me.LblNumberOfIgnoredIncomingLogs.Name = "LblNumberOfIgnoredIncomingLogs"
-        Me.LblNumberOfIgnoredIncomingLogs.Size = New System.Drawing.Size(203, 17)
-        Me.LblNumberOfIgnoredIncomingLogs.Text = "Number of Ignored Incoming Logs: 0"
-        '
-        'LblAutoScrollStatus
-        '
-        Me.LblAutoScrollStatus.Margin = New System.Windows.Forms.Padding(0, 3, 25, 2)
-        Me.LblAutoScrollStatus.Name = "LblAutoScrollStatus"
-        Me.LblAutoScrollStatus.Size = New System.Drawing.Size(151, 17)
-        Me.LblAutoScrollStatus.Text = "Auto Scroll Status: Disabled"
-        '
-        'lblProcessUptime
-        '
-        Me.lblProcessUptime.Margin = New System.Windows.Forms.Padding(0, 3, 25, 2)
-        Me.lblProcessUptime.Name = "lblProcessUptime"
-        Me.lblProcessUptime.Size = New System.Drawing.Size(98, 15)
-        Me.lblProcessUptime.Text = "Program Uptime:"
-        '
-        'lblDataWrittenToDisk
-        '
-        Me.lblDataWrittenToDisk.Name = "lblDataWrittenToDisk"
-        Me.lblDataWrittenToDisk.Size = New System.Drawing.Size(155, 15)
-        Me.lblDataWrittenToDisk.Text = "Data Written to Disk: 0 Bytes"
-        '
-        'ChkEnableAutoScroll
-        '
-        Me.ChkEnableAutoScroll.CheckOnClick = True
-        Me.ChkEnableAutoScroll.Name = "ChkEnableAutoScroll"
-        Me.ChkEnableAutoScroll.Size = New System.Drawing.Size(319, 22)
-        Me.ChkEnableAutoScroll.Text = "Enable Auto Scroll"
-        '
-        'ChkDisableAutoScrollUponScrolling
-        '
-        Me.ChkDisableAutoScrollUponScrolling.CheckOnClick = True
-        Me.ChkDisableAutoScrollUponScrolling.Name = "ChkDisableAutoScrollUponScrolling"
-        Me.ChkDisableAutoScrollUponScrolling.Size = New System.Drawing.Size(319, 22)
-        Me.ChkDisableAutoScrollUponScrolling.Text = "        Disable Auto Scroll upon scrolling"
-        '
-        'AutomaticallyCheckForUpdates
-        '
-        Me.AutomaticallyCheckForUpdates.CheckOnClick = True
-        Me.AutomaticallyCheckForUpdates.Name = "AutomaticallyCheckForUpdates"
-        Me.AutomaticallyCheckForUpdates.Size = New System.Drawing.Size(319, 22)
-        Me.AutomaticallyCheckForUpdates.Text = "Automatically Check for Updates"
-        '
-        'AskToOpenExplorerWhenSavingData
-        '
-        Me.AskToOpenExplorerWhenSavingData.CheckOnClick = True
-        Me.AskToOpenExplorerWhenSavingData.Name = "AskToOpenExplorerWhenSavingData"
-        Me.AskToOpenExplorerWhenSavingData.Size = New System.Drawing.Size(319, 22)
-        Me.AskToOpenExplorerWhenSavingData.Text = "Ask to open Explorer after saving a file to disk"
-        '
-        'BtnCheckForUpdates
-        '
-        Me.BtnCheckForUpdates.Name = "BtnCheckForUpdates"
-        Me.BtnCheckForUpdates.Size = New System.Drawing.Size(338, 22)
-        Me.BtnCheckForUpdates.Text = "Check for Updates"
-        '
-        'ChkEnableAutoSave
-        '
-        Me.ChkEnableAutoSave.CheckOnClick = True
-        Me.ChkEnableAutoSave.Name = "ChkEnableAutoSave"
-        Me.ChkEnableAutoSave.Size = New System.Drawing.Size(319, 22)
-        Me.ChkEnableAutoSave.Text = "Enable Auto Save"
-        '
-        'DeleteOldLogsAtMidnight
-        '
-        Me.DeleteOldLogsAtMidnight.CheckOnClick = True
-        Me.DeleteOldLogsAtMidnight.Name = "DeleteOldLogsAtMidnight"
-        Me.DeleteOldLogsAtMidnight.Size = New System.Drawing.Size(319, 22)
-        Me.DeleteOldLogsAtMidnight.Text = "Delete Old Logs at Midnight"
-        '
-        'BackupOldLogsAfterClearingAtMidnight
-        '
-        Me.BackupOldLogsAfterClearingAtMidnight.CheckOnClick = True
-        Me.BackupOldLogsAfterClearingAtMidnight.Enabled = False
-        Me.BackupOldLogsAfterClearingAtMidnight.Name = "BackupOldLogsAfterClearingAtMidnight"
-        Me.BackupOldLogsAfterClearingAtMidnight.Size = New System.Drawing.Size(319, 22)
-        Me.BackupOldLogsAfterClearingAtMidnight.Text = "        Backup old logs after clearing at midnight"
-        '
-        'ChkEnableStartAtUserStartup
-        '
-        Me.ChkEnableStartAtUserStartup.CheckOnClick = True
-        Me.ChkEnableStartAtUserStartup.Name = "ChkEnableStartAtUserStartup"
-        Me.ChkEnableStartAtUserStartup.Size = New System.Drawing.Size(319, 22)
-        Me.ChkEnableStartAtUserStartup.Text = "Enable Start at Startup"
-        '
-        'ChkEnableTCPSyslogServer
-        '
-        Me.ChkEnableTCPSyslogServer.CheckOnClick = True
-        Me.ChkEnableTCPSyslogServer.Name = "ChkEnableTCPSyslogServer"
-        Me.ChkEnableTCPSyslogServer.Size = New System.Drawing.Size(319, 22)
-        Me.ChkEnableTCPSyslogServer.Text = "Enable TCP Syslog Server"
-        '
-        'StartUpDelay
-        '
-        Me.StartUpDelay.Enabled = False
-        Me.StartUpDelay.Name = "StartUpDelay"
-        Me.StartUpDelay.Size = New System.Drawing.Size(319, 22)
-        Me.StartUpDelay.Text = "        Startup Delay"
-        '
-        'ChkRegExSearch
-        '
-        Me.ChkRegExSearch.AutoSize = True
-        Me.ChkRegExSearch.Location = New System.Drawing.Point(239, 31)
-        Me.ChkRegExSearch.Name = "ChkRegExSearch"
-        Me.ChkRegExSearch.Size = New System.Drawing.Size(63, 17)
-        Me.ChkRegExSearch.TabIndex = 16
-        Me.ChkRegExSearch.Text = "Regex?"
-        Me.ToolTip.SetToolTip(Me.ChkRegExSearch, "Be careful with regex searches, a malformed regex pattern may cause the program t" &
-        "o malfunction.")
-        Me.ChkRegExSearch.UseVisualStyleBackColor = True
-        '
-        'MenuStrip
-        '
-        Me.MenuStrip.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MainMenuToolStripMenuItem, Me.LogFunctionsToolStripMenuItem, Me.SettingsToolStripMenuItem, Me.DonationStripMenuItem})
-        Me.MenuStrip.Location = New System.Drawing.Point(0, 0)
-        Me.MenuStrip.Name = "MenuStrip"
-        Me.MenuStrip.Size = New System.Drawing.Size(1175, 24)
-        Me.MenuStrip.TabIndex = 12
-        Me.MenuStrip.Text = "MenuStrip1"
-        '
-        'MainMenuToolStripMenuItem
-        '
-        Me.MainMenuToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AboutToolStripMenuItem, Me.BtnCheckForUpdates, Me.ImportExportSettingsToolStripMenuItem, Me.OpenWindowsExplorerToAppConfigFile, Me.StopServerStripMenuItem, Me.ToolStripMenuSeparator, Me.CloseMe})
-        Me.MainMenuToolStripMenuItem.Name = "MainMenuToolStripMenuItem"
-        Me.MainMenuToolStripMenuItem.Size = New System.Drawing.Size(80, 20)
-        Me.MainMenuToolStripMenuItem.Text = "Main Menu"
-        '
-        'AboutToolStripMenuItem
-        '
-        Me.AboutToolStripMenuItem.Name = "AboutToolStripMenuItem"
-        Me.AboutToolStripMenuItem.Size = New System.Drawing.Size(338, 22)
-        Me.AboutToolStripMenuItem.Text = "About"
-        '
-        'ImportExportSettingsToolStripMenuItem
-        '
-        Me.ImportExportSettingsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ExportToolStripMenuItem, Me.ImportToolStripMenuItem})
-        Me.ImportExportSettingsToolStripMenuItem.Name = "ImportExportSettingsToolStripMenuItem"
-        Me.ImportExportSettingsToolStripMenuItem.Size = New System.Drawing.Size(338, 22)
-        Me.ImportExportSettingsToolStripMenuItem.Text = "Import/Export Program Settings"
-        '
-        'ExportToolStripMenuItem
-        '
-        Me.ExportToolStripMenuItem.Name = "ExportToolStripMenuItem"
-        Me.ExportToolStripMenuItem.Size = New System.Drawing.Size(110, 22)
-        Me.ExportToolStripMenuItem.Text = "Export"
-        '
-        'ImportToolStripMenuItem
-        '
-        Me.ImportToolStripMenuItem.Name = "ImportToolStripMenuItem"
-        Me.ImportToolStripMenuItem.Size = New System.Drawing.Size(110, 22)
-        Me.ImportToolStripMenuItem.Text = "Import"
-        '
-        'OpenWindowsExplorerToAppConfigFile
-        '
-        Me.OpenWindowsExplorerToAppConfigFile.Name = "OpenWindowsExplorerToAppConfigFile"
-        Me.OpenWindowsExplorerToAppConfigFile.Size = New System.Drawing.Size(338, 22)
-        Me.OpenWindowsExplorerToAppConfigFile.Text = "Open Windows Explorer to Application Config File"
-        '
-        'StopServerStripMenuItem
-        '
-        Me.StopServerStripMenuItem.Name = "StopServerStripMenuItem"
-        Me.StopServerStripMenuItem.Size = New System.Drawing.Size(338, 22)
-        Me.StopServerStripMenuItem.Text = "Stop Server"
-        '
-        'ToolStripMenuSeparator
-        '
-        Me.ToolStripMenuSeparator.Name = "ToolStripMenuSeparator"
-        Me.ToolStripMenuSeparator.Size = New System.Drawing.Size(335, 6)
-        '
-        'CloseMe
-        '
-        Me.CloseMe.Name = "CloseMe"
-        Me.CloseMe.Size = New System.Drawing.Size(338, 22)
-        Me.CloseMe.Text = "Close"
-        '
-        'LogFunctionsToolStripMenuItem
-        '
-        Me.LogFunctionsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AlertsHistory, Me.BtnClearLog, Me.ClearNotificationLimits, Me.ExportAllLogsToolStripMenuItem, Me.IgnoredLogsToolStripMenuItem, Me.LimitNumberOfIgnoredLogs, Me.BtnOpenLogLocation, Me.BtnOpenLogForViewing, Me.BtnSaveLogsToDisk, Me.ViewLogBackups, Me.ZerooutIgnoredLogsCounterToolStripMenuItem})
-        Me.LogFunctionsToolStripMenuItem.Name = "LogFunctionsToolStripMenuItem"
-        Me.LogFunctionsToolStripMenuItem.Size = New System.Drawing.Size(94, 20)
-        Me.LogFunctionsToolStripMenuItem.Text = "Log Functions"
-        '
-        'ClearNotificationLimits
-        '
-        Me.ClearNotificationLimits.Name = "ClearNotificationLimits"
-        Me.ClearNotificationLimits.Size = New System.Drawing.Size(239, 22)
-        Me.ClearNotificationLimits.Text = "Clear Notification Limits"
-        '
-        'IgnoredLogsToolStripMenuItem
-        '
-        Me.IgnoredLogsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ClearIgnoredLogsToolStripMenuItem, Me.ViewIgnoredLogsToolStripMenuItem})
-        Me.IgnoredLogsToolStripMenuItem.Name = "IgnoredLogsToolStripMenuItem"
-        Me.IgnoredLogsToolStripMenuItem.Size = New System.Drawing.Size(239, 22)
-        Me.IgnoredLogsToolStripMenuItem.Text = "Ignored Logs"
-        '
-        'ClearIgnoredLogsToolStripMenuItem
-        '
-        Me.ClearIgnoredLogsToolStripMenuItem.Enabled = False
-        Me.ClearIgnoredLogsToolStripMenuItem.Name = "ClearIgnoredLogsToolStripMenuItem"
-        Me.ClearIgnoredLogsToolStripMenuItem.Size = New System.Drawing.Size(101, 22)
-        Me.ClearIgnoredLogsToolStripMenuItem.Text = "Clear"
-        '
-        'ViewIgnoredLogsToolStripMenuItem
-        '
-        Me.ViewIgnoredLogsToolStripMenuItem.Name = "ViewIgnoredLogsToolStripMenuItem"
-        Me.ViewIgnoredLogsToolStripMenuItem.Size = New System.Drawing.Size(101, 22)
-        Me.ViewIgnoredLogsToolStripMenuItem.Text = "View"
-        '
-        'ViewLogBackups
-        '
-        Me.ViewLogBackups.Name = "ViewLogBackups"
-        Me.ViewLogBackups.Size = New System.Drawing.Size(239, 22)
-        Me.ViewLogBackups.Text = "View Log Backups"
-        Me.ViewLogBackups.Visible = False
-        '
-        'ZerooutIgnoredLogsCounterToolStripMenuItem
-        '
-        Me.ZerooutIgnoredLogsCounterToolStripMenuItem.Name = "ZerooutIgnoredLogsCounterToolStripMenuItem"
-        Me.ZerooutIgnoredLogsCounterToolStripMenuItem.Size = New System.Drawing.Size(239, 22)
-        Me.ZerooutIgnoredLogsCounterToolStripMenuItem.Text = "Zero-out Ignored Logs Counter"
-        '
-        'SettingsToolStripMenuItem
-        '
-        Me.SettingsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AskToOpenExplorerWhenSavingData, Me.AutomaticallyCheckForUpdates, Me.BackupFileNameDateFormatChooser, Me.ChangeAlternatingColorToolStripMenuItem, Me.ChangeFont, Me.ChangeSyslogServerPortToolStripMenuItem, Me.ClearIgnoredStatsAtMidnight, Me.CompressBackupLogFilesToolStripMenuItem, Me.ConfigureAlertsToolStripMenuItem, Me.ConfigureHostnames, Me.ConfigureIgnoredWordsAndPhrasesToolStripMenuItem, Me.ConfigureReplacementsToolStripMenuItem, Me.ConfigureSysLogMirrorServers, Me.ConfigureTimeBetweenSameNotifications, Me.ConfirmDelete, Me.ChkDebug, Me.ChkDeselectItemAfterMinimizingWindow, Me.DeleteOldLogsAtMidnight, Me.BackupOldLogsAfterClearingAtMidnight, Me.ChkEnableAutoSave, Me.ChangeLogAutosaveIntervalToolStripMenuItem, Me.ChkEnableAutoScroll, Me.ChkDisableAutoScrollUponScrolling, Me.ChkEnableConfirmCloseToolStripItem, Me.IPv6Support, Me.ChkEnableRecordingOfIgnoredLogs, Me.ChkEnableTCPSyslogServer, Me.ChkEnableStartAtUserStartup, Me.StartUpDelay, Me.IncludeButtonsOnNotifications, Me.IncludeCommasInDHMS, Me.ColLogsAutoFill, Me.MinimizeToClockTray, Me.NotificationLength, Me.OnlySaveAlertedLogs, Me.ProcessReplacementsInSyslogDataFirst, Me.RemoveNumbersFromRemoteApp, Me.SaveIgnoredLogCount, Me.ShowCloseButtonOnNotifications, Me.ShowLogAsAlertedEvenIfLimitedByTime, Me.ShowRawLogOnLogViewer})
-        Me.SettingsToolStripMenuItem.Name = "SettingsToolStripMenuItem"
-        Me.SettingsToolStripMenuItem.Size = New System.Drawing.Size(61, 20)
-        Me.SettingsToolStripMenuItem.Text = "Settings"
-        '
-        'BackupFileNameDateFormatChooser
-        '
-        Me.BackupFileNameDateFormatChooser.Name = "BackupFileNameDateFormatChooser"
-        Me.BackupFileNameDateFormatChooser.Size = New System.Drawing.Size(319, 22)
-        Me.BackupFileNameDateFormatChooser.Text = "Backup File Name Date Format Chooser"
-        '
-        'ChangeAlternatingColorToolStripMenuItem
-        '
-        Me.ChangeAlternatingColorToolStripMenuItem.Name = "ChangeAlternatingColorToolStripMenuItem"
-        Me.ChangeAlternatingColorToolStripMenuItem.Size = New System.Drawing.Size(319, 22)
-        Me.ChangeAlternatingColorToolStripMenuItem.Text = "Change Alternating Row Color"
-        '
-        'ChangeFont
-        '
-        Me.ChangeFont.Name = "ChangeFont"
-        Me.ChangeFont.Size = New System.Drawing.Size(319, 22)
-        Me.ChangeFont.Text = "Change Font"
-        '
-        'ChangeSyslogServerPortToolStripMenuItem
-        '
-        Me.ChangeSyslogServerPortToolStripMenuItem.Name = "ChangeSyslogServerPortToolStripMenuItem"
-        Me.ChangeSyslogServerPortToolStripMenuItem.Size = New System.Drawing.Size(319, 22)
-        Me.ChangeSyslogServerPortToolStripMenuItem.Text = "Change Syslog Server Port"
-        '
-        'ClearIgnoredStatsAtMidnight
-        '
-        Me.ClearIgnoredStatsAtMidnight.CheckOnClick = True
-        Me.ClearIgnoredStatsAtMidnight.Name = "ClearIgnoredStatsAtMidnight"
-        Me.ClearIgnoredStatsAtMidnight.Size = New System.Drawing.Size(319, 22)
-        Me.ClearIgnoredStatsAtMidnight.Text = "Clear Ignored Log Stats at Midnight"
-        '
-        'CompressBackupLogFilesToolStripMenuItem
-        '
-        Me.CompressBackupLogFilesToolStripMenuItem.CheckOnClick = True
-        Me.CompressBackupLogFilesToolStripMenuItem.Name = "CompressBackupLogFilesToolStripMenuItem"
-        Me.CompressBackupLogFilesToolStripMenuItem.Size = New System.Drawing.Size(319, 22)
-        Me.CompressBackupLogFilesToolStripMenuItem.Text = "Compress Backup Log Files"
-        '
-        'ConfigureAlertsToolStripMenuItem
-        '
-        Me.ConfigureAlertsToolStripMenuItem.Name = "ConfigureAlertsToolStripMenuItem"
-        Me.ConfigureAlertsToolStripMenuItem.Size = New System.Drawing.Size(319, 22)
-        Me.ConfigureAlertsToolStripMenuItem.Text = "Configure Alerts"
-        '
-        'ConfigureHostnames
-        '
-        Me.ConfigureHostnames.Name = "ConfigureHostnames"
-        Me.ConfigureHostnames.Size = New System.Drawing.Size(319, 22)
-        Me.ConfigureHostnames.Text = "Configure Custom Hostnames/Device Names"
-        '
-        'ConfigureIgnoredWordsAndPhrasesToolStripMenuItem
-        '
-        Me.ConfigureIgnoredWordsAndPhrasesToolStripMenuItem.Name = "ConfigureIgnoredWordsAndPhrasesToolStripMenuItem"
-        Me.ConfigureIgnoredWordsAndPhrasesToolStripMenuItem.Size = New System.Drawing.Size(319, 22)
-        Me.ConfigureIgnoredWordsAndPhrasesToolStripMenuItem.Text = "Configure Ignored Words and Phrases"
-        '
-        'ConfigureReplacementsToolStripMenuItem
-        '
-        Me.ConfigureReplacementsToolStripMenuItem.Name = "ConfigureReplacementsToolStripMenuItem"
-        Me.ConfigureReplacementsToolStripMenuItem.Size = New System.Drawing.Size(319, 22)
-        Me.ConfigureReplacementsToolStripMenuItem.Text = "Configure Replacements"
-        '
-        'ConfigureSysLogMirrorServers
-        '
-        Me.ConfigureSysLogMirrorServers.Name = "ConfigureSysLogMirrorServers"
-        Me.ConfigureSysLogMirrorServers.Size = New System.Drawing.Size(319, 22)
-        Me.ConfigureSysLogMirrorServers.Text = "Configure SysLog Mirror Clients"
-        '
-        'ConfigureTimeBetweenSameNotifications
-        '
-        Me.ConfigureTimeBetweenSameNotifications.Name = "ConfigureTimeBetweenSameNotifications"
-        Me.ConfigureTimeBetweenSameNotifications.Size = New System.Drawing.Size(319, 22)
-        Me.ConfigureTimeBetweenSameNotifications.Text = "Configure Time Between Same Notifications"
-        '
-        'ConfirmDelete
-        '
-        Me.ConfirmDelete.CheckOnClick = True
-        Me.ConfirmDelete.Name = "ConfirmDelete"
-        Me.ConfirmDelete.Size = New System.Drawing.Size(319, 22)
-        Me.ConfirmDelete.Text = "Confirm Deletion of Logs"
-        '
-        'ChkDebug
-        '
-        Me.ChkDebug.CheckOnClick = True
-        Me.ChkDebug.Name = "ChkDebug"
-        Me.ChkDebug.Size = New System.Drawing.Size(319, 22)
-        Me.ChkDebug.Text = "Debug Mode"
-        Me.ChkDebug.ToolTipText = "Enables debug data from the program to be written to the Syslog Data."
-        '
-        'ChkDeselectItemAfterMinimizingWindow
-        '
-        Me.ChkDeselectItemAfterMinimizingWindow.CheckOnClick = True
-        Me.ChkDeselectItemAfterMinimizingWindow.Name = "ChkDeselectItemAfterMinimizingWindow"
-        Me.ChkDeselectItemAfterMinimizingWindow.Size = New System.Drawing.Size(319, 22)
-        Me.ChkDeselectItemAfterMinimizingWindow.Text = "De-Select Items When Minimizing Window"
-        '
-        'ChangeLogAutosaveIntervalToolStripMenuItem
-        '
-        Me.ChangeLogAutosaveIntervalToolStripMenuItem.Name = "ChangeLogAutosaveIntervalToolStripMenuItem"
-        Me.ChangeLogAutosaveIntervalToolStripMenuItem.Size = New System.Drawing.Size(319, 22)
-        Me.ChangeLogAutosaveIntervalToolStripMenuItem.Text = "        Change Log Autosave Interval"
-        '
-        'ChkEnableConfirmCloseToolStripItem
-        '
-        Me.ChkEnableConfirmCloseToolStripItem.CheckOnClick = True
-        Me.ChkEnableConfirmCloseToolStripItem.Name = "ChkEnableConfirmCloseToolStripItem"
-        Me.ChkEnableConfirmCloseToolStripItem.Size = New System.Drawing.Size(319, 22)
-        Me.ChkEnableConfirmCloseToolStripItem.Text = "Enable Confirm Close"
-        '
-        'IPv6Support
-        '
-        Me.IPv6Support.CheckOnClick = True
-        Me.IPv6Support.Name = "IPv6Support"
-        Me.IPv6Support.Size = New System.Drawing.Size(319, 22)
-        Me.IPv6Support.Text = "Enable IPv6 Support"
-        '
-        'ChkEnableRecordingOfIgnoredLogs
-        '
-        Me.ChkEnableRecordingOfIgnoredLogs.CheckOnClick = True
-        Me.ChkEnableRecordingOfIgnoredLogs.Name = "ChkEnableRecordingOfIgnoredLogs"
-        Me.ChkEnableRecordingOfIgnoredLogs.Size = New System.Drawing.Size(319, 22)
-        Me.ChkEnableRecordingOfIgnoredLogs.Text = "Enable Recording of Ignored Logs"
-        Me.ChkEnableRecordingOfIgnoredLogs.ToolTipText = "When enabled, ignored logs are only stored in the program's memory and are not wr" &
-    "itten to disk."
-        '
-        'IncludeButtonsOnNotifications
-        '
-        Me.IncludeButtonsOnNotifications.CheckOnClick = True
-        Me.IncludeButtonsOnNotifications.Name = "IncludeButtonsOnNotifications"
-        Me.IncludeButtonsOnNotifications.Size = New System.Drawing.Size(319, 22)
-        Me.IncludeButtonsOnNotifications.Text = "Include Buttons on Notifications"
-        '
-        'IncludeCommasInDHMS
-        '
-        Me.IncludeCommasInDHMS.CheckOnClick = True
-        Me.IncludeCommasInDHMS.Name = "IncludeCommasInDHMS"
-        Me.IncludeCommasInDHMS.Size = New System.Drawing.Size(319, 22)
-        Me.IncludeCommasInDHMS.Text = "Include Commas in DHMS Strings"
-        Me.IncludeCommasInDHMS.ToolTipText = "Changes how DHMS strings are shown." & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & """d, h, m, s"" or ""d h m s"""
-        '
-        'ColLogsAutoFill
-        '
-        Me.ColLogsAutoFill.CheckOnClick = True
-        Me.ColLogsAutoFill.Name = "ColLogsAutoFill"
-        Me.ColLogsAutoFill.Size = New System.Drawing.Size(319, 22)
-        Me.ColLogsAutoFill.Text = "Log Column AutoFill"
-        '
-        'MinimizeToClockTray
-        '
-        Me.MinimizeToClockTray.CheckOnClick = True
-        Me.MinimizeToClockTray.Name = "MinimizeToClockTray"
-        Me.MinimizeToClockTray.Size = New System.Drawing.Size(319, 22)
-        Me.MinimizeToClockTray.Text = "Minimize to Clock Tray"
-        '
-        'NotificationLength
-        '
-        Me.NotificationLength.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.NotificationLengthLong, Me.NotificationLengthShort})
-        Me.NotificationLength.Name = "NotificationLength"
-        Me.NotificationLength.Size = New System.Drawing.Size(319, 22)
-        Me.NotificationLength.Text = "Notification Length"
-        '
-        'NotificationLengthLong
-        '
-        Me.NotificationLengthLong.CheckOnClick = True
-        Me.NotificationLengthLong.Name = "NotificationLengthLong"
-        Me.NotificationLengthLong.Size = New System.Drawing.Size(102, 22)
-        Me.NotificationLengthLong.Text = "Long"
-        '
-        'NotificationLengthShort
-        '
-        Me.NotificationLengthShort.CheckOnClick = True
-        Me.NotificationLengthShort.Name = "NotificationLengthShort"
-        Me.NotificationLengthShort.Size = New System.Drawing.Size(102, 22)
-        Me.NotificationLengthShort.Text = "Short"
-        '
-        'OnlySaveAlertedLogs
-        '
-        Me.OnlySaveAlertedLogs.CheckOnClick = True
-        Me.OnlySaveAlertedLogs.Name = "OnlySaveAlertedLogs"
-        Me.OnlySaveAlertedLogs.Size = New System.Drawing.Size(319, 22)
-        Me.OnlySaveAlertedLogs.Text = "Only Save Alerted Logs"
-        '
-        'ProcessReplacementsInSyslogDataFirst
-        '
-        Me.ProcessReplacementsInSyslogDataFirst.CheckOnClick = True
-        Me.ProcessReplacementsInSyslogDataFirst.Name = "ProcessReplacementsInSyslogDataFirst"
-        Me.ProcessReplacementsInSyslogDataFirst.Size = New System.Drawing.Size(319, 22)
-        Me.ProcessReplacementsInSyslogDataFirst.Text = "Process Replacements in Syslog Data First"
-        '
-        'RemoveNumbersFromRemoteApp
-        '
-        Me.RemoveNumbersFromRemoteApp.CheckOnClick = True
-        Me.RemoveNumbersFromRemoteApp.Name = "RemoveNumbersFromRemoteApp"
-        Me.RemoveNumbersFromRemoteApp.Size = New System.Drawing.Size(319, 22)
-        Me.RemoveNumbersFromRemoteApp.Text = "Remove Numbers From Remote App"
-        '
-        'SaveIgnoredLogCount
-        '
-        Me.SaveIgnoredLogCount.CheckOnClick = True
-        Me.SaveIgnoredLogCount.Name = "SaveIgnoredLogCount"
-        Me.SaveIgnoredLogCount.Size = New System.Drawing.Size(319, 22)
-        Me.SaveIgnoredLogCount.Text = "Save Ignored Log Count"
-        Me.SaveIgnoredLogCount.ToolTipText = "Saves the ignored log count and ignored rule stat data to disk for historical ana" &
-    "lysis." & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Before it was for the funzies, now this can be an incredible tool to hel" &
-    "p you fine tune rules."
-        '
-        'ShowCloseButtonOnNotifications
-        '
-        Me.ShowCloseButtonOnNotifications.CheckOnClick = True
-        Me.ShowCloseButtonOnNotifications.Name = "ShowCloseButtonOnNotifications"
-        Me.ShowCloseButtonOnNotifications.Size = New System.Drawing.Size(319, 22)
-        Me.ShowCloseButtonOnNotifications.Text = "Show Close Button on Notifications"
-        '
-        'ShowLogAsAlertedEvenIfLimitedByTime
-        '
-        Me.ShowLogAsAlertedEvenIfLimitedByTime.CheckOnClick = True
-        Me.ShowLogAsAlertedEvenIfLimitedByTime.Name = "ShowLogAsAlertedEvenIfLimitedByTime"
-        Me.ShowLogAsAlertedEvenIfLimitedByTime.Size = New System.Drawing.Size(319, 22)
-        Me.ShowLogAsAlertedEvenIfLimitedByTime.Text = "Show Log as Alerted Even if Limited by Time"
-        '
-        'ShowRawLogOnLogViewer
-        '
-        Me.ShowRawLogOnLogViewer.CheckOnClick = True
-        Me.ShowRawLogOnLogViewer.Name = "ShowRawLogOnLogViewer"
-        Me.ShowRawLogOnLogViewer.Size = New System.Drawing.Size(319, 22)
-        Me.ShowRawLogOnLogViewer.Text = "Show Raw Log on Log Viewer Window"
-        '
-        'DonationStripMenuItem
-        '
-        Me.DonationStripMenuItem.Name = "DonationStripMenuItem"
-        Me.DonationStripMenuItem.Size = New System.Drawing.Size(211, 20)
-        Me.DonationStripMenuItem.Text = "Donate to me via ""Buy Me A Coffee"""
-        '
-        'LblSearchLabel
-        '
-        Me.LblSearchLabel.AutoSize = True
-        Me.LblSearchLabel.Location = New System.Drawing.Point(12, 31)
-        Me.LblSearchLabel.Name = "LblSearchLabel"
-        Me.LblSearchLabel.Size = New System.Drawing.Size(67, 13)
-        Me.LblSearchLabel.TabIndex = 13
-        Me.LblSearchLabel.Text = "Search Logs"
-        '
-        'TxtSearchTerms
-        '
-        Me.TxtSearchTerms.Location = New System.Drawing.Point(85, 28)
-        Me.TxtSearchTerms.Name = "TxtSearchTerms"
-        Me.TxtSearchTerms.Size = New System.Drawing.Size(148, 20)
-        Me.TxtSearchTerms.TabIndex = 14
-        '
-        'BtnSearch
-        '
-        Me.BtnSearch.Location = New System.Drawing.Point(851, 27)
-        Me.BtnSearch.Name = "BtnSearch"
-        Me.BtnSearch.Size = New System.Drawing.Size(52, 23)
-        Me.BtnSearch.TabIndex = 15
-        Me.BtnSearch.Text = "Search"
-        Me.BtnSearch.UseVisualStyleBackColor = True
-        '
-        'ChkCaseInsensitiveSearch
-        '
-        Me.ChkCaseInsensitiveSearch.AutoSize = True
-        Me.ChkCaseInsensitiveSearch.Checked = True
-        Me.ChkCaseInsensitiveSearch.CheckState = System.Windows.Forms.CheckState.Checked
-        Me.ChkCaseInsensitiveSearch.Location = New System.Drawing.Point(308, 31)
-        Me.ChkCaseInsensitiveSearch.Name = "ChkCaseInsensitiveSearch"
-        Me.ChkCaseInsensitiveSearch.Size = New System.Drawing.Size(109, 17)
-        Me.ChkCaseInsensitiveSearch.TabIndex = 17
-        Me.ChkCaseInsensitiveSearch.Text = "Case Insensitive?"
-        Me.ChkCaseInsensitiveSearch.UseVisualStyleBackColor = True
-        '
-        'Logs
-        '
-        Me.Logs.AllowUserToAddRows = False
-        Me.Logs.AllowUserToOrderColumns = True
-        Me.Logs.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Logs.BackgroundColor = System.Drawing.SystemColors.ButtonHighlight
-        Me.Logs.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.Logs.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.ColTime, Me.colServerTime, Me.colLogType, Me.ColIPAddress, Me.ColHostname, Me.ColRemoteProcess, Me.ColLog, Me.ColAlerts, Me.colDelete})
-        Me.Logs.ContextMenuStrip = Me.LogsMenu
-        Me.Logs.Location = New System.Drawing.Point(12, 52)
-        Me.Logs.Name = "Logs"
-        Me.Logs.ReadOnly = True
-        Me.Logs.RowHeadersVisible = False
-        Me.Logs.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.Logs.Size = New System.Drawing.Size(1151, 369)
-        Me.Logs.TabIndex = 18
-        '
-        'ColTime
-        '
-        Me.ColTime.HeaderText = "Time"
-        Me.ColTime.Name = "ColTime"
-        Me.ColTime.ReadOnly = True
-        Me.ColTime.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
-        Me.ColTime.ToolTipText = "The time at which the log entry came in."
-        '
-        'colServerTime
-        '
-        Me.colServerTime.HeaderText = "Server Time"
-        Me.colServerTime.Name = "colServerTime"
-        Me.colServerTime.ReadOnly = True
-        Me.colServerTime.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
-        Me.colServerTime.ToolTipText = "The time on the server at which the log entry came in."
-        '
-        'colLogType
-        '
-        Me.colLogType.HeaderText = "Log Type"
-        Me.colLogType.Name = "colLogType"
-        Me.colLogType.ReadOnly = True
-        Me.colLogType.Width = 200
-        '
-        'ColIPAddress
-        '
-        Me.ColIPAddress.HeaderText = "IP Address"
-        Me.ColIPAddress.Name = "ColIPAddress"
-        Me.ColIPAddress.ReadOnly = True
-        Me.ColIPAddress.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
-        Me.ColIPAddress.ToolTipText = "The IP address of the system from which the log came from."
-        '
-        'ColHostname
-        '
-        Me.ColHostname.HeaderText = "Hostname/Device Name"
-        Me.ColHostname.Name = "ColHostname"
-        Me.ColHostname.ReadOnly = True
-        Me.ColHostname.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
-        Me.ColHostname.Width = 150
-        '
-        'ColRemoteProcess
-        '
-        Me.ColRemoteProcess.HeaderText = "Remote Process"
-        Me.ColRemoteProcess.Name = "ColRemoteProcess"
-        Me.ColRemoteProcess.ReadOnly = True
-        Me.ColRemoteProcess.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
-        Me.ColRemoteProcess.Width = 150
-        '
-        'ColLog
-        '
-        Me.ColLog.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.ColLog.HeaderText = "Log"
-        Me.ColLog.Name = "ColLog"
-        Me.ColLog.ReadOnly = True
-        Me.ColLog.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
-        Me.ColLog.ToolTipText = "The text contents of the log."
-        '
-        'ColAlerts
-        '
-        Me.ColAlerts.HeaderText = "Alerted"
-        Me.ColAlerts.Name = "ColAlerts"
-        Me.ColAlerts.ReadOnly = True
-        Me.ColAlerts.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
-        Me.ColAlerts.ToolTipText = "Yes or No. Indicates if the log entry triggered an alert from this program."
-        Me.ColAlerts.Width = 50
-        '
-        'colDelete
-        '
-        Me.colDelete.HeaderText = "Delete?"
-        Me.colDelete.Name = "colDelete"
-        Me.colDelete.ReadOnly = True
-        Me.colDelete.Width = 60
-        '
-        'LogsMenu
-        '
-        Me.LogsMenu.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CopyLogTextToolStripMenuItem, Me.CopyRawLogTextToolStripMenuItem, Me.CreateAlertToolStripMenuItem, Me.CreateIgnoredLogToolStripMenuItem, Me.CreateReplacementToolStripMenuItem, Me.DeleteLogsToolStripMenuItem, Me.DeleteSimilarLogsToolStripMenuItem, Me.ExportsLogsToolStripMenuItem, Me.OpenLogViewerToolStripMenuItem})
-        Me.LogsMenu.Name = "LogsMenu"
-        Me.LogsMenu.Size = New System.Drawing.Size(183, 202)
-        '
-        'CopyLogTextToolStripMenuItem
-        '
-        Me.CopyLogTextToolStripMenuItem.Name = "CopyLogTextToolStripMenuItem"
-        Me.CopyLogTextToolStripMenuItem.Size = New System.Drawing.Size(182, 22)
-        Me.CopyLogTextToolStripMenuItem.Text = "Copy Log Text"
-        '
-        'CopyRawLogTextToolStripMenuItem
-        '
-        Me.CopyRawLogTextToolStripMenuItem.Name = "CopyRawLogTextToolStripMenuItem"
-        Me.CopyRawLogTextToolStripMenuItem.Size = New System.Drawing.Size(182, 22)
-        Me.CopyRawLogTextToolStripMenuItem.Text = "Copy Raw Log Text"
-        '
-        'CreateAlertToolStripMenuItem
-        '
-        Me.CreateAlertToolStripMenuItem.Name = "CreateAlertToolStripMenuItem"
-        Me.CreateAlertToolStripMenuItem.Size = New System.Drawing.Size(182, 22)
-        Me.CreateAlertToolStripMenuItem.Text = "Create Alert"
-        '
-        'CreateIgnoredLogToolStripMenuItem
-        '
-        Me.CreateIgnoredLogToolStripMenuItem.Name = "CreateIgnoredLogToolStripMenuItem"
-        Me.CreateIgnoredLogToolStripMenuItem.Size = New System.Drawing.Size(182, 22)
-        Me.CreateIgnoredLogToolStripMenuItem.Text = "Create Ignored Log"
-        '
-        'CreateReplacementToolStripMenuItem
-        '
-        Me.CreateReplacementToolStripMenuItem.Name = "CreateReplacementToolStripMenuItem"
-        Me.CreateReplacementToolStripMenuItem.Size = New System.Drawing.Size(182, 22)
-        Me.CreateReplacementToolStripMenuItem.Text = "Create Replacement"
-        '
-        'DeleteLogsToolStripMenuItem
-        '
-        Me.DeleteLogsToolStripMenuItem.Name = "DeleteLogsToolStripMenuItem"
-        Me.DeleteLogsToolStripMenuItem.Size = New System.Drawing.Size(182, 22)
-        Me.DeleteLogsToolStripMenuItem.Text = "Delete Selected Logs"
-        '
-        'DeleteSimilarLogsToolStripMenuItem
-        '
-        Me.DeleteSimilarLogsToolStripMenuItem.Name = "DeleteSimilarLogsToolStripMenuItem"
-        Me.DeleteSimilarLogsToolStripMenuItem.Size = New System.Drawing.Size(182, 22)
-        Me.DeleteSimilarLogsToolStripMenuItem.Text = "Delete Similar Logs"
-        '
-        'ExportsLogsToolStripMenuItem
-        '
-        Me.ExportsLogsToolStripMenuItem.Name = "ExportsLogsToolStripMenuItem"
-        Me.ExportsLogsToolStripMenuItem.Size = New System.Drawing.Size(182, 22)
-        Me.ExportsLogsToolStripMenuItem.Text = "Export Selected Logs"
-        '
-        'OpenLogViewerToolStripMenuItem
-        '
-        Me.OpenLogViewerToolStripMenuItem.Name = "OpenLogViewerToolStripMenuItem"
-        Me.OpenLogViewerToolStripMenuItem.Size = New System.Drawing.Size(182, 22)
-        Me.OpenLogViewerToolStripMenuItem.Text = "Open Log Viewer"
-        '
-        'NotifyIcon
-        '
-        Me.NotifyIcon.ContextMenuStrip = Me.IconMenu
-        Me.NotifyIcon.Text = "NotifyIcon"
-        Me.NotifyIcon.Visible = True
-        '
-        'IconMenu
-        '
-        Me.IconMenu.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ReOpenToolStripMenuItem})
-        Me.IconMenu.Name = "IconMenu"
-        Me.IconMenu.Size = New System.Drawing.Size(122, 26)
-        '
-        'ReOpenToolStripMenuItem
-        '
-        Me.ReOpenToolStripMenuItem.Name = "ReOpenToolStripMenuItem"
-        Me.ReOpenToolStripMenuItem.Size = New System.Drawing.Size(121, 22)
-        Me.ReOpenToolStripMenuItem.Text = "Re-Open"
-        '
-        'LogsHeaderMenu
-        '
-        Me.LogsHeaderMenu.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.LogsMenuHideAlertsColumn, Me.LogsMenuHideHostnameColumn, Me.LogsMenuHideLogTypeColumn, Me.LogsMenuHideServerTimeColumn})
-        Me.LogsHeaderMenu.Name = "LogsHeaderMenu"
-        Me.LogsHeaderMenu.Size = New System.Drawing.Size(217, 92)
-        '
-        'LogsMenuHideAlertsColumn
-        '
-        Me.LogsMenuHideAlertsColumn.Name = "LogsMenuHideAlertsColumn"
-        Me.LogsMenuHideAlertsColumn.Size = New System.Drawing.Size(216, 22)
-        Me.LogsMenuHideAlertsColumn.Text = "Hide 'Alerts' Column"
-        '
-        'LogsMenuHideHostnameColumn
-        '
-        Me.LogsMenuHideHostnameColumn.Name = "LogsMenuHideHostnameColumn"
-        Me.LogsMenuHideHostnameColumn.Size = New System.Drawing.Size(216, 22)
-        Me.LogsMenuHideHostnameColumn.Text = "Hide 'Hostname' Column"
-        '
-        'LogsMenuHideLogTypeColumn
-        '
-        Me.LogsMenuHideLogTypeColumn.Name = "LogsMenuHideLogTypeColumn"
-        Me.LogsMenuHideLogTypeColumn.Size = New System.Drawing.Size(216, 22)
-        Me.LogsMenuHideLogTypeColumn.Text = "Hide 'Log Type' Column"
-        '
-        'LogsMenuHideServerTimeColumn
-        '
-        Me.LogsMenuHideServerTimeColumn.Name = "LogsMenuHideServerTimeColumn"
-        Me.LogsMenuHideServerTimeColumn.Size = New System.Drawing.Size(216, 22)
-        Me.LogsMenuHideServerTimeColumn.Text = "Hide 'Server Time' Column"
-        '
-        'btnShowLimit
-        '
-        Me.btnShowLimit.Enabled = False
-        Me.btnShowLimit.Location = New System.Drawing.Point(909, 27)
-        Me.btnShowLimit.Name = "btnShowLimit"
-        Me.btnShowLimit.Size = New System.Drawing.Size(39, 23)
-        Me.btnShowLimit.TabIndex = 45
-        Me.btnShowLimit.Text = "Limit"
-        Me.btnShowLimit.UseVisualStyleBackColor = True
-        '
-        'LoadingProgressBar
-        '
-        Me.LoadingProgressBar.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.LoadingProgressBar.Location = New System.Drawing.Point(954, 28)
-        Me.LoadingProgressBar.Name = "LoadingProgressBar"
-        Me.LoadingProgressBar.Size = New System.Drawing.Size(209, 23)
-        Me.LoadingProgressBar.TabIndex = 19
-        Me.LoadingProgressBar.Visible = False
-        '
-        'boxLimiter
-        '
-        Me.boxLimiter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.boxLimiter.Enabled = False
-        Me.boxLimiter.FormattingEnabled = True
-        Me.boxLimiter.Location = New System.Drawing.Point(595, 29)
-        Me.boxLimiter.Name = "boxLimiter"
-        Me.boxLimiter.Size = New System.Drawing.Size(250, 21)
-        Me.boxLimiter.Sorted = True
-        Me.boxLimiter.TabIndex = 44
-        '
-        'boxLimitBy
-        '
-        Me.boxLimitBy.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.boxLimitBy.FormattingEnabled = True
-        Me.boxLimitBy.Items.AddRange(New Object() {"(Not Specified)", "Log Type", "Remote Process", "Source Hostname", "Source IP Address"})
-        Me.boxLimitBy.Location = New System.Drawing.Point(468, 29)
-        Me.boxLimitBy.Name = "boxLimitBy"
-        Me.boxLimitBy.Size = New System.Drawing.Size(121, 21)
-        Me.boxLimitBy.TabIndex = 43
-        '
-        'lblLimitBy
-        '
-        Me.lblLimitBy.AutoSize = True
-        Me.lblLimitBy.Location = New System.Drawing.Point(423, 32)
-        Me.lblLimitBy.Name = "lblLimitBy"
-        Me.lblLimitBy.Size = New System.Drawing.Size(46, 13)
-        Me.lblLimitBy.TabIndex = 42
-        Me.lblLimitBy.Text = "Limit By:"
-        '
-        'BottomMenu
-        '
-        Me.BottomMenu.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.EnableAutoScrollToolStripMenuItem})
-        Me.BottomMenu.Name = "BottomMenu"
-        Me.BottomMenu.Size = New System.Drawing.Size(171, 26)
-        '
-        'EnableAutoScrollToolStripMenuItem
-        '
-        Me.EnableAutoScrollToolStripMenuItem.CheckOnClick = True
-        Me.EnableAutoScrollToolStripMenuItem.Name = "EnableAutoScrollToolStripMenuItem"
-        Me.EnableAutoScrollToolStripMenuItem.Size = New System.Drawing.Size(170, 22)
-        Me.EnableAutoScrollToolStripMenuItem.Text = "Enable Auto Scroll"
-        '
-        'Form1
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1175, 446)
-        Me.Controls.Add(Me.btnShowLimit)
-        Me.Controls.Add(Me.LoadingProgressBar)
-        Me.Controls.Add(Me.Logs)
-        Me.Controls.Add(Me.ChkCaseInsensitiveSearch)
-        Me.Controls.Add(Me.ChkRegExSearch)
-        Me.Controls.Add(Me.BtnSearch)
-        Me.Controls.Add(Me.TxtSearchTerms)
-        Me.Controls.Add(Me.LblSearchLabel)
-        Me.Controls.Add(Me.StatusStrip)
-        Me.Controls.Add(Me.MenuStrip)
-        Me.Controls.Add(Me.boxLimiter)
-        Me.Controls.Add(Me.boxLimitBy)
-        Me.Controls.Add(Me.lblLimitBy)
-        Me.MainMenuStrip = Me.MenuStrip
-        Me.MinimumSize = New System.Drawing.Size(1191, 485)
-        Me.Name = "Form1"
-        Me.Text = "Free SysLog Server"
-        Me.StatusStrip.ResumeLayout(False)
-        Me.StatusStrip.PerformLayout()
-        Me.MenuStrip.ResumeLayout(False)
-        Me.MenuStrip.PerformLayout()
-        CType(Me.Logs, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.LogsMenu.ResumeLayout(False)
-        Me.IconMenu.ResumeLayout(False)
-        Me.LogsHeaderMenu.ResumeLayout(False)
-        Me.BottomMenu.ResumeLayout(False)
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        components = New ComponentModel.Container()
+        BtnOpenLogLocation = New ToolStripMenuItem()
+        LimitNumberOfIgnoredLogs = New ToolStripMenuItem()
+        BtnOpenLogForViewing = New ToolStripMenuItem()
+        BtnClearLog = New ToolStripMenuItem()
+        BtnClearAllLogs = New ToolStripMenuItem()
+        LogsOlderThanToolStripMenuItem = New ToolStripMenuItem()
+        OlderThan1DayToolStripMenuItem = New ToolStripMenuItem()
+        OlderThan2DaysToolStripMenuItem = New ToolStripMenuItem()
+        OlderThan3DaysToolStripMenuItem = New ToolStripMenuItem()
+        OlderThanAWeekToolStripMenuItem = New ToolStripMenuItem()
+        AlertsHistory = New ToolStripMenuItem()
+        BtnSaveLogsToDisk = New ToolStripMenuItem()
+        ExportAllLogsToolStripMenuItem = New ToolStripMenuItem()
+        StatusStrip = New StatusStrip()
+        NumberOfLogs = New ToolStripStatusLabel()
+        LblItemsSelected = New ToolStripStatusLabel()
+        LblAutoSaved = New ToolStripStatusLabel()
+        LblLogFileSize = New ToolStripStatusLabel()
+        LblNumberOfIgnoredIncomingLogs = New ToolStripStatusLabel()
+        LblAutoScrollStatus = New ToolStripStatusLabel()
+        lblProcessUptime = New ToolStripStatusLabel()
+        lblDataWrittenToDisk = New ToolStripStatusLabel()
+        ChkEnableAutoScroll = New ToolStripMenuItem()
+        ChkDisableAutoScrollUponScrolling = New ToolStripMenuItem()
+        AutomaticallyCheckForUpdates = New ToolStripMenuItem()
+        AskToOpenExplorerWhenSavingData = New ToolStripMenuItem()
+        BtnCheckForUpdates = New ToolStripMenuItem()
+        ChkEnableAutoSave = New ToolStripMenuItem()
+        DeleteOldLogsAtMidnight = New ToolStripMenuItem()
+        BackupOldLogsAfterClearingAtMidnight = New ToolStripMenuItem()
+        ChkEnableStartAtUserStartup = New ToolStripMenuItem()
+        ChkEnableTCPSyslogServer = New ToolStripMenuItem()
+        StartUpDelay = New ToolStripMenuItem()
+        ToolTip = New ToolTip(components)
+        ChkRegExSearch = New CheckBox()
+        MenuStrip = New MenuStrip()
+        MainMenuToolStripMenuItem = New ToolStripMenuItem()
+        AboutToolStripMenuItem = New ToolStripMenuItem()
+        ImportExportSettingsToolStripMenuItem = New ToolStripMenuItem()
+        ExportToolStripMenuItem = New ToolStripMenuItem()
+        ImportToolStripMenuItem = New ToolStripMenuItem()
+        OpenWindowsExplorerToAppConfigFile = New ToolStripMenuItem()
+        StopServerStripMenuItem = New ToolStripMenuItem()
+        ToolStripMenuSeparator = New ToolStripSeparator()
+        CloseMe = New ToolStripMenuItem()
+        LogFunctionsToolStripMenuItem = New ToolStripMenuItem()
+        ClearNotificationLimits = New ToolStripMenuItem()
+        IgnoredLogsToolStripMenuItem = New ToolStripMenuItem()
+        ClearIgnoredLogsToolStripMenuItem = New ToolStripMenuItem()
+        ViewIgnoredLogsToolStripMenuItem = New ToolStripMenuItem()
+        ViewLogBackups = New ToolStripMenuItem()
+        ZerooutIgnoredLogsCounterToolStripMenuItem = New ToolStripMenuItem()
+        SettingsToolStripMenuItem = New ToolStripMenuItem()
+        BackupFileNameDateFormatChooser = New ToolStripMenuItem()
+        ChangeAlternatingColorToolStripMenuItem = New ToolStripMenuItem()
+        ChangeFont = New ToolStripMenuItem()
+        ChangeSyslogServerPortToolStripMenuItem = New ToolStripMenuItem()
+        ClearIgnoredStatsAtMidnight = New ToolStripMenuItem()
+        CompressBackupLogFilesToolStripMenuItem = New ToolStripMenuItem()
+        ConfigureAlertsToolStripMenuItem = New ToolStripMenuItem()
+        ConfigureHostnames = New ToolStripMenuItem()
+        ConfigureIgnoredWordsAndPhrasesToolStripMenuItem = New ToolStripMenuItem()
+        ConfigureReplacementsToolStripMenuItem = New ToolStripMenuItem()
+        ConfigureSysLogMirrorServers = New ToolStripMenuItem()
+        ConfigureTimeBetweenSameNotifications = New ToolStripMenuItem()
+        ConfirmDelete = New ToolStripMenuItem()
+        ChkDebug = New ToolStripMenuItem()
+        ChkDeselectItemAfterMinimizingWindow = New ToolStripMenuItem()
+        ChangeLogAutosaveIntervalToolStripMenuItem = New ToolStripMenuItem()
+        ChkEnableConfirmCloseToolStripItem = New ToolStripMenuItem()
+        IPv6Support = New ToolStripMenuItem()
+        ChkEnableRecordingOfIgnoredLogs = New ToolStripMenuItem()
+        IncludeButtonsOnNotifications = New ToolStripMenuItem()
+        IncludeCommasInDHMS = New ToolStripMenuItem()
+        ColLogsAutoFill = New ToolStripMenuItem()
+        MinimizeToClockTray = New ToolStripMenuItem()
+        NotificationLength = New ToolStripMenuItem()
+        NotificationLengthLong = New ToolStripMenuItem()
+        NotificationLengthShort = New ToolStripMenuItem()
+        OnlySaveAlertedLogs = New ToolStripMenuItem()
+        ProcessReplacementsInSyslogDataFirst = New ToolStripMenuItem()
+        RemoveNumbersFromRemoteApp = New ToolStripMenuItem()
+        SaveIgnoredLogCount = New ToolStripMenuItem()
+        ShowCloseButtonOnNotifications = New ToolStripMenuItem()
+        ShowLogAsAlertedEvenIfLimitedByTime = New ToolStripMenuItem()
+        ShowRawLogOnLogViewer = New ToolStripMenuItem()
+        DonationStripMenuItem = New ToolStripMenuItem()
+        LblSearchLabel = New Label()
+        TxtSearchTerms = New TextBox()
+        BtnSearch = New Button()
+        ChkCaseInsensitiveSearch = New CheckBox()
+        Logs = New DataGridView()
+        ColTime = New DataGridViewTextBoxColumn()
+        colServerTime = New DataGridViewTextBoxColumn()
+        colLogType = New DataGridViewTextBoxColumn()
+        ColIPAddress = New DataGridViewTextBoxColumn()
+        ColHostname = New DataGridViewTextBoxColumn()
+        ColRemoteProcess = New DataGridViewTextBoxColumn()
+        ColLog = New DataGridViewTextBoxColumn()
+        ColAlerts = New DataGridViewTextBoxColumn()
+        colDelete = New DataGridViewCheckBoxColumn()
+        LogsMenu = New ContextMenuStrip(components)
+        CopyLogTextToolStripMenuItem = New ToolStripMenuItem()
+        CopyRawLogTextToolStripMenuItem = New ToolStripMenuItem()
+        CreateAlertToolStripMenuItem = New ToolStripMenuItem()
+        CreateIgnoredLogToolStripMenuItem = New ToolStripMenuItem()
+        CreateReplacementToolStripMenuItem = New ToolStripMenuItem()
+        DeleteLogsToolStripMenuItem = New ToolStripMenuItem()
+        DeleteSimilarLogsToolStripMenuItem = New ToolStripMenuItem()
+        ExportsLogsToolStripMenuItem = New ToolStripMenuItem()
+        OpenLogViewerToolStripMenuItem = New ToolStripMenuItem()
+        NotifyIcon = New NotifyIcon(components)
+        IconMenu = New ContextMenuStrip(components)
+        ReOpenToolStripMenuItem = New ToolStripMenuItem()
+        LogsHeaderMenu = New ContextMenuStrip(components)
+        LogsMenuHideAlertsColumn = New ToolStripMenuItem()
+        LogsMenuHideHostnameColumn = New ToolStripMenuItem()
+        LogsMenuHideLogTypeColumn = New ToolStripMenuItem()
+        LogsMenuHideServerTimeColumn = New ToolStripMenuItem()
+        btnShowLimit = New Button()
+        LoadingProgressBar = New ProgressBar()
+        boxLimiter = New ComboBox()
+        boxLimitBy = New ComboBox()
+        lblLimitBy = New Label()
+        BottomMenu = New ContextMenuStrip(components)
+        EnableAutoScrollToolStripMenuItem = New ToolStripMenuItem()
+        StatusStrip.SuspendLayout()
+        MenuStrip.SuspendLayout()
+        CType(Logs, ComponentModel.ISupportInitialize).BeginInit()
+        LogsMenu.SuspendLayout()
+        IconMenu.SuspendLayout()
+        LogsHeaderMenu.SuspendLayout()
+        BottomMenu.SuspendLayout()
+        SuspendLayout()
+        ' 
+        ' BtnOpenLogLocation
+        ' 
+        BtnOpenLogLocation.Name = "BtnOpenLogLocation"
+        BtnOpenLogLocation.Size = New Size(239, 22)
+        BtnOpenLogLocation.Text = "Open Log File Location"
+        ' 
+        ' LimitNumberOfIgnoredLogs
+        ' 
+        LimitNumberOfIgnoredLogs.Name = "LimitNumberOfIgnoredLogs"
+        LimitNumberOfIgnoredLogs.Size = New Size(239, 22)
+        LimitNumberOfIgnoredLogs.Text = "Limit Number of Ignored Logs"
+        LimitNumberOfIgnoredLogs.ToolTipText = "Limits the number of ignored logs that stored in system RAM by the program."
+        ' 
+        ' BtnOpenLogForViewing
+        ' 
+        BtnOpenLogForViewing.Name = "BtnOpenLogForViewing"
+        BtnOpenLogForViewing.Size = New Size(239, 22)
+        BtnOpenLogForViewing.Text = "Open Log File for Viewing"
+        ' 
+        ' BtnClearLog
+        ' 
+        BtnClearLog.DropDownItems.AddRange(New ToolStripItem() {BtnClearAllLogs, LogsOlderThanToolStripMenuItem})
+        BtnClearLog.Enabled = False
+        BtnClearLog.Name = "BtnClearLog"
+        BtnClearLog.Size = New Size(239, 22)
+        BtnClearLog.Text = "Clear Logs"
+        ' 
+        ' BtnClearAllLogs
+        ' 
+        BtnClearAllLogs.Name = "BtnClearAllLogs"
+        BtnClearAllLogs.Size = New Size(165, 22)
+        BtnClearAllLogs.Text = "All Logs"
+        ' 
+        ' LogsOlderThanToolStripMenuItem
+        ' 
+        LogsOlderThanToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {OlderThan1DayToolStripMenuItem, OlderThan2DaysToolStripMenuItem, OlderThan3DaysToolStripMenuItem, OlderThanAWeekToolStripMenuItem})
+        LogsOlderThanToolStripMenuItem.Name = "LogsOlderThanToolStripMenuItem"
+        LogsOlderThanToolStripMenuItem.Size = New Size(165, 22)
+        LogsOlderThanToolStripMenuItem.Text = "Logs older than..."
+        ' 
+        ' OlderThan1DayToolStripMenuItem
+        ' 
+        OlderThan1DayToolStripMenuItem.Name = "OlderThan1DayToolStripMenuItem"
+        OlderThan1DayToolStripMenuItem.Size = New Size(169, 22)
+        OlderThan1DayToolStripMenuItem.Text = "Older than 1 day"
+        ' 
+        ' OlderThan2DaysToolStripMenuItem
+        ' 
+        OlderThan2DaysToolStripMenuItem.Name = "OlderThan2DaysToolStripMenuItem"
+        OlderThan2DaysToolStripMenuItem.Size = New Size(169, 22)
+        OlderThan2DaysToolStripMenuItem.Text = "Older than 2 days"
+        ' 
+        ' OlderThan3DaysToolStripMenuItem
+        ' 
+        OlderThan3DaysToolStripMenuItem.Name = "OlderThan3DaysToolStripMenuItem"
+        OlderThan3DaysToolStripMenuItem.Size = New Size(169, 22)
+        OlderThan3DaysToolStripMenuItem.Text = "Older than 3 days"
+        ' 
+        ' OlderThanAWeekToolStripMenuItem
+        ' 
+        OlderThanAWeekToolStripMenuItem.Name = "OlderThanAWeekToolStripMenuItem"
+        OlderThanAWeekToolStripMenuItem.Size = New Size(169, 22)
+        OlderThanAWeekToolStripMenuItem.Text = "Older than a week"
+        ' 
+        ' AlertsHistory
+        ' 
+        AlertsHistory.Name = "AlertsHistory"
+        AlertsHistory.Size = New Size(239, 22)
+        AlertsHistory.Text = "Alerts History"
+        ' 
+        ' BtnSaveLogsToDisk
+        ' 
+        BtnSaveLogsToDisk.Enabled = False
+        BtnSaveLogsToDisk.Name = "BtnSaveLogsToDisk"
+        BtnSaveLogsToDisk.Size = New Size(239, 22)
+        BtnSaveLogsToDisk.Text = "Save Logs to Disk"
+        ' 
+        ' ExportAllLogsToolStripMenuItem
+        ' 
+        ExportAllLogsToolStripMenuItem.Name = "ExportAllLogsToolStripMenuItem"
+        ExportAllLogsToolStripMenuItem.Size = New Size(239, 22)
+        ExportAllLogsToolStripMenuItem.Text = "Export All Logs"
+        ' 
+        ' StatusStrip
+        ' 
+        StatusStrip.Items.AddRange(New ToolStripItem() {NumberOfLogs, LblItemsSelected, LblAutoSaved, LblLogFileSize, LblNumberOfIgnoredIncomingLogs, LblAutoScrollStatus, lblProcessUptime, lblDataWrittenToDisk})
+        StatusStrip.Location = New Point(0, 493)
+        StatusStrip.Name = "StatusStrip"
+        StatusStrip.Padding = New Padding(1, 0, 16, 0)
+        StatusStrip.Size = New Size(1371, 22)
+        StatusStrip.TabIndex = 4
+        StatusStrip.Text = "StatusStrip"
+        ' 
+        ' NumberOfLogs
+        ' 
+        NumberOfLogs.Margin = New Padding(0, 3, 25, 2)
+        NumberOfLogs.Name = "NumberOfLogs"
+        NumberOfLogs.Size = New Size(138, 17)
+        NumberOfLogs.Text = "Number of Log Entries: 0"
+        ' 
+        ' LblItemsSelected
+        ' 
+        LblItemsSelected.Margin = New Padding(0, 3, 25, 2)
+        LblItemsSelected.Name = "LblItemsSelected"
+        LblItemsSelected.Size = New Size(91, 17)
+        LblItemsSelected.Text = "Selected Logs: 0"
+        LblItemsSelected.Visible = False
+        ' 
+        ' LblAutoSaved
+        ' 
+        LblAutoSaved.Margin = New Padding(0, 3, 25, 2)
+        LblAutoSaved.Name = "LblAutoSaved"
+        LblAutoSaved.Size = New Size(193, 17)
+        LblAutoSaved.Text = "Last Auto-Saved At: (Not Specified)"
+        ' 
+        ' LblLogFileSize
+        ' 
+        LblLogFileSize.Margin = New Padding(0, 3, 25, 2)
+        LblLogFileSize.Name = "LblLogFileSize"
+        LblLogFileSize.Size = New Size(156, 17)
+        LblLogFileSize.Text = "Log File Size: (Not Specified)"
+        ' 
+        ' LblNumberOfIgnoredIncomingLogs
+        ' 
+        LblNumberOfIgnoredIncomingLogs.Margin = New Padding(0, 3, 25, 2)
+        LblNumberOfIgnoredIncomingLogs.Name = "LblNumberOfIgnoredIncomingLogs"
+        LblNumberOfIgnoredIncomingLogs.Size = New Size(203, 17)
+        LblNumberOfIgnoredIncomingLogs.Text = "Number of Ignored Incoming Logs: 0"
+        ' 
+        ' LblAutoScrollStatus
+        ' 
+        LblAutoScrollStatus.Margin = New Padding(0, 3, 25, 2)
+        LblAutoScrollStatus.Name = "LblAutoScrollStatus"
+        LblAutoScrollStatus.Size = New Size(151, 17)
+        LblAutoScrollStatus.Text = "Auto Scroll Status: Disabled"
+        ' 
+        ' lblProcessUptime
+        ' 
+        lblProcessUptime.Margin = New Padding(0, 3, 25, 2)
+        lblProcessUptime.Name = "lblProcessUptime"
+        lblProcessUptime.Size = New Size(98, 17)
+        lblProcessUptime.Text = "Program Uptime:"
+        ' 
+        ' lblDataWrittenToDisk
+        ' 
+        lblDataWrittenToDisk.Name = "lblDataWrittenToDisk"
+        lblDataWrittenToDisk.Size = New Size(155, 17)
+        lblDataWrittenToDisk.Text = "Data Written to Disk: 0 Bytes"
+        ' 
+        ' ChkEnableAutoScroll
+        ' 
+        ChkEnableAutoScroll.CheckOnClick = True
+        ChkEnableAutoScroll.Name = "ChkEnableAutoScroll"
+        ChkEnableAutoScroll.Size = New Size(319, 22)
+        ChkEnableAutoScroll.Text = "Enable Auto Scroll"
+        ' 
+        ' ChkDisableAutoScrollUponScrolling
+        ' 
+        ChkDisableAutoScrollUponScrolling.CheckOnClick = True
+        ChkDisableAutoScrollUponScrolling.Name = "ChkDisableAutoScrollUponScrolling"
+        ChkDisableAutoScrollUponScrolling.Size = New Size(319, 22)
+        ChkDisableAutoScrollUponScrolling.Text = "        Disable Auto Scroll upon scrolling"
+        ' 
+        ' AutomaticallyCheckForUpdates
+        ' 
+        AutomaticallyCheckForUpdates.CheckOnClick = True
+        AutomaticallyCheckForUpdates.Name = "AutomaticallyCheckForUpdates"
+        AutomaticallyCheckForUpdates.Size = New Size(319, 22)
+        AutomaticallyCheckForUpdates.Text = "Automatically Check for Updates"
+        ' 
+        ' AskToOpenExplorerWhenSavingData
+        ' 
+        AskToOpenExplorerWhenSavingData.CheckOnClick = True
+        AskToOpenExplorerWhenSavingData.Name = "AskToOpenExplorerWhenSavingData"
+        AskToOpenExplorerWhenSavingData.Size = New Size(319, 22)
+        AskToOpenExplorerWhenSavingData.Text = "Ask to open Explorer after saving a file to disk"
+        ' 
+        ' BtnCheckForUpdates
+        ' 
+        BtnCheckForUpdates.Name = "BtnCheckForUpdates"
+        BtnCheckForUpdates.Size = New Size(338, 22)
+        BtnCheckForUpdates.Text = "Check for Updates"
+        ' 
+        ' ChkEnableAutoSave
+        ' 
+        ChkEnableAutoSave.CheckOnClick = True
+        ChkEnableAutoSave.Name = "ChkEnableAutoSave"
+        ChkEnableAutoSave.Size = New Size(319, 22)
+        ChkEnableAutoSave.Text = "Enable Auto Save"
+        ' 
+        ' DeleteOldLogsAtMidnight
+        ' 
+        DeleteOldLogsAtMidnight.CheckOnClick = True
+        DeleteOldLogsAtMidnight.Name = "DeleteOldLogsAtMidnight"
+        DeleteOldLogsAtMidnight.Size = New Size(319, 22)
+        DeleteOldLogsAtMidnight.Text = "Delete Old Logs at Midnight"
+        ' 
+        ' BackupOldLogsAfterClearingAtMidnight
+        ' 
+        BackupOldLogsAfterClearingAtMidnight.CheckOnClick = True
+        BackupOldLogsAfterClearingAtMidnight.Enabled = False
+        BackupOldLogsAfterClearingAtMidnight.Name = "BackupOldLogsAfterClearingAtMidnight"
+        BackupOldLogsAfterClearingAtMidnight.Size = New Size(319, 22)
+        BackupOldLogsAfterClearingAtMidnight.Text = "        Backup old logs after clearing at midnight"
+        ' 
+        ' ChkEnableStartAtUserStartup
+        ' 
+        ChkEnableStartAtUserStartup.CheckOnClick = True
+        ChkEnableStartAtUserStartup.Name = "ChkEnableStartAtUserStartup"
+        ChkEnableStartAtUserStartup.Size = New Size(319, 22)
+        ChkEnableStartAtUserStartup.Text = "Enable Start at Startup"
+        ' 
+        ' ChkEnableTCPSyslogServer
+        ' 
+        ChkEnableTCPSyslogServer.CheckOnClick = True
+        ChkEnableTCPSyslogServer.Name = "ChkEnableTCPSyslogServer"
+        ChkEnableTCPSyslogServer.Size = New Size(319, 22)
+        ChkEnableTCPSyslogServer.Text = "Enable TCP Syslog Server"
+        ' 
+        ' StartUpDelay
+        ' 
+        StartUpDelay.Enabled = False
+        StartUpDelay.Name = "StartUpDelay"
+        StartUpDelay.Size = New Size(319, 22)
+        StartUpDelay.Text = "        Startup Delay"
+        ' 
+        ' ChkRegExSearch
+        ' 
+        ChkRegExSearch.AutoSize = True
+        ChkRegExSearch.Location = New Point(279, 36)
+        ChkRegExSearch.Margin = New Padding(4, 3, 4, 3)
+        ChkRegExSearch.Name = "ChkRegExSearch"
+        ChkRegExSearch.Size = New Size(62, 19)
+        ChkRegExSearch.TabIndex = 16
+        ChkRegExSearch.Text = "Regex?"
+        ToolTip.SetToolTip(ChkRegExSearch, "Be careful with regex searches, a malformed regex pattern may cause the program to malfunction.")
+        ChkRegExSearch.UseVisualStyleBackColor = True
+        ' 
+        ' MenuStrip
+        ' 
+        MenuStrip.Items.AddRange(New ToolStripItem() {MainMenuToolStripMenuItem, LogFunctionsToolStripMenuItem, SettingsToolStripMenuItem, DonationStripMenuItem})
+        MenuStrip.Location = New Point(0, 0)
+        MenuStrip.Name = "MenuStrip"
+        MenuStrip.Padding = New Padding(7, 2, 0, 2)
+        MenuStrip.Size = New Size(1371, 24)
+        MenuStrip.TabIndex = 12
+        MenuStrip.Text = "MenuStrip1"
+        ' 
+        ' MainMenuToolStripMenuItem
+        ' 
+        MainMenuToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {AboutToolStripMenuItem, BtnCheckForUpdates, ImportExportSettingsToolStripMenuItem, OpenWindowsExplorerToAppConfigFile, StopServerStripMenuItem, ToolStripMenuSeparator, CloseMe})
+        MainMenuToolStripMenuItem.Name = "MainMenuToolStripMenuItem"
+        MainMenuToolStripMenuItem.Size = New Size(80, 20)
+        MainMenuToolStripMenuItem.Text = "Main Menu"
+        ' 
+        ' AboutToolStripMenuItem
+        ' 
+        AboutToolStripMenuItem.Name = "AboutToolStripMenuItem"
+        AboutToolStripMenuItem.Size = New Size(338, 22)
+        AboutToolStripMenuItem.Text = "About"
+        ' 
+        ' ImportExportSettingsToolStripMenuItem
+        ' 
+        ImportExportSettingsToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {ExportToolStripMenuItem, ImportToolStripMenuItem})
+        ImportExportSettingsToolStripMenuItem.Name = "ImportExportSettingsToolStripMenuItem"
+        ImportExportSettingsToolStripMenuItem.Size = New Size(338, 22)
+        ImportExportSettingsToolStripMenuItem.Text = "Import/Export Program Settings"
+        ' 
+        ' ExportToolStripMenuItem
+        ' 
+        ExportToolStripMenuItem.Name = "ExportToolStripMenuItem"
+        ExportToolStripMenuItem.Size = New Size(110, 22)
+        ExportToolStripMenuItem.Text = "Export"
+        ' 
+        ' ImportToolStripMenuItem
+        ' 
+        ImportToolStripMenuItem.Name = "ImportToolStripMenuItem"
+        ImportToolStripMenuItem.Size = New Size(110, 22)
+        ImportToolStripMenuItem.Text = "Import"
+        ' 
+        ' OpenWindowsExplorerToAppConfigFile
+        ' 
+        OpenWindowsExplorerToAppConfigFile.Name = "OpenWindowsExplorerToAppConfigFile"
+        OpenWindowsExplorerToAppConfigFile.Size = New Size(338, 22)
+        OpenWindowsExplorerToAppConfigFile.Text = "Open Windows Explorer to Application Config File"
+        ' 
+        ' StopServerStripMenuItem
+        ' 
+        StopServerStripMenuItem.Name = "StopServerStripMenuItem"
+        StopServerStripMenuItem.Size = New Size(338, 22)
+        StopServerStripMenuItem.Text = "Stop Server"
+        ' 
+        ' ToolStripMenuSeparator
+        ' 
+        ToolStripMenuSeparator.Name = "ToolStripMenuSeparator"
+        ToolStripMenuSeparator.Size = New Size(335, 6)
+        ' 
+        ' CloseMe
+        ' 
+        CloseMe.Name = "CloseMe"
+        CloseMe.Size = New Size(338, 22)
+        CloseMe.Text = "Close"
+        ' 
+        ' LogFunctionsToolStripMenuItem
+        ' 
+        LogFunctionsToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {AlertsHistory, BtnClearLog, ClearNotificationLimits, ExportAllLogsToolStripMenuItem, IgnoredLogsToolStripMenuItem, LimitNumberOfIgnoredLogs, BtnOpenLogLocation, BtnOpenLogForViewing, BtnSaveLogsToDisk, ViewLogBackups, ZerooutIgnoredLogsCounterToolStripMenuItem})
+        LogFunctionsToolStripMenuItem.Name = "LogFunctionsToolStripMenuItem"
+        LogFunctionsToolStripMenuItem.Size = New Size(94, 20)
+        LogFunctionsToolStripMenuItem.Text = "Log Functions"
+        ' 
+        ' ClearNotificationLimits
+        ' 
+        ClearNotificationLimits.Name = "ClearNotificationLimits"
+        ClearNotificationLimits.Size = New Size(239, 22)
+        ClearNotificationLimits.Text = "Clear Notification Limits"
+        ' 
+        ' IgnoredLogsToolStripMenuItem
+        ' 
+        IgnoredLogsToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {ClearIgnoredLogsToolStripMenuItem, ViewIgnoredLogsToolStripMenuItem})
+        IgnoredLogsToolStripMenuItem.Name = "IgnoredLogsToolStripMenuItem"
+        IgnoredLogsToolStripMenuItem.Size = New Size(239, 22)
+        IgnoredLogsToolStripMenuItem.Text = "Ignored Logs"
+        ' 
+        ' ClearIgnoredLogsToolStripMenuItem
+        ' 
+        ClearIgnoredLogsToolStripMenuItem.Enabled = False
+        ClearIgnoredLogsToolStripMenuItem.Name = "ClearIgnoredLogsToolStripMenuItem"
+        ClearIgnoredLogsToolStripMenuItem.Size = New Size(101, 22)
+        ClearIgnoredLogsToolStripMenuItem.Text = "Clear"
+        ' 
+        ' ViewIgnoredLogsToolStripMenuItem
+        ' 
+        ViewIgnoredLogsToolStripMenuItem.Name = "ViewIgnoredLogsToolStripMenuItem"
+        ViewIgnoredLogsToolStripMenuItem.Size = New Size(101, 22)
+        ViewIgnoredLogsToolStripMenuItem.Text = "View"
+        ' 
+        ' ViewLogBackups
+        ' 
+        ViewLogBackups.Name = "ViewLogBackups"
+        ViewLogBackups.Size = New Size(239, 22)
+        ViewLogBackups.Text = "View Log Backups"
+        ViewLogBackups.Visible = False
+        ' 
+        ' ZerooutIgnoredLogsCounterToolStripMenuItem
+        ' 
+        ZerooutIgnoredLogsCounterToolStripMenuItem.Name = "ZerooutIgnoredLogsCounterToolStripMenuItem"
+        ZerooutIgnoredLogsCounterToolStripMenuItem.Size = New Size(239, 22)
+        ZerooutIgnoredLogsCounterToolStripMenuItem.Text = "Zero-out Ignored Logs Counter"
+        ' 
+        ' SettingsToolStripMenuItem
+        ' 
+        SettingsToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {AskToOpenExplorerWhenSavingData, AutomaticallyCheckForUpdates, BackupFileNameDateFormatChooser, ChangeAlternatingColorToolStripMenuItem, ChangeFont, ChangeSyslogServerPortToolStripMenuItem, ClearIgnoredStatsAtMidnight, CompressBackupLogFilesToolStripMenuItem, ConfigureAlertsToolStripMenuItem, ConfigureHostnames, ConfigureIgnoredWordsAndPhrasesToolStripMenuItem, ConfigureReplacementsToolStripMenuItem, ConfigureSysLogMirrorServers, ConfigureTimeBetweenSameNotifications, ConfirmDelete, ChkDebug, ChkDeselectItemAfterMinimizingWindow, DeleteOldLogsAtMidnight, BackupOldLogsAfterClearingAtMidnight, ChkEnableAutoSave, ChangeLogAutosaveIntervalToolStripMenuItem, ChkEnableAutoScroll, ChkDisableAutoScrollUponScrolling, ChkEnableConfirmCloseToolStripItem, IPv6Support, ChkEnableRecordingOfIgnoredLogs, ChkEnableTCPSyslogServer, ChkEnableStartAtUserStartup, StartUpDelay, IncludeButtonsOnNotifications, IncludeCommasInDHMS, ColLogsAutoFill, MinimizeToClockTray, NotificationLength, OnlySaveAlertedLogs, ProcessReplacementsInSyslogDataFirst, RemoveNumbersFromRemoteApp, SaveIgnoredLogCount, ShowCloseButtonOnNotifications, ShowLogAsAlertedEvenIfLimitedByTime, ShowRawLogOnLogViewer})
+        SettingsToolStripMenuItem.Name = "SettingsToolStripMenuItem"
+        SettingsToolStripMenuItem.Size = New Size(61, 20)
+        SettingsToolStripMenuItem.Text = "Settings"
+        ' 
+        ' BackupFileNameDateFormatChooser
+        ' 
+        BackupFileNameDateFormatChooser.Name = "BackupFileNameDateFormatChooser"
+        BackupFileNameDateFormatChooser.Size = New Size(319, 22)
+        BackupFileNameDateFormatChooser.Text = "Backup File Name Date Format Chooser"
+        ' 
+        ' ChangeAlternatingColorToolStripMenuItem
+        ' 
+        ChangeAlternatingColorToolStripMenuItem.Name = "ChangeAlternatingColorToolStripMenuItem"
+        ChangeAlternatingColorToolStripMenuItem.Size = New Size(319, 22)
+        ChangeAlternatingColorToolStripMenuItem.Text = "Change Alternating Row Color"
+        ' 
+        ' ChangeFont
+        ' 
+        ChangeFont.Name = "ChangeFont"
+        ChangeFont.Size = New Size(319, 22)
+        ChangeFont.Text = "Change Font"
+        ' 
+        ' ChangeSyslogServerPortToolStripMenuItem
+        ' 
+        ChangeSyslogServerPortToolStripMenuItem.Name = "ChangeSyslogServerPortToolStripMenuItem"
+        ChangeSyslogServerPortToolStripMenuItem.Size = New Size(319, 22)
+        ChangeSyslogServerPortToolStripMenuItem.Text = "Change Syslog Server Port"
+        ' 
+        ' ClearIgnoredStatsAtMidnight
+        ' 
+        ClearIgnoredStatsAtMidnight.CheckOnClick = True
+        ClearIgnoredStatsAtMidnight.Name = "ClearIgnoredStatsAtMidnight"
+        ClearIgnoredStatsAtMidnight.Size = New Size(319, 22)
+        ClearIgnoredStatsAtMidnight.Text = "Clear Ignored Log Stats at Midnight"
+        ' 
+        ' CompressBackupLogFilesToolStripMenuItem
+        ' 
+        CompressBackupLogFilesToolStripMenuItem.CheckOnClick = True
+        CompressBackupLogFilesToolStripMenuItem.Name = "CompressBackupLogFilesToolStripMenuItem"
+        CompressBackupLogFilesToolStripMenuItem.Size = New Size(319, 22)
+        CompressBackupLogFilesToolStripMenuItem.Text = "Compress Backup Log Files"
+        ' 
+        ' ConfigureAlertsToolStripMenuItem
+        ' 
+        ConfigureAlertsToolStripMenuItem.Name = "ConfigureAlertsToolStripMenuItem"
+        ConfigureAlertsToolStripMenuItem.Size = New Size(319, 22)
+        ConfigureAlertsToolStripMenuItem.Text = "Configure Alerts"
+        ' 
+        ' ConfigureHostnames
+        ' 
+        ConfigureHostnames.Name = "ConfigureHostnames"
+        ConfigureHostnames.Size = New Size(319, 22)
+        ConfigureHostnames.Text = "Configure Custom Hostnames/Device Names"
+        ' 
+        ' ConfigureIgnoredWordsAndPhrasesToolStripMenuItem
+        ' 
+        ConfigureIgnoredWordsAndPhrasesToolStripMenuItem.Name = "ConfigureIgnoredWordsAndPhrasesToolStripMenuItem"
+        ConfigureIgnoredWordsAndPhrasesToolStripMenuItem.Size = New Size(319, 22)
+        ConfigureIgnoredWordsAndPhrasesToolStripMenuItem.Text = "Configure Ignored Words and Phrases"
+        ' 
+        ' ConfigureReplacementsToolStripMenuItem
+        ' 
+        ConfigureReplacementsToolStripMenuItem.Name = "ConfigureReplacementsToolStripMenuItem"
+        ConfigureReplacementsToolStripMenuItem.Size = New Size(319, 22)
+        ConfigureReplacementsToolStripMenuItem.Text = "Configure Replacements"
+        ' 
+        ' ConfigureSysLogMirrorServers
+        ' 
+        ConfigureSysLogMirrorServers.Name = "ConfigureSysLogMirrorServers"
+        ConfigureSysLogMirrorServers.Size = New Size(319, 22)
+        ConfigureSysLogMirrorServers.Text = "Configure SysLog Mirror Clients"
+        ' 
+        ' ConfigureTimeBetweenSameNotifications
+        ' 
+        ConfigureTimeBetweenSameNotifications.Name = "ConfigureTimeBetweenSameNotifications"
+        ConfigureTimeBetweenSameNotifications.Size = New Size(319, 22)
+        ConfigureTimeBetweenSameNotifications.Text = "Configure Time Between Same Notifications"
+        ' 
+        ' ConfirmDelete
+        ' 
+        ConfirmDelete.CheckOnClick = True
+        ConfirmDelete.Name = "ConfirmDelete"
+        ConfirmDelete.Size = New Size(319, 22)
+        ConfirmDelete.Text = "Confirm Deletion of Logs"
+        ' 
+        ' ChkDebug
+        ' 
+        ChkDebug.CheckOnClick = True
+        ChkDebug.Name = "ChkDebug"
+        ChkDebug.Size = New Size(319, 22)
+        ChkDebug.Text = "Debug Mode"
+        ChkDebug.ToolTipText = "Enables debug data from the program to be written to the Syslog Data."
+        ' 
+        ' ChkDeselectItemAfterMinimizingWindow
+        ' 
+        ChkDeselectItemAfterMinimizingWindow.CheckOnClick = True
+        ChkDeselectItemAfterMinimizingWindow.Name = "ChkDeselectItemAfterMinimizingWindow"
+        ChkDeselectItemAfterMinimizingWindow.Size = New Size(319, 22)
+        ChkDeselectItemAfterMinimizingWindow.Text = "De-Select Items When Minimizing Window"
+        ' 
+        ' ChangeLogAutosaveIntervalToolStripMenuItem
+        ' 
+        ChangeLogAutosaveIntervalToolStripMenuItem.Name = "ChangeLogAutosaveIntervalToolStripMenuItem"
+        ChangeLogAutosaveIntervalToolStripMenuItem.Size = New Size(319, 22)
+        ChangeLogAutosaveIntervalToolStripMenuItem.Text = "        Change Log Autosave Interval"
+        ' 
+        ' ChkEnableConfirmCloseToolStripItem
+        ' 
+        ChkEnableConfirmCloseToolStripItem.CheckOnClick = True
+        ChkEnableConfirmCloseToolStripItem.Name = "ChkEnableConfirmCloseToolStripItem"
+        ChkEnableConfirmCloseToolStripItem.Size = New Size(319, 22)
+        ChkEnableConfirmCloseToolStripItem.Text = "Enable Confirm Close"
+        ' 
+        ' IPv6Support
+        ' 
+        IPv6Support.CheckOnClick = True
+        IPv6Support.Name = "IPv6Support"
+        IPv6Support.Size = New Size(319, 22)
+        IPv6Support.Text = "Enable IPv6 Support"
+        ' 
+        ' ChkEnableRecordingOfIgnoredLogs
+        ' 
+        ChkEnableRecordingOfIgnoredLogs.CheckOnClick = True
+        ChkEnableRecordingOfIgnoredLogs.Name = "ChkEnableRecordingOfIgnoredLogs"
+        ChkEnableRecordingOfIgnoredLogs.Size = New Size(319, 22)
+        ChkEnableRecordingOfIgnoredLogs.Text = "Enable Recording of Ignored Logs"
+        ChkEnableRecordingOfIgnoredLogs.ToolTipText = "When enabled, ignored logs are only stored in the program's memory and are not written to disk."
+        ' 
+        ' IncludeButtonsOnNotifications
+        ' 
+        IncludeButtonsOnNotifications.CheckOnClick = True
+        IncludeButtonsOnNotifications.Name = "IncludeButtonsOnNotifications"
+        IncludeButtonsOnNotifications.Size = New Size(319, 22)
+        IncludeButtonsOnNotifications.Text = "Include Buttons on Notifications"
+        ' 
+        ' IncludeCommasInDHMS
+        ' 
+        IncludeCommasInDHMS.CheckOnClick = True
+        IncludeCommasInDHMS.Name = "IncludeCommasInDHMS"
+        IncludeCommasInDHMS.Size = New Size(319, 22)
+        IncludeCommasInDHMS.Text = "Include Commas in DHMS Strings"
+        IncludeCommasInDHMS.ToolTipText = "Changes how DHMS strings are shown." & vbCrLf & """d, h, m, s"" or ""d h m s"""
+        ' 
+        ' ColLogsAutoFill
+        ' 
+        ColLogsAutoFill.CheckOnClick = True
+        ColLogsAutoFill.Name = "ColLogsAutoFill"
+        ColLogsAutoFill.Size = New Size(319, 22)
+        ColLogsAutoFill.Text = "Log Column AutoFill"
+        ' 
+        ' MinimizeToClockTray
+        ' 
+        MinimizeToClockTray.CheckOnClick = True
+        MinimizeToClockTray.Name = "MinimizeToClockTray"
+        MinimizeToClockTray.Size = New Size(319, 22)
+        MinimizeToClockTray.Text = "Minimize to Clock Tray"
+        ' 
+        ' NotificationLength
+        ' 
+        NotificationLength.DropDownItems.AddRange(New ToolStripItem() {NotificationLengthLong, NotificationLengthShort})
+        NotificationLength.Name = "NotificationLength"
+        NotificationLength.Size = New Size(319, 22)
+        NotificationLength.Text = "Notification Length"
+        ' 
+        ' NotificationLengthLong
+        ' 
+        NotificationLengthLong.CheckOnClick = True
+        NotificationLengthLong.Name = "NotificationLengthLong"
+        NotificationLengthLong.Size = New Size(102, 22)
+        NotificationLengthLong.Text = "Long"
+        ' 
+        ' NotificationLengthShort
+        ' 
+        NotificationLengthShort.CheckOnClick = True
+        NotificationLengthShort.Name = "NotificationLengthShort"
+        NotificationLengthShort.Size = New Size(102, 22)
+        NotificationLengthShort.Text = "Short"
+        ' 
+        ' OnlySaveAlertedLogs
+        ' 
+        OnlySaveAlertedLogs.CheckOnClick = True
+        OnlySaveAlertedLogs.Name = "OnlySaveAlertedLogs"
+        OnlySaveAlertedLogs.Size = New Size(319, 22)
+        OnlySaveAlertedLogs.Text = "Only Save Alerted Logs"
+        ' 
+        ' ProcessReplacementsInSyslogDataFirst
+        ' 
+        ProcessReplacementsInSyslogDataFirst.CheckOnClick = True
+        ProcessReplacementsInSyslogDataFirst.Name = "ProcessReplacementsInSyslogDataFirst"
+        ProcessReplacementsInSyslogDataFirst.Size = New Size(319, 22)
+        ProcessReplacementsInSyslogDataFirst.Text = "Process Replacements in Syslog Data First"
+        ' 
+        ' RemoveNumbersFromRemoteApp
+        ' 
+        RemoveNumbersFromRemoteApp.CheckOnClick = True
+        RemoveNumbersFromRemoteApp.Name = "RemoveNumbersFromRemoteApp"
+        RemoveNumbersFromRemoteApp.Size = New Size(319, 22)
+        RemoveNumbersFromRemoteApp.Text = "Remove Numbers From Remote App"
+        ' 
+        ' SaveIgnoredLogCount
+        ' 
+        SaveIgnoredLogCount.CheckOnClick = True
+        SaveIgnoredLogCount.Name = "SaveIgnoredLogCount"
+        SaveIgnoredLogCount.Size = New Size(319, 22)
+        SaveIgnoredLogCount.Text = "Save Ignored Log Count"
+        SaveIgnoredLogCount.ToolTipText = "Saves the ignored log count and ignored rule stat data to disk for historical analysis." & vbCrLf & "Before it was for the funzies, now this can be an incredible tool to help you fine tune rules."
+        ' 
+        ' ShowCloseButtonOnNotifications
+        ' 
+        ShowCloseButtonOnNotifications.CheckOnClick = True
+        ShowCloseButtonOnNotifications.Name = "ShowCloseButtonOnNotifications"
+        ShowCloseButtonOnNotifications.Size = New Size(319, 22)
+        ShowCloseButtonOnNotifications.Text = "Show Close Button on Notifications"
+        ' 
+        ' ShowLogAsAlertedEvenIfLimitedByTime
+        ' 
+        ShowLogAsAlertedEvenIfLimitedByTime.CheckOnClick = True
+        ShowLogAsAlertedEvenIfLimitedByTime.Name = "ShowLogAsAlertedEvenIfLimitedByTime"
+        ShowLogAsAlertedEvenIfLimitedByTime.Size = New Size(319, 22)
+        ShowLogAsAlertedEvenIfLimitedByTime.Text = "Show Log as Alerted Even if Limited by Time"
+        ' 
+        ' ShowRawLogOnLogViewer
+        ' 
+        ShowRawLogOnLogViewer.CheckOnClick = True
+        ShowRawLogOnLogViewer.Name = "ShowRawLogOnLogViewer"
+        ShowRawLogOnLogViewer.Size = New Size(319, 22)
+        ShowRawLogOnLogViewer.Text = "Show Raw Log on Log Viewer Window"
+        ' 
+        ' DonationStripMenuItem
+        ' 
+        DonationStripMenuItem.Name = "DonationStripMenuItem"
+        DonationStripMenuItem.Size = New Size(211, 20)
+        DonationStripMenuItem.Text = "Donate to me via ""Buy Me A Coffee"""
+        ' 
+        ' LblSearchLabel
+        ' 
+        LblSearchLabel.AutoSize = True
+        LblSearchLabel.Location = New Point(14, 36)
+        LblSearchLabel.Margin = New Padding(4, 0, 4, 0)
+        LblSearchLabel.Name = "LblSearchLabel"
+        LblSearchLabel.Size = New Size(70, 15)
+        LblSearchLabel.TabIndex = 13
+        LblSearchLabel.Text = "Search Logs"
+        ' 
+        ' TxtSearchTerms
+        ' 
+        TxtSearchTerms.Location = New Point(99, 32)
+        TxtSearchTerms.Margin = New Padding(4, 3, 4, 3)
+        TxtSearchTerms.Name = "TxtSearchTerms"
+        TxtSearchTerms.Size = New Size(172, 23)
+        TxtSearchTerms.TabIndex = 14
+        ' 
+        ' BtnSearch
+        ' 
+        BtnSearch.Location = New Point(993, 31)
+        BtnSearch.Margin = New Padding(4, 3, 4, 3)
+        BtnSearch.Name = "BtnSearch"
+        BtnSearch.Size = New Size(61, 27)
+        BtnSearch.TabIndex = 15
+        BtnSearch.Text = "Search"
+        BtnSearch.UseVisualStyleBackColor = True
+        ' 
+        ' ChkCaseInsensitiveSearch
+        ' 
+        ChkCaseInsensitiveSearch.AutoSize = True
+        ChkCaseInsensitiveSearch.Checked = True
+        ChkCaseInsensitiveSearch.CheckState = CheckState.Checked
+        ChkCaseInsensitiveSearch.Location = New Point(359, 36)
+        ChkCaseInsensitiveSearch.Margin = New Padding(4, 3, 4, 3)
+        ChkCaseInsensitiveSearch.Name = "ChkCaseInsensitiveSearch"
+        ChkCaseInsensitiveSearch.Size = New Size(114, 19)
+        ChkCaseInsensitiveSearch.TabIndex = 17
+        ChkCaseInsensitiveSearch.Text = "Case Insensitive?"
+        ChkCaseInsensitiveSearch.UseVisualStyleBackColor = True
+        ' 
+        ' Logs
+        ' 
+        Logs.AllowUserToAddRows = False
+        Logs.AllowUserToOrderColumns = True
+        Logs.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        Logs.BackgroundColor = SystemColors.ButtonHighlight
+        Logs.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        Logs.Columns.AddRange(New DataGridViewColumn() {ColTime, colServerTime, colLogType, ColIPAddress, ColHostname, ColRemoteProcess, ColLog, ColAlerts, colDelete})
+        Logs.ContextMenuStrip = LogsMenu
+        Logs.Location = New Point(14, 60)
+        Logs.Margin = New Padding(4, 3, 4, 3)
+        Logs.Name = "Logs"
+        Logs.ReadOnly = True
+        Logs.RowHeadersVisible = False
+        Logs.SelectionMode = DataGridViewSelectionMode.FullRowSelect
+        Logs.Size = New Size(1343, 426)
+        Logs.TabIndex = 18
+        ' 
+        ' ColTime
+        ' 
+        ColTime.HeaderText = "Time"
+        ColTime.Name = "ColTime"
+        ColTime.ReadOnly = True
+        ColTime.SortMode = DataGridViewColumnSortMode.Programmatic
+        ColTime.ToolTipText = "The time at which the log entry came in."
+        ' 
+        ' colServerTime
+        ' 
+        colServerTime.HeaderText = "Server Time"
+        colServerTime.Name = "colServerTime"
+        colServerTime.ReadOnly = True
+        colServerTime.SortMode = DataGridViewColumnSortMode.Programmatic
+        colServerTime.ToolTipText = "The time on the server at which the log entry came in."
+        ' 
+        ' colLogType
+        ' 
+        colLogType.HeaderText = "Log Type"
+        colLogType.Name = "colLogType"
+        colLogType.ReadOnly = True
+        colLogType.Width = 200
+        ' 
+        ' ColIPAddress
+        ' 
+        ColIPAddress.HeaderText = "IP Address"
+        ColIPAddress.Name = "ColIPAddress"
+        ColIPAddress.ReadOnly = True
+        ColIPAddress.SortMode = DataGridViewColumnSortMode.Programmatic
+        ColIPAddress.ToolTipText = "The IP address of the system from which the log came from."
+        ' 
+        ' ColHostname
+        ' 
+        ColHostname.HeaderText = "Hostname/Device Name"
+        ColHostname.Name = "ColHostname"
+        ColHostname.ReadOnly = True
+        ColHostname.SortMode = DataGridViewColumnSortMode.Programmatic
+        ColHostname.Width = 150
+        ' 
+        ' ColRemoteProcess
+        ' 
+        ColRemoteProcess.HeaderText = "Remote Process"
+        ColRemoteProcess.Name = "ColRemoteProcess"
+        ColRemoteProcess.ReadOnly = True
+        ColRemoteProcess.SortMode = DataGridViewColumnSortMode.Programmatic
+        ColRemoteProcess.Width = 150
+        ' 
+        ' ColLog
+        ' 
+        ColLog.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+        ColLog.HeaderText = "Log"
+        ColLog.Name = "ColLog"
+        ColLog.ReadOnly = True
+        ColLog.SortMode = DataGridViewColumnSortMode.Programmatic
+        ColLog.ToolTipText = "The text contents of the log."
+        ' 
+        ' ColAlerts
+        ' 
+        ColAlerts.HeaderText = "Alerted"
+        ColAlerts.Name = "ColAlerts"
+        ColAlerts.ReadOnly = True
+        ColAlerts.SortMode = DataGridViewColumnSortMode.Programmatic
+        ColAlerts.ToolTipText = "Yes or No. Indicates if the log entry triggered an alert from this program."
+        ColAlerts.Width = 50
+        ' 
+        ' colDelete
+        ' 
+        colDelete.HeaderText = "Delete?"
+        colDelete.Name = "colDelete"
+        colDelete.ReadOnly = True
+        colDelete.Width = 60
+        ' 
+        ' LogsMenu
+        ' 
+        LogsMenu.Items.AddRange(New ToolStripItem() {CopyLogTextToolStripMenuItem, CopyRawLogTextToolStripMenuItem, CreateAlertToolStripMenuItem, CreateIgnoredLogToolStripMenuItem, CreateReplacementToolStripMenuItem, DeleteLogsToolStripMenuItem, DeleteSimilarLogsToolStripMenuItem, ExportsLogsToolStripMenuItem, OpenLogViewerToolStripMenuItem})
+        LogsMenu.Name = "LogsMenu"
+        LogsMenu.Size = New Size(183, 202)
+        ' 
+        ' CopyLogTextToolStripMenuItem
+        ' 
+        CopyLogTextToolStripMenuItem.Name = "CopyLogTextToolStripMenuItem"
+        CopyLogTextToolStripMenuItem.Size = New Size(182, 22)
+        CopyLogTextToolStripMenuItem.Text = "Copy Log Text"
+        ' 
+        ' CopyRawLogTextToolStripMenuItem
+        ' 
+        CopyRawLogTextToolStripMenuItem.Name = "CopyRawLogTextToolStripMenuItem"
+        CopyRawLogTextToolStripMenuItem.Size = New Size(182, 22)
+        CopyRawLogTextToolStripMenuItem.Text = "Copy Raw Log Text"
+        ' 
+        ' CreateAlertToolStripMenuItem
+        ' 
+        CreateAlertToolStripMenuItem.Name = "CreateAlertToolStripMenuItem"
+        CreateAlertToolStripMenuItem.Size = New Size(182, 22)
+        CreateAlertToolStripMenuItem.Text = "Create Alert"
+        ' 
+        ' CreateIgnoredLogToolStripMenuItem
+        ' 
+        CreateIgnoredLogToolStripMenuItem.Name = "CreateIgnoredLogToolStripMenuItem"
+        CreateIgnoredLogToolStripMenuItem.Size = New Size(182, 22)
+        CreateIgnoredLogToolStripMenuItem.Text = "Create Ignored Log"
+        ' 
+        ' CreateReplacementToolStripMenuItem
+        ' 
+        CreateReplacementToolStripMenuItem.Name = "CreateReplacementToolStripMenuItem"
+        CreateReplacementToolStripMenuItem.Size = New Size(182, 22)
+        CreateReplacementToolStripMenuItem.Text = "Create Replacement"
+        ' 
+        ' DeleteLogsToolStripMenuItem
+        ' 
+        DeleteLogsToolStripMenuItem.Name = "DeleteLogsToolStripMenuItem"
+        DeleteLogsToolStripMenuItem.Size = New Size(182, 22)
+        DeleteLogsToolStripMenuItem.Text = "Delete Selected Logs"
+        ' 
+        ' DeleteSimilarLogsToolStripMenuItem
+        ' 
+        DeleteSimilarLogsToolStripMenuItem.Name = "DeleteSimilarLogsToolStripMenuItem"
+        DeleteSimilarLogsToolStripMenuItem.Size = New Size(182, 22)
+        DeleteSimilarLogsToolStripMenuItem.Text = "Delete Similar Logs"
+        ' 
+        ' ExportsLogsToolStripMenuItem
+        ' 
+        ExportsLogsToolStripMenuItem.Name = "ExportsLogsToolStripMenuItem"
+        ExportsLogsToolStripMenuItem.Size = New Size(182, 22)
+        ExportsLogsToolStripMenuItem.Text = "Export Selected Logs"
+        ' 
+        ' OpenLogViewerToolStripMenuItem
+        ' 
+        OpenLogViewerToolStripMenuItem.Name = "OpenLogViewerToolStripMenuItem"
+        OpenLogViewerToolStripMenuItem.Size = New Size(182, 22)
+        OpenLogViewerToolStripMenuItem.Text = "Open Log Viewer"
+        ' 
+        ' NotifyIcon
+        ' 
+        NotifyIcon.ContextMenuStrip = IconMenu
+        NotifyIcon.Text = "NotifyIcon"
+        NotifyIcon.Visible = True
+        ' 
+        ' IconMenu
+        ' 
+        IconMenu.Items.AddRange(New ToolStripItem() {ReOpenToolStripMenuItem})
+        IconMenu.Name = "IconMenu"
+        IconMenu.Size = New Size(122, 26)
+        ' 
+        ' ReOpenToolStripMenuItem
+        ' 
+        ReOpenToolStripMenuItem.Name = "ReOpenToolStripMenuItem"
+        ReOpenToolStripMenuItem.Size = New Size(121, 22)
+        ReOpenToolStripMenuItem.Text = "Re-Open"
+        ' 
+        ' LogsHeaderMenu
+        ' 
+        LogsHeaderMenu.Items.AddRange(New ToolStripItem() {LogsMenuHideAlertsColumn, LogsMenuHideHostnameColumn, LogsMenuHideLogTypeColumn, LogsMenuHideServerTimeColumn})
+        LogsHeaderMenu.Name = "LogsHeaderMenu"
+        LogsHeaderMenu.Size = New Size(217, 92)
+        ' 
+        ' LogsMenuHideAlertsColumn
+        ' 
+        LogsMenuHideAlertsColumn.Name = "LogsMenuHideAlertsColumn"
+        LogsMenuHideAlertsColumn.Size = New Size(216, 22)
+        LogsMenuHideAlertsColumn.Text = "Hide 'Alerts' Column"
+        ' 
+        ' LogsMenuHideHostnameColumn
+        ' 
+        LogsMenuHideHostnameColumn.Name = "LogsMenuHideHostnameColumn"
+        LogsMenuHideHostnameColumn.Size = New Size(216, 22)
+        LogsMenuHideHostnameColumn.Text = "Hide 'Hostname' Column"
+        ' 
+        ' LogsMenuHideLogTypeColumn
+        ' 
+        LogsMenuHideLogTypeColumn.Name = "LogsMenuHideLogTypeColumn"
+        LogsMenuHideLogTypeColumn.Size = New Size(216, 22)
+        LogsMenuHideLogTypeColumn.Text = "Hide 'Log Type' Column"
+        ' 
+        ' LogsMenuHideServerTimeColumn
+        ' 
+        LogsMenuHideServerTimeColumn.Name = "LogsMenuHideServerTimeColumn"
+        LogsMenuHideServerTimeColumn.Size = New Size(216, 22)
+        LogsMenuHideServerTimeColumn.Text = "Hide 'Server Time' Column"
+        ' 
+        ' btnShowLimit
+        ' 
+        btnShowLimit.Enabled = False
+        btnShowLimit.Location = New Point(1060, 31)
+        btnShowLimit.Margin = New Padding(4, 3, 4, 3)
+        btnShowLimit.Name = "btnShowLimit"
+        btnShowLimit.Size = New Size(46, 27)
+        btnShowLimit.TabIndex = 45
+        btnShowLimit.Text = "Limit"
+        btnShowLimit.UseVisualStyleBackColor = True
+        ' 
+        ' LoadingProgressBar
+        ' 
+        LoadingProgressBar.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
+        LoadingProgressBar.Location = New Point(1113, 32)
+        LoadingProgressBar.Margin = New Padding(4, 3, 4, 3)
+        LoadingProgressBar.Name = "LoadingProgressBar"
+        LoadingProgressBar.Size = New Size(244, 27)
+        LoadingProgressBar.TabIndex = 19
+        LoadingProgressBar.Visible = False
+        ' 
+        ' boxLimiter
+        ' 
+        boxLimiter.DropDownStyle = ComboBoxStyle.DropDownList
+        boxLimiter.Enabled = False
+        boxLimiter.FormattingEnabled = True
+        boxLimiter.Location = New Point(694, 33)
+        boxLimiter.Margin = New Padding(4, 3, 4, 3)
+        boxLimiter.Name = "boxLimiter"
+        boxLimiter.Size = New Size(291, 23)
+        boxLimiter.Sorted = True
+        boxLimiter.TabIndex = 44
+        ' 
+        ' boxLimitBy
+        ' 
+        boxLimitBy.DropDownStyle = ComboBoxStyle.DropDownList
+        boxLimitBy.FormattingEnabled = True
+        boxLimitBy.Items.AddRange(New Object() {"(Not Specified)", "Log Type", "Remote Process", "Source Hostname", "Source IP Address"})
+        boxLimitBy.Location = New Point(546, 33)
+        boxLimitBy.Margin = New Padding(4, 3, 4, 3)
+        boxLimitBy.Name = "boxLimitBy"
+        boxLimitBy.Size = New Size(140, 23)
+        boxLimitBy.TabIndex = 43
+        ' 
+        ' lblLimitBy
+        ' 
+        lblLimitBy.AutoSize = True
+        lblLimitBy.Location = New Point(493, 37)
+        lblLimitBy.Margin = New Padding(4, 0, 4, 0)
+        lblLimitBy.Name = "lblLimitBy"
+        lblLimitBy.Size = New Size(53, 15)
+        lblLimitBy.TabIndex = 42
+        lblLimitBy.Text = "Limit By:"
+        ' 
+        ' BottomMenu
+        ' 
+        BottomMenu.Items.AddRange(New ToolStripItem() {EnableAutoScrollToolStripMenuItem})
+        BottomMenu.Name = "BottomMenu"
+        BottomMenu.Size = New Size(171, 26)
+        ' 
+        ' EnableAutoScrollToolStripMenuItem
+        ' 
+        EnableAutoScrollToolStripMenuItem.CheckOnClick = True
+        EnableAutoScrollToolStripMenuItem.Name = "EnableAutoScrollToolStripMenuItem"
+        EnableAutoScrollToolStripMenuItem.Size = New Size(170, 22)
+        EnableAutoScrollToolStripMenuItem.Text = "Enable Auto Scroll"
+        ' 
+        ' Form1
+        ' 
+        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(1371, 515)
+        Controls.Add(btnShowLimit)
+        Controls.Add(LoadingProgressBar)
+        Controls.Add(Logs)
+        Controls.Add(ChkCaseInsensitiveSearch)
+        Controls.Add(ChkRegExSearch)
+        Controls.Add(BtnSearch)
+        Controls.Add(TxtSearchTerms)
+        Controls.Add(LblSearchLabel)
+        Controls.Add(StatusStrip)
+        Controls.Add(MenuStrip)
+        Controls.Add(boxLimiter)
+        Controls.Add(boxLimitBy)
+        Controls.Add(lblLimitBy)
+        MainMenuStrip = MenuStrip
+        Margin = New Padding(4, 3, 4, 3)
+        MinimumSize = New Size(1387, 554)
+        Name = "Form1"
+        Text = "Free SysLog Server"
+        StatusStrip.ResumeLayout(False)
+        StatusStrip.PerformLayout()
+        MenuStrip.ResumeLayout(False)
+        MenuStrip.PerformLayout()
+        CType(Logs, ComponentModel.ISupportInitialize).EndInit()
+        LogsMenu.ResumeLayout(False)
+        IconMenu.ResumeLayout(False)
+        LogsHeaderMenu.ResumeLayout(False)
+        BottomMenu.ResumeLayout(False)
+        ResumeLayout(False)
+        PerformLayout()
 
     End Sub
     Friend WithEvents BtnOpenLogLocation As ToolStripMenuItem

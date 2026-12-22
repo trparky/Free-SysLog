@@ -32,380 +32,392 @@ Partial Class IgnoredLogsAndSearchResults
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Me.components = New System.ComponentModel.Container()
-        Me.Logs = New System.Windows.Forms.DataGridView()
-        Me.ColTime = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.colServerTime = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.colLogType = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColIPAddress = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColHostname = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColRemoteProcess = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColLog = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColAlerts = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ColFileName = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.LogsContextMenu = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.CopyLogTextToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CopyRawLogTextToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CreateAlertToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.OpenLogFileForViewingToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.OpenLogForViewingToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ExportSelectedLogsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ViewIgnoredLogPatternToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.StatusStrip1 = New System.Windows.Forms.StatusStrip()
-        Me.LblCount = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.LogsLoadedInLabel = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.ToolStripSelectedItems = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.BtnExport = New System.Windows.Forms.Button()
-        Me.SaveFileDialog = New System.Windows.Forms.SaveFileDialog()
-        Me.BtnClearIgnoredLogs = New System.Windows.Forms.Button()
-        Me.BtnViewMainWindow = New System.Windows.Forms.Button()
-        Me.ChkCaseInsensitiveSearch = New System.Windows.Forms.CheckBox()
-        Me.ChkColLogsAutoFill = New System.Windows.Forms.CheckBox()
-        Me.ChkRegExSearch = New System.Windows.Forms.CheckBox()
-        Me.BtnSearch = New System.Windows.Forms.Button()
-        Me.TxtSearchTerms = New System.Windows.Forms.TextBox()
-        Me.LblSearchLabel = New System.Windows.Forms.Label()
-        Me.LoadingProgressBar = New System.Windows.Forms.ProgressBar()
-        Me.ChkAutoScroll = New System.Windows.Forms.CheckBox()
-        Me.ChkKeepIgnoredLogsPastUserLimit = New System.Windows.Forms.CheckBox()
-        CType(Me.Logs, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.LogsContextMenu.SuspendLayout()
-        Me.StatusStrip1.SuspendLayout()
-        Me.SuspendLayout()
-        '
-        'Logs
-        '
-        Me.Logs.AllowUserToAddRows = False
-        Me.Logs.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Logs.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.Logs.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.ColTime, Me.colServerTime, Me.colLogType, Me.ColIPAddress, Me.ColHostname, Me.ColRemoteProcess, Me.ColLog, Me.ColAlerts, Me.ColFileName})
-        Me.Logs.ContextMenuStrip = Me.LogsContextMenu
-        Me.Logs.Location = New System.Drawing.Point(12, 12)
-        Me.Logs.Name = "Logs"
-        Me.Logs.ReadOnly = True
-        Me.Logs.RowHeadersVisible = False
-        Me.Logs.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.Logs.Size = New System.Drawing.Size(1539, 359)
-        Me.Logs.TabIndex = 19
-        '
-        'ColTime
-        '
-        Me.ColTime.HeaderText = "Time"
-        Me.ColTime.Name = "ColTime"
-        Me.ColTime.ReadOnly = True
-        Me.ColTime.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
-        Me.ColTime.ToolTipText = "The time at which the log entry came in."
-        '
-        'colServerTime
-        '
-        Me.colServerTime.HeaderText = "Server Time"
-        Me.colServerTime.Name = "colServerTime"
-        Me.colServerTime.ReadOnly = True
-        Me.colServerTime.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
-        Me.colServerTime.ToolTipText = "The time on the server at which the log entry came in."
-        '
-        'colLogType
-        '
-        Me.colLogType.HeaderText = "Log Type"
-        Me.colLogType.Name = "colLogType"
-        Me.colLogType.ReadOnly = True
-        Me.colLogType.Width = 200
-        '
-        'ColIPAddress
-        '
-        Me.ColIPAddress.HeaderText = "IP Address"
-        Me.ColIPAddress.Name = "ColIPAddress"
-        Me.ColIPAddress.ReadOnly = True
-        Me.ColIPAddress.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
-        Me.ColIPAddress.ToolTipText = "The IP address of the system from which the log came from."
-        '
-        'ColHostname
-        '
-        Me.ColHostname.HeaderText = "Hostname/Device Name"
-        Me.ColHostname.Name = "ColHostname"
-        Me.ColHostname.ReadOnly = True
-        Me.ColHostname.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
-        Me.ColHostname.Width = 150
-        '
-        'ColRemoteProcess
-        '
-        Me.ColRemoteProcess.HeaderText = "Remote Process"
-        Me.ColRemoteProcess.Name = "ColRemoteProcess"
-        Me.ColRemoteProcess.ReadOnly = True
-        Me.ColRemoteProcess.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
-        Me.ColRemoteProcess.Width = 150
-        '
-        'ColLog
-        '
-        Me.ColLog.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill
-        Me.ColLog.HeaderText = "Log"
-        Me.ColLog.Name = "ColLog"
-        Me.ColLog.ReadOnly = True
-        Me.ColLog.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
-        Me.ColLog.ToolTipText = "The text contents of the log."
-        '
-        'ColAlerts
-        '
-        Me.ColAlerts.HeaderText = "Alerted"
-        Me.ColAlerts.Name = "ColAlerts"
-        Me.ColAlerts.ReadOnly = True
-        Me.ColAlerts.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
-        Me.ColAlerts.ToolTipText = "True or False. Indicates if the log entry triggered an alert from this program."
-        Me.ColAlerts.Width = 50
-        '
-        'ColFileName
-        '
-        Me.ColFileName.HeaderText = "File Name"
-        Me.ColFileName.Name = "ColFileName"
-        Me.ColFileName.ReadOnly = True
-        Me.ColFileName.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
-        Me.ColFileName.Visible = False
-        Me.ColFileName.Width = 150
-        '
-        'LogsContextMenu
-        '
-        Me.LogsContextMenu.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CopyLogTextToolStripMenuItem, Me.CopyRawLogTextToolStripMenuItem, Me.CreateAlertToolStripMenuItem, Me.OpenLogFileForViewingToolStripMenuItem, Me.OpenLogForViewingToolStripMenuItem, Me.ExportSelectedLogsToolStripMenuItem, Me.ViewIgnoredLogPatternToolStripMenuItem})
-        Me.LogsContextMenu.Name = "LogsContextMenu"
-        Me.LogsContextMenu.Size = New System.Drawing.Size(211, 158)
-        '
-        'CopyLogTextToolStripMenuItem
-        '
-        Me.CopyLogTextToolStripMenuItem.Name = "CopyLogTextToolStripMenuItem"
-        Me.CopyLogTextToolStripMenuItem.Size = New System.Drawing.Size(210, 22)
-        Me.CopyLogTextToolStripMenuItem.Text = "Copy Log Text"
-        '
-        'CopyRawLogTextToolStripMenuItem
-        '
-        Me.CopyRawLogTextToolStripMenuItem.Name = "CopyRawLogTextToolStripMenuItem"
-        Me.CopyRawLogTextToolStripMenuItem.Size = New System.Drawing.Size(210, 22)
-        Me.CopyRawLogTextToolStripMenuItem.Text = "Copy Raw Log Text"
-        '
-        'CreateAlertToolStripMenuItem
-        '
-        Me.CreateAlertToolStripMenuItem.Name = "CreateAlertToolStripMenuItem"
-        Me.CreateAlertToolStripMenuItem.Size = New System.Drawing.Size(210, 22)
-        Me.CreateAlertToolStripMenuItem.Text = "Create Alert"
-        '
-        'OpenLogFileForViewingToolStripMenuItem
-        '
-        Me.OpenLogFileForViewingToolStripMenuItem.Name = "OpenLogFileForViewingToolStripMenuItem"
-        Me.OpenLogFileForViewingToolStripMenuItem.Size = New System.Drawing.Size(210, 22)
-        Me.OpenLogFileForViewingToolStripMenuItem.Text = "Open Log File for Viewing"
-        Me.OpenLogFileForViewingToolStripMenuItem.Visible = False
-        '
-        'OpenLogForViewingToolStripMenuItem
-        '
-        Me.OpenLogForViewingToolStripMenuItem.Name = "OpenLogForViewingToolStripMenuItem"
-        Me.OpenLogForViewingToolStripMenuItem.Size = New System.Drawing.Size(210, 22)
-        Me.OpenLogForViewingToolStripMenuItem.Text = "Open Log for Viewing"
-        '
-        'ExportSelectedLogsToolStripMenuItem
-        '
-        Me.ExportSelectedLogsToolStripMenuItem.Name = "ExportSelectedLogsToolStripMenuItem"
-        Me.ExportSelectedLogsToolStripMenuItem.Size = New System.Drawing.Size(210, 22)
-        Me.ExportSelectedLogsToolStripMenuItem.Text = "Export Selected Logs"
-        '
-        'ViewIgnoredLogPatternToolStripMenuItem
-        '
-        Me.ViewIgnoredLogPatternToolStripMenuItem.Name = "ViewIgnoredLogPatternToolStripMenuItem"
-        Me.ViewIgnoredLogPatternToolStripMenuItem.Size = New System.Drawing.Size(210, 22)
-        Me.ViewIgnoredLogPatternToolStripMenuItem.Text = "View Ignored Log Pattern"
-        '
-        'StatusStrip1
-        '
-        Me.StatusStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.LblCount, Me.LogsLoadedInLabel, Me.ToolStripSelectedItems})
-        Me.StatusStrip1.Location = New System.Drawing.Point(0, 403)
-        Me.StatusStrip1.Name = "StatusStrip1"
-        Me.StatusStrip1.Size = New System.Drawing.Size(1563, 22)
-        Me.StatusStrip1.TabIndex = 5
-        Me.StatusStrip1.Text = "StatusStrip1"
-        '
-        'LblCount
-        '
-        Me.LblCount.Name = "LblCount"
-        Me.LblCount.Size = New System.Drawing.Size(53, 17)
-        Me.LblCount.Text = "lblCount"
-        '
-        'LogsLoadedInLabel
-        '
-        Me.LogsLoadedInLabel.Margin = New System.Windows.Forms.Padding(50, 3, 0, 2)
-        Me.LogsLoadedInLabel.Name = "LogsLoadedInLabel"
-        Me.LogsLoadedInLabel.Size = New System.Drawing.Size(90, 17)
-        Me.LogsLoadedInLabel.Text = "Logs Loaded In:"
-        Me.LogsLoadedInLabel.Visible = False
-        '
-        'ToolStripSelectedItems
-        '
-        Me.ToolStripSelectedItems.Margin = New System.Windows.Forms.Padding(50, 3, 0, 2)
-        Me.ToolStripSelectedItems.Name = "ToolStripSelectedItems"
-        Me.ToolStripSelectedItems.Size = New System.Drawing.Size(91, 17)
-        Me.ToolStripSelectedItems.Text = "Selected Logs: 0"
-        Me.ToolStripSelectedItems.Visible = False
-        '
-        'BtnExport
-        '
-        Me.BtnExport.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnExport.Location = New System.Drawing.Point(1476, 377)
-        Me.BtnExport.Name = "BtnExport"
-        Me.BtnExport.Size = New System.Drawing.Size(75, 23)
-        Me.BtnExport.TabIndex = 20
-        Me.BtnExport.Text = "Export"
-        Me.BtnExport.UseVisualStyleBackColor = True
-        '
-        'BtnClearIgnoredLogs
-        '
-        Me.BtnClearIgnoredLogs.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnClearIgnoredLogs.Location = New System.Drawing.Point(1334, 377)
-        Me.BtnClearIgnoredLogs.Name = "BtnClearIgnoredLogs"
-        Me.BtnClearIgnoredLogs.Size = New System.Drawing.Size(136, 23)
-        Me.BtnClearIgnoredLogs.TabIndex = 21
-        Me.BtnClearIgnoredLogs.Text = "Clear Ignored Logs"
-        Me.BtnClearIgnoredLogs.UseVisualStyleBackColor = True
-        Me.BtnClearIgnoredLogs.Visible = False
-        '
-        'BtnViewMainWindow
-        '
-        Me.BtnViewMainWindow.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnViewMainWindow.Enabled = False
-        Me.BtnViewMainWindow.Location = New System.Drawing.Point(12, 377)
-        Me.BtnViewMainWindow.Name = "BtnViewMainWindow"
-        Me.BtnViewMainWindow.Size = New System.Drawing.Size(117, 23)
-        Me.BtnViewMainWindow.TabIndex = 22
-        Me.BtnViewMainWindow.Text = "View Main Window"
-        Me.BtnViewMainWindow.UseVisualStyleBackColor = True
-        Me.BtnViewMainWindow.Visible = False
-        '
-        'ChkCaseInsensitiveSearch
-        '
-        Me.ChkCaseInsensitiveSearch.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ChkCaseInsensitiveSearch.AutoSize = True
-        Me.ChkCaseInsensitiveSearch.Checked = True
-        Me.ChkCaseInsensitiveSearch.CheckState = System.Windows.Forms.CheckState.Checked
-        Me.ChkCaseInsensitiveSearch.Location = New System.Drawing.Point(431, 382)
-        Me.ChkCaseInsensitiveSearch.Name = "ChkCaseInsensitiveSearch"
-        Me.ChkCaseInsensitiveSearch.Size = New System.Drawing.Size(109, 17)
-        Me.ChkCaseInsensitiveSearch.TabIndex = 28
-        Me.ChkCaseInsensitiveSearch.Text = "Case Insensitive?"
-        Me.ChkCaseInsensitiveSearch.UseVisualStyleBackColor = True
-        Me.ChkCaseInsensitiveSearch.Visible = False
-        '
-        'ChkColLogsAutoFill
-        '
-        Me.ChkColLogsAutoFill.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ChkColLogsAutoFill.AutoSize = True
-        Me.ChkColLogsAutoFill.Location = New System.Drawing.Point(597, 382)
-        Me.ChkColLogsAutoFill.Name = "ChkColLogsAutoFill"
-        Me.ChkColLogsAutoFill.Size = New System.Drawing.Size(124, 17)
-        Me.ChkColLogsAutoFill.TabIndex = 29
-        Me.ChkColLogsAutoFill.Text = "Logs Column AutoFill"
-        Me.ChkColLogsAutoFill.UseVisualStyleBackColor = True
-        '
-        'ChkRegExSearch
-        '
-        Me.ChkRegExSearch.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ChkRegExSearch.AutoSize = True
-        Me.ChkRegExSearch.Location = New System.Drawing.Point(362, 382)
-        Me.ChkRegExSearch.Name = "ChkRegExSearch"
-        Me.ChkRegExSearch.Size = New System.Drawing.Size(63, 17)
-        Me.ChkRegExSearch.TabIndex = 27
-        Me.ChkRegExSearch.Text = "Regex?"
-        Me.ChkRegExSearch.UseVisualStyleBackColor = True
-        Me.ChkRegExSearch.Visible = False
-        '
-        'BtnSearch
-        '
-        Me.BtnSearch.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnSearch.Location = New System.Drawing.Point(539, 378)
-        Me.BtnSearch.Name = "BtnSearch"
-        Me.BtnSearch.Size = New System.Drawing.Size(52, 23)
-        Me.BtnSearch.TabIndex = 26
-        Me.BtnSearch.Text = "Search"
-        Me.BtnSearch.UseVisualStyleBackColor = True
-        Me.BtnSearch.Visible = False
-        '
-        'TxtSearchTerms
-        '
-        Me.TxtSearchTerms.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.TxtSearchTerms.Location = New System.Drawing.Point(208, 379)
-        Me.TxtSearchTerms.Name = "TxtSearchTerms"
-        Me.TxtSearchTerms.Size = New System.Drawing.Size(148, 20)
-        Me.TxtSearchTerms.TabIndex = 25
-        Me.TxtSearchTerms.Visible = False
-        '
-        'LblSearchLabel
-        '
-        Me.LblSearchLabel.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.LblSearchLabel.AutoSize = True
-        Me.LblSearchLabel.Location = New System.Drawing.Point(135, 382)
-        Me.LblSearchLabel.Name = "LblSearchLabel"
-        Me.LblSearchLabel.Size = New System.Drawing.Size(67, 13)
-        Me.LblSearchLabel.TabIndex = 24
-        Me.LblSearchLabel.Text = "Search Logs"
-        Me.LblSearchLabel.Visible = False
-        '
-        'LoadingProgressBar
-        '
-        Me.LoadingProgressBar.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.LoadingProgressBar.Location = New System.Drawing.Point(727, 376)
-        Me.LoadingProgressBar.Name = "LoadingProgressBar"
-        Me.LoadingProgressBar.Size = New System.Drawing.Size(601, 23)
-        Me.LoadingProgressBar.TabIndex = 30
-        Me.LoadingProgressBar.Visible = False
-        '
-        'ChkAutoScroll
-        '
-        Me.ChkAutoScroll.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.ChkAutoScroll.AutoSize = True
-        Me.ChkAutoScroll.Location = New System.Drawing.Point(1251, 381)
-        Me.ChkAutoScroll.Name = "ChkAutoScroll"
-        Me.ChkAutoScroll.Size = New System.Drawing.Size(77, 17)
-        Me.ChkAutoScroll.TabIndex = 31
-        Me.ChkAutoScroll.Text = "Auto Scroll"
-        Me.ChkAutoScroll.UseVisualStyleBackColor = True
-        '
-        'ChkKeepIgnoredLogsPastUserLimit
-        '
-        Me.ChkKeepIgnoredLogsPastUserLimit.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.ChkKeepIgnoredLogsPastUserLimit.AutoSize = True
-        Me.ChkKeepIgnoredLogsPastUserLimit.Location = New System.Drawing.Point(1037, 381)
-        Me.ChkKeepIgnoredLogsPastUserLimit.Name = "ChkKeepIgnoredLogsPastUserLimit"
-        Me.ChkKeepIgnoredLogsPastUserLimit.Size = New System.Drawing.Size(208, 17)
-        Me.ChkKeepIgnoredLogsPastUserLimit.TabIndex = 32
-        Me.ChkKeepIgnoredLogsPastUserLimit.Text = "Keep Ignored Logs Past User-Set Limit"
-        Me.ChkKeepIgnoredLogsPastUserLimit.UseVisualStyleBackColor = True
-        '
-        'IgnoredLogsAndSearchResults
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1563, 425)
-        Me.Controls.Add(Me.ChkKeepIgnoredLogsPastUserLimit)
-        Me.Controls.Add(Me.ChkAutoScroll)
-        Me.Controls.Add(Me.LoadingProgressBar)
-        Me.Controls.Add(Me.ChkColLogsAutoFill)
-        Me.Controls.Add(Me.BtnViewMainWindow)
-        Me.Controls.Add(Me.BtnExport)
-        Me.Controls.Add(Me.Logs)
-        Me.Controls.Add(Me.StatusStrip1)
-        Me.Controls.Add(Me.BtnClearIgnoredLogs)
-        Me.Controls.Add(Me.ChkCaseInsensitiveSearch)
-        Me.Controls.Add(Me.ChkRegExSearch)
-        Me.Controls.Add(Me.BtnSearch)
-        Me.Controls.Add(Me.TxtSearchTerms)
-        Me.Controls.Add(Me.LblSearchLabel)
-        Me.MaximizeBox = False
-        Me.MinimumSize = New System.Drawing.Size(1579, 464)
-        Me.Name = "IgnoredLogsAndSearchResults"
-        Me.Text = "Ignored Logs"
-        CType(Me.Logs, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.LogsContextMenu.ResumeLayout(False)
-        Me.StatusStrip1.ResumeLayout(False)
-        Me.StatusStrip1.PerformLayout()
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        components = New ComponentModel.Container()
+        Logs = New DataGridView()
+        ColTime = New DataGridViewTextBoxColumn()
+        colServerTime = New DataGridViewTextBoxColumn()
+        colLogType = New DataGridViewTextBoxColumn()
+        ColIPAddress = New DataGridViewTextBoxColumn()
+        ColHostname = New DataGridViewTextBoxColumn()
+        ColRemoteProcess = New DataGridViewTextBoxColumn()
+        ColLog = New DataGridViewTextBoxColumn()
+        ColAlerts = New DataGridViewTextBoxColumn()
+        ColFileName = New DataGridViewTextBoxColumn()
+        LogsContextMenu = New ContextMenuStrip(components)
+        CopyLogTextToolStripMenuItem = New ToolStripMenuItem()
+        CopyRawLogTextToolStripMenuItem = New ToolStripMenuItem()
+        CreateAlertToolStripMenuItem = New ToolStripMenuItem()
+        OpenLogFileForViewingToolStripMenuItem = New ToolStripMenuItem()
+        OpenLogForViewingToolStripMenuItem = New ToolStripMenuItem()
+        ExportSelectedLogsToolStripMenuItem = New ToolStripMenuItem()
+        ViewIgnoredLogPatternToolStripMenuItem = New ToolStripMenuItem()
+        StatusStrip1 = New StatusStrip()
+        LblCount = New ToolStripStatusLabel()
+        LogsLoadedInLabel = New ToolStripStatusLabel()
+        ToolStripSelectedItems = New ToolStripStatusLabel()
+        BtnExport = New Button()
+        SaveFileDialog = New SaveFileDialog()
+        BtnClearIgnoredLogs = New Button()
+        BtnViewMainWindow = New Button()
+        ChkCaseInsensitiveSearch = New CheckBox()
+        ChkColLogsAutoFill = New CheckBox()
+        ChkRegExSearch = New CheckBox()
+        BtnSearch = New Button()
+        TxtSearchTerms = New TextBox()
+        LblSearchLabel = New Label()
+        LoadingProgressBar = New ProgressBar()
+        ChkAutoScroll = New CheckBox()
+        ChkKeepIgnoredLogsPastUserLimit = New CheckBox()
+        CType(Logs, ComponentModel.ISupportInitialize).BeginInit()
+        LogsContextMenu.SuspendLayout()
+        StatusStrip1.SuspendLayout()
+        SuspendLayout()
+        ' 
+        ' Logs
+        ' 
+        Logs.AllowUserToAddRows = False
+        Logs.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        Logs.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        Logs.Columns.AddRange(New DataGridViewColumn() {ColTime, colServerTime, colLogType, ColIPAddress, ColHostname, ColRemoteProcess, ColLog, ColAlerts, ColFileName})
+        Logs.ContextMenuStrip = LogsContextMenu
+        Logs.Location = New Point(14, 14)
+        Logs.Margin = New Padding(4, 3, 4, 3)
+        Logs.Name = "Logs"
+        Logs.ReadOnly = True
+        Logs.RowHeadersVisible = False
+        Logs.SelectionMode = DataGridViewSelectionMode.FullRowSelect
+        Logs.Size = New Size(1795, 414)
+        Logs.TabIndex = 19
+        ' 
+        ' ColTime
+        ' 
+        ColTime.HeaderText = "Time"
+        ColTime.Name = "ColTime"
+        ColTime.ReadOnly = True
+        ColTime.SortMode = DataGridViewColumnSortMode.Programmatic
+        ColTime.ToolTipText = "The time at which the log entry came in."
+        ' 
+        ' colServerTime
+        ' 
+        colServerTime.HeaderText = "Server Time"
+        colServerTime.Name = "colServerTime"
+        colServerTime.ReadOnly = True
+        colServerTime.SortMode = DataGridViewColumnSortMode.Programmatic
+        colServerTime.ToolTipText = "The time on the server at which the log entry came in."
+        ' 
+        ' colLogType
+        ' 
+        colLogType.HeaderText = "Log Type"
+        colLogType.Name = "colLogType"
+        colLogType.ReadOnly = True
+        colLogType.Width = 200
+        ' 
+        ' ColIPAddress
+        ' 
+        ColIPAddress.HeaderText = "IP Address"
+        ColIPAddress.Name = "ColIPAddress"
+        ColIPAddress.ReadOnly = True
+        ColIPAddress.SortMode = DataGridViewColumnSortMode.Programmatic
+        ColIPAddress.ToolTipText = "The IP address of the system from which the log came from."
+        ' 
+        ' ColHostname
+        ' 
+        ColHostname.HeaderText = "Hostname/Device Name"
+        ColHostname.Name = "ColHostname"
+        ColHostname.ReadOnly = True
+        ColHostname.SortMode = DataGridViewColumnSortMode.Programmatic
+        ColHostname.Width = 150
+        ' 
+        ' ColRemoteProcess
+        ' 
+        ColRemoteProcess.HeaderText = "Remote Process"
+        ColRemoteProcess.Name = "ColRemoteProcess"
+        ColRemoteProcess.ReadOnly = True
+        ColRemoteProcess.SortMode = DataGridViewColumnSortMode.Programmatic
+        ColRemoteProcess.Width = 150
+        ' 
+        ' ColLog
+        ' 
+        ColLog.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+        ColLog.HeaderText = "Log"
+        ColLog.Name = "ColLog"
+        ColLog.ReadOnly = True
+        ColLog.SortMode = DataGridViewColumnSortMode.Programmatic
+        ColLog.ToolTipText = "The text contents of the log."
+        ' 
+        ' ColAlerts
+        ' 
+        ColAlerts.HeaderText = "Alerted"
+        ColAlerts.Name = "ColAlerts"
+        ColAlerts.ReadOnly = True
+        ColAlerts.SortMode = DataGridViewColumnSortMode.Programmatic
+        ColAlerts.ToolTipText = "True or False. Indicates if the log entry triggered an alert from this program."
+        ColAlerts.Width = 50
+        ' 
+        ' ColFileName
+        ' 
+        ColFileName.HeaderText = "File Name"
+        ColFileName.Name = "ColFileName"
+        ColFileName.ReadOnly = True
+        ColFileName.SortMode = DataGridViewColumnSortMode.Programmatic
+        ColFileName.Visible = False
+        ColFileName.Width = 150
+        ' 
+        ' LogsContextMenu
+        ' 
+        LogsContextMenu.Items.AddRange(New ToolStripItem() {CopyLogTextToolStripMenuItem, CopyRawLogTextToolStripMenuItem, CreateAlertToolStripMenuItem, OpenLogFileForViewingToolStripMenuItem, OpenLogForViewingToolStripMenuItem, ExportSelectedLogsToolStripMenuItem, ViewIgnoredLogPatternToolStripMenuItem})
+        LogsContextMenu.Name = "LogsContextMenu"
+        LogsContextMenu.Size = New Size(211, 158)
+        ' 
+        ' CopyLogTextToolStripMenuItem
+        ' 
+        CopyLogTextToolStripMenuItem.Name = "CopyLogTextToolStripMenuItem"
+        CopyLogTextToolStripMenuItem.Size = New Size(210, 22)
+        CopyLogTextToolStripMenuItem.Text = "Copy Log Text"
+        ' 
+        ' CopyRawLogTextToolStripMenuItem
+        ' 
+        CopyRawLogTextToolStripMenuItem.Name = "CopyRawLogTextToolStripMenuItem"
+        CopyRawLogTextToolStripMenuItem.Size = New Size(210, 22)
+        CopyRawLogTextToolStripMenuItem.Text = "Copy Raw Log Text"
+        ' 
+        ' CreateAlertToolStripMenuItem
+        ' 
+        CreateAlertToolStripMenuItem.Name = "CreateAlertToolStripMenuItem"
+        CreateAlertToolStripMenuItem.Size = New Size(210, 22)
+        CreateAlertToolStripMenuItem.Text = "Create Alert"
+        ' 
+        ' OpenLogFileForViewingToolStripMenuItem
+        ' 
+        OpenLogFileForViewingToolStripMenuItem.Name = "OpenLogFileForViewingToolStripMenuItem"
+        OpenLogFileForViewingToolStripMenuItem.Size = New Size(210, 22)
+        OpenLogFileForViewingToolStripMenuItem.Text = "Open Log File for Viewing"
+        OpenLogFileForViewingToolStripMenuItem.Visible = False
+        ' 
+        ' OpenLogForViewingToolStripMenuItem
+        ' 
+        OpenLogForViewingToolStripMenuItem.Name = "OpenLogForViewingToolStripMenuItem"
+        OpenLogForViewingToolStripMenuItem.Size = New Size(210, 22)
+        OpenLogForViewingToolStripMenuItem.Text = "Open Log for Viewing"
+        ' 
+        ' ExportSelectedLogsToolStripMenuItem
+        ' 
+        ExportSelectedLogsToolStripMenuItem.Name = "ExportSelectedLogsToolStripMenuItem"
+        ExportSelectedLogsToolStripMenuItem.Size = New Size(210, 22)
+        ExportSelectedLogsToolStripMenuItem.Text = "Export Selected Logs"
+        ' 
+        ' ViewIgnoredLogPatternToolStripMenuItem
+        ' 
+        ViewIgnoredLogPatternToolStripMenuItem.Name = "ViewIgnoredLogPatternToolStripMenuItem"
+        ViewIgnoredLogPatternToolStripMenuItem.Size = New Size(210, 22)
+        ViewIgnoredLogPatternToolStripMenuItem.Text = "View Ignored Log Pattern"
+        ' 
+        ' StatusStrip1
+        ' 
+        StatusStrip1.Items.AddRange(New ToolStripItem() {LblCount, LogsLoadedInLabel, ToolStripSelectedItems})
+        StatusStrip1.Location = New Point(0, 468)
+        StatusStrip1.Name = "StatusStrip1"
+        StatusStrip1.Padding = New Padding(1, 0, 16, 0)
+        StatusStrip1.Size = New Size(1823, 22)
+        StatusStrip1.TabIndex = 5
+        StatusStrip1.Text = "StatusStrip1"
+        ' 
+        ' LblCount
+        ' 
+        LblCount.Name = "LblCount"
+        LblCount.Size = New Size(53, 17)
+        LblCount.Text = "lblCount"
+        ' 
+        ' LogsLoadedInLabel
+        ' 
+        LogsLoadedInLabel.Margin = New Padding(50, 3, 0, 2)
+        LogsLoadedInLabel.Name = "LogsLoadedInLabel"
+        LogsLoadedInLabel.Size = New Size(90, 17)
+        LogsLoadedInLabel.Text = "Logs Loaded In:"
+        LogsLoadedInLabel.Visible = False
+        ' 
+        ' ToolStripSelectedItems
+        ' 
+        ToolStripSelectedItems.Margin = New Padding(50, 3, 0, 2)
+        ToolStripSelectedItems.Name = "ToolStripSelectedItems"
+        ToolStripSelectedItems.Size = New Size(91, 17)
+        ToolStripSelectedItems.Text = "Selected Logs: 0"
+        ToolStripSelectedItems.Visible = False
+        ' 
+        ' BtnExport
+        ' 
+        BtnExport.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnExport.Location = New Point(1722, 435)
+        BtnExport.Margin = New Padding(4, 3, 4, 3)
+        BtnExport.Name = "BtnExport"
+        BtnExport.Size = New Size(88, 27)
+        BtnExport.TabIndex = 20
+        BtnExport.Text = "Export"
+        BtnExport.UseVisualStyleBackColor = True
+        ' 
+        ' BtnClearIgnoredLogs
+        ' 
+        BtnClearIgnoredLogs.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnClearIgnoredLogs.Location = New Point(1556, 435)
+        BtnClearIgnoredLogs.Margin = New Padding(4, 3, 4, 3)
+        BtnClearIgnoredLogs.Name = "BtnClearIgnoredLogs"
+        BtnClearIgnoredLogs.Size = New Size(159, 27)
+        BtnClearIgnoredLogs.TabIndex = 21
+        BtnClearIgnoredLogs.Text = "Clear Ignored Logs"
+        BtnClearIgnoredLogs.UseVisualStyleBackColor = True
+        BtnClearIgnoredLogs.Visible = False
+        ' 
+        ' BtnViewMainWindow
+        ' 
+        BtnViewMainWindow.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnViewMainWindow.Enabled = False
+        BtnViewMainWindow.Location = New Point(14, 435)
+        BtnViewMainWindow.Margin = New Padding(4, 3, 4, 3)
+        BtnViewMainWindow.Name = "BtnViewMainWindow"
+        BtnViewMainWindow.Size = New Size(136, 27)
+        BtnViewMainWindow.TabIndex = 22
+        BtnViewMainWindow.Text = "View Main Window"
+        BtnViewMainWindow.UseVisualStyleBackColor = True
+        BtnViewMainWindow.Visible = False
+        ' 
+        ' ChkCaseInsensitiveSearch
+        ' 
+        ChkCaseInsensitiveSearch.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ChkCaseInsensitiveSearch.AutoSize = True
+        ChkCaseInsensitiveSearch.Checked = True
+        ChkCaseInsensitiveSearch.CheckState = CheckState.Checked
+        ChkCaseInsensitiveSearch.Location = New Point(503, 442)
+        ChkCaseInsensitiveSearch.Margin = New Padding(4, 3, 4, 3)
+        ChkCaseInsensitiveSearch.Name = "ChkCaseInsensitiveSearch"
+        ChkCaseInsensitiveSearch.Size = New Size(114, 19)
+        ChkCaseInsensitiveSearch.TabIndex = 28
+        ChkCaseInsensitiveSearch.Text = "Case Insensitive?"
+        ChkCaseInsensitiveSearch.UseVisualStyleBackColor = True
+        ChkCaseInsensitiveSearch.Visible = False
+        ' 
+        ' ChkColLogsAutoFill
+        ' 
+        ChkColLogsAutoFill.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ChkColLogsAutoFill.AutoSize = True
+        ChkColLogsAutoFill.Location = New Point(696, 442)
+        ChkColLogsAutoFill.Margin = New Padding(4, 3, 4, 3)
+        ChkColLogsAutoFill.Name = "ChkColLogsAutoFill"
+        ChkColLogsAutoFill.Size = New Size(141, 19)
+        ChkColLogsAutoFill.TabIndex = 29
+        ChkColLogsAutoFill.Text = "Logs Column AutoFill"
+        ChkColLogsAutoFill.UseVisualStyleBackColor = True
+        ' 
+        ' ChkRegExSearch
+        ' 
+        ChkRegExSearch.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ChkRegExSearch.AutoSize = True
+        ChkRegExSearch.Location = New Point(422, 442)
+        ChkRegExSearch.Margin = New Padding(4, 3, 4, 3)
+        ChkRegExSearch.Name = "ChkRegExSearch"
+        ChkRegExSearch.Size = New Size(62, 19)
+        ChkRegExSearch.TabIndex = 27
+        ChkRegExSearch.Text = "Regex?"
+        ChkRegExSearch.UseVisualStyleBackColor = True
+        ChkRegExSearch.Visible = False
+        ' 
+        ' BtnSearch
+        ' 
+        BtnSearch.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnSearch.Location = New Point(629, 436)
+        BtnSearch.Margin = New Padding(4, 3, 4, 3)
+        BtnSearch.Name = "BtnSearch"
+        BtnSearch.Size = New Size(61, 27)
+        BtnSearch.TabIndex = 26
+        BtnSearch.Text = "Search"
+        BtnSearch.UseVisualStyleBackColor = True
+        BtnSearch.Visible = False
+        ' 
+        ' TxtSearchTerms
+        ' 
+        TxtSearchTerms.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        TxtSearchTerms.Location = New Point(243, 437)
+        TxtSearchTerms.Margin = New Padding(4, 3, 4, 3)
+        TxtSearchTerms.Name = "TxtSearchTerms"
+        TxtSearchTerms.Size = New Size(172, 23)
+        TxtSearchTerms.TabIndex = 25
+        TxtSearchTerms.Visible = False
+        ' 
+        ' LblSearchLabel
+        ' 
+        LblSearchLabel.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        LblSearchLabel.AutoSize = True
+        LblSearchLabel.Location = New Point(158, 441)
+        LblSearchLabel.Margin = New Padding(4, 0, 4, 0)
+        LblSearchLabel.Name = "LblSearchLabel"
+        LblSearchLabel.Size = New Size(70, 15)
+        LblSearchLabel.TabIndex = 24
+        LblSearchLabel.Text = "Search Logs"
+        LblSearchLabel.Visible = False
+        ' 
+        ' LoadingProgressBar
+        ' 
+        LoadingProgressBar.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        LoadingProgressBar.Location = New Point(848, 434)
+        LoadingProgressBar.Margin = New Padding(4, 3, 4, 3)
+        LoadingProgressBar.Name = "LoadingProgressBar"
+        LoadingProgressBar.Size = New Size(701, 27)
+        LoadingProgressBar.TabIndex = 30
+        LoadingProgressBar.Visible = False
+        ' 
+        ' ChkAutoScroll
+        ' 
+        ChkAutoScroll.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        ChkAutoScroll.AutoSize = True
+        ChkAutoScroll.Location = New Point(1466, 441)
+        ChkAutoScroll.Margin = New Padding(4, 3, 4, 3)
+        ChkAutoScroll.Name = "ChkAutoScroll"
+        ChkAutoScroll.Size = New Size(84, 19)
+        ChkAutoScroll.TabIndex = 31
+        ChkAutoScroll.Text = "Auto Scroll"
+        ChkAutoScroll.UseVisualStyleBackColor = True
+        ' 
+        ' ChkKeepIgnoredLogsPastUserLimit
+        ' 
+        ChkKeepIgnoredLogsPastUserLimit.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        ChkKeepIgnoredLogsPastUserLimit.AutoSize = True
+        ChkKeepIgnoredLogsPastUserLimit.Location = New Point(1227, 441)
+        ChkKeepIgnoredLogsPastUserLimit.Margin = New Padding(4, 3, 4, 3)
+        ChkKeepIgnoredLogsPastUserLimit.Name = "ChkKeepIgnoredLogsPastUserLimit"
+        ChkKeepIgnoredLogsPastUserLimit.Size = New Size(226, 19)
+        ChkKeepIgnoredLogsPastUserLimit.TabIndex = 32
+        ChkKeepIgnoredLogsPastUserLimit.Text = "Keep Ignored Logs Past User-Set Limit"
+        ChkKeepIgnoredLogsPastUserLimit.UseVisualStyleBackColor = True
+        ' 
+        ' IgnoredLogsAndSearchResults
+        ' 
+        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(1823, 490)
+        Controls.Add(ChkKeepIgnoredLogsPastUserLimit)
+        Controls.Add(ChkAutoScroll)
+        Controls.Add(LoadingProgressBar)
+        Controls.Add(ChkColLogsAutoFill)
+        Controls.Add(BtnViewMainWindow)
+        Controls.Add(BtnExport)
+        Controls.Add(Logs)
+        Controls.Add(StatusStrip1)
+        Controls.Add(BtnClearIgnoredLogs)
+        Controls.Add(ChkCaseInsensitiveSearch)
+        Controls.Add(ChkRegExSearch)
+        Controls.Add(BtnSearch)
+        Controls.Add(TxtSearchTerms)
+        Controls.Add(LblSearchLabel)
+        Margin = New Padding(4, 3, 4, 3)
+        MaximizeBox = False
+        MinimumSize = New Size(1839, 529)
+        Name = "IgnoredLogsAndSearchResults"
+        Text = "Ignored Logs"
+        CType(Logs, ComponentModel.ISupportInitialize).EndInit()
+        LogsContextMenu.ResumeLayout(False)
+        StatusStrip1.ResumeLayout(False)
+        StatusStrip1.PerformLayout()
+        ResumeLayout(False)
+        PerformLayout()
 
     End Sub
     Friend WithEvents StatusStrip1 As StatusStrip

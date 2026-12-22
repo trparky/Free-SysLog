@@ -22,411 +22,430 @@ Partial Class Alerts
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.components = New System.ComponentModel.Container()
+        components = New ComponentModel.Container()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Alerts))
-        Me.BtnEdit = New System.Windows.Forms.Button()
-        Me.AlertsListView = New System.Windows.Forms.ListView()
-        Me.AlertLogText = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.AlertText = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.Regex = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.CaseSensitive = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.AlertTypeColumn = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.colLimit = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.ColEnabled = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.ListViewMenu = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.EnableDisableToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.BtnDelete = New System.Windows.Forms.Button()
-        Me.BtnAdd = New System.Windows.Forms.Button()
-        Me.BtnEnableDisable = New System.Windows.Forms.Button()
-        Me.BtnExport = New System.Windows.Forms.Button()
-        Me.BtnImport = New System.Windows.Forms.Button()
-        Me.BtnDeleteAll = New System.Windows.Forms.Button()
-        Me.BtnDown = New System.Windows.Forms.Button()
-        Me.BtnUp = New System.Windows.Forms.Button()
-        Me.SeparatingLine = New System.Windows.Forms.Label()
-        Me.lblRegExBackReferences = New System.Windows.Forms.Label()
-        Me.ChkEnabled = New System.Windows.Forms.CheckBox()
-        Me.IconPictureBox = New System.Windows.Forms.PictureBox()
-        Me.AlertTypeComboBox = New System.Windows.Forms.ComboBox()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.TxtAlertText = New System.Windows.Forms.TextBox()
-        Me.ChkCaseSensitive = New System.Windows.Forms.CheckBox()
-        Me.ChkRegex = New System.Windows.Forms.CheckBox()
-        Me.TxtLogText = New System.Windows.Forms.TextBox()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.BtnCancel = New System.Windows.Forms.Button()
-        Me.ChkLimited = New System.Windows.Forms.CheckBox()
-        Me.ToolTip = New System.Windows.Forms.ToolTip(Me.components)
-        Me.chkShowTipPopups = New System.Windows.Forms.CheckBox()
-        Me.ListViewMenu.SuspendLayout()
-        CType(Me.IconPictureBox, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.SuspendLayout()
-        '
-        'BtnEdit
-        '
-        Me.BtnEdit.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnEdit.Enabled = False
-        Me.BtnEdit.Location = New System.Drawing.Point(83, 199)
-        Me.BtnEdit.Name = "BtnEdit"
-        Me.BtnEdit.Size = New System.Drawing.Size(75, 23)
-        Me.BtnEdit.TabIndex = 12
-        Me.BtnEdit.Text = "Edit"
-        Me.BtnEdit.UseVisualStyleBackColor = True
-        '
-        'AlertsListView
-        '
-        Me.AlertsListView.AllowColumnReorder = True
-        Me.AlertsListView.AllowDrop = True
-        Me.AlertsListView.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.AlertsListView.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.AlertLogText, Me.AlertText, Me.Regex, Me.CaseSensitive, Me.AlertTypeColumn, Me.colLimit, Me.ColEnabled})
-        Me.AlertsListView.ContextMenuStrip = Me.ListViewMenu
-        Me.AlertsListView.FullRowSelect = True
-        Me.AlertsListView.HideSelection = False
-        Me.AlertsListView.Location = New System.Drawing.Point(12, 12)
-        Me.AlertsListView.Name = "AlertsListView"
-        Me.AlertsListView.Size = New System.Drawing.Size(933, 181)
-        Me.AlertsListView.TabIndex = 11
-        Me.AlertsListView.UseCompatibleStateImageBehavior = False
-        Me.AlertsListView.View = System.Windows.Forms.View.Details
-        '
-        'AlertLogText
-        '
-        Me.AlertLogText.Text = "Alert Log Text"
-        Me.AlertLogText.Width = 308
-        '
-        'AlertText
-        '
-        Me.AlertText.Text = "Alert Text"
-        Me.AlertText.Width = 257
-        '
-        'Regex
-        '
-        Me.Regex.Text = "Regex"
-        '
-        'CaseSensitive
-        '
-        Me.CaseSensitive.Text = "Case Sensitive"
-        Me.CaseSensitive.Width = 91
-        '
-        'AlertTypeColumn
-        '
-        Me.AlertTypeColumn.Text = "Alert Type"
-        Me.AlertTypeColumn.Width = 90
-        '
-        'colLimit
-        '
-        Me.colLimit.DisplayIndex = 6
-        Me.colLimit.Text = "Limited"
-        '
-        'ColEnabled
-        '
-        Me.ColEnabled.DisplayIndex = 5
-        Me.ColEnabled.Text = "Enabled"
-        '
-        'ListViewMenu
-        '
-        Me.ListViewMenu.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.EnableDisableToolStripMenuItem})
-        Me.ListViewMenu.Name = "ContextMenuStrip1"
-        Me.ListViewMenu.Size = New System.Drawing.Size(153, 26)
-        '
-        'EnableDisableToolStripMenuItem
-        '
-        Me.EnableDisableToolStripMenuItem.Name = "EnableDisableToolStripMenuItem"
-        Me.EnableDisableToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
-        Me.EnableDisableToolStripMenuItem.Text = "Enable/Disable"
-        '
-        'BtnDelete
-        '
-        Me.BtnDelete.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnDelete.Enabled = False
-        Me.BtnDelete.Location = New System.Drawing.Point(12, 199)
-        Me.BtnDelete.Name = "BtnDelete"
-        Me.BtnDelete.Size = New System.Drawing.Size(65, 23)
-        Me.BtnDelete.TabIndex = 10
-        Me.BtnDelete.Text = "Delete"
-        Me.BtnDelete.UseVisualStyleBackColor = True
-        '
-        'BtnAdd
-        '
-        Me.BtnAdd.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnAdd.Location = New System.Drawing.Point(12, 423)
-        Me.BtnAdd.Name = "BtnAdd"
-        Me.BtnAdd.Size = New System.Drawing.Size(65, 23)
-        Me.BtnAdd.TabIndex = 9
-        Me.BtnAdd.Text = "Add"
-        Me.BtnAdd.UseVisualStyleBackColor = True
-        '
-        'BtnEnableDisable
-        '
-        Me.BtnEnableDisable.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnEnableDisable.Enabled = False
-        Me.BtnEnableDisable.Location = New System.Drawing.Point(164, 199)
-        Me.BtnEnableDisable.Name = "BtnEnableDisable"
-        Me.BtnEnableDisable.Size = New System.Drawing.Size(75, 23)
-        Me.BtnEnableDisable.TabIndex = 13
-        Me.BtnEnableDisable.Text = "Disable"
-        Me.BtnEnableDisable.UseVisualStyleBackColor = True
-        '
-        'BtnExport
-        '
-        Me.BtnExport.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnExport.Location = New System.Drawing.Point(819, 199)
-        Me.BtnExport.Name = "BtnExport"
-        Me.BtnExport.Size = New System.Drawing.Size(75, 23)
-        Me.BtnExport.TabIndex = 15
-        Me.BtnExport.Text = "Export"
-        Me.BtnExport.UseVisualStyleBackColor = True
-        '
-        'BtnImport
-        '
-        Me.BtnImport.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnImport.Location = New System.Drawing.Point(900, 199)
-        Me.BtnImport.Name = "BtnImport"
-        Me.BtnImport.Size = New System.Drawing.Size(75, 23)
-        Me.BtnImport.TabIndex = 14
-        Me.BtnImport.Text = "Import"
-        Me.BtnImport.UseVisualStyleBackColor = True
-        '
-        'BtnDeleteAll
-        '
-        Me.BtnDeleteAll.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnDeleteAll.Location = New System.Drawing.Point(245, 199)
-        Me.BtnDeleteAll.Name = "BtnDeleteAll"
-        Me.BtnDeleteAll.Size = New System.Drawing.Size(75, 23)
-        Me.BtnDeleteAll.TabIndex = 16
-        Me.BtnDeleteAll.Text = "Delete All"
-        Me.BtnDeleteAll.UseVisualStyleBackColor = True
-        '
-        'BtnDown
-        '
-        Me.BtnDown.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnDown.Location = New System.Drawing.Point(951, 170)
-        Me.BtnDown.Name = "BtnDown"
-        Me.BtnDown.Size = New System.Drawing.Size(24, 23)
-        Me.BtnDown.TabIndex = 21
-        Me.BtnDown.Text = "▼"
-        Me.BtnDown.UseVisualStyleBackColor = True
-        '
-        'BtnUp
-        '
-        Me.BtnUp.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnUp.Location = New System.Drawing.Point(951, 12)
-        Me.BtnUp.Name = "BtnUp"
-        Me.BtnUp.Size = New System.Drawing.Size(24, 23)
-        Me.BtnUp.TabIndex = 20
-        Me.BtnUp.Text = "▲"
-        Me.BtnUp.UseVisualStyleBackColor = True
-        '
-        'SeparatingLine
-        '
-        Me.SeparatingLine.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.SeparatingLine.BackColor = System.Drawing.Color.Black
-        Me.SeparatingLine.Location = New System.Drawing.Point(-1, 231)
-        Me.SeparatingLine.Name = "SeparatingLine"
-        Me.SeparatingLine.Size = New System.Drawing.Size(1000, 1)
-        Me.SeparatingLine.TabIndex = 25
-        '
-        'lblRegExBackReferences
-        '
-        Me.lblRegExBackReferences.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.lblRegExBackReferences.AutoSize = True
-        Me.lblRegExBackReferences.Location = New System.Drawing.Point(196, 311)
-        Me.lblRegExBackReferences.Name = "lblRegExBackReferences"
-        Me.lblRegExBackReferences.Size = New System.Drawing.Size(757, 65)
-        Me.lblRegExBackReferences.TabIndex = 37
-        Me.lblRegExBackReferences.Text = resources.GetString("lblRegExBackReferences.Text")
-        '
-        'ChkEnabled
-        '
-        Me.ChkEnabled.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ChkEnabled.AutoSize = True
-        Me.ChkEnabled.Checked = True
-        Me.ChkEnabled.CheckState = System.Windows.Forms.CheckState.Checked
-        Me.ChkEnabled.Location = New System.Drawing.Point(678, 400)
-        Me.ChkEnabled.Name = "ChkEnabled"
-        Me.ChkEnabled.Size = New System.Drawing.Size(71, 17)
-        Me.ChkEnabled.TabIndex = 36
-        Me.ChkEnabled.Text = "Enabled?"
-        Me.ChkEnabled.UseVisualStyleBackColor = True
-        '
-        'IconPictureBox
-        '
-        Me.IconPictureBox.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.IconPictureBox.Location = New System.Drawing.Point(158, 314)
-        Me.IconPictureBox.Name = "IconPictureBox"
-        Me.IconPictureBox.Size = New System.Drawing.Size(32, 32)
-        Me.IconPictureBox.TabIndex = 35
-        Me.IconPictureBox.TabStop = False
-        '
-        'AlertTypeComboBox
-        '
-        Me.AlertTypeComboBox.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.AlertTypeComboBox.FormattingEnabled = True
-        Me.AlertTypeComboBox.Items.AddRange(New Object() {"Warning", "Error", "Information", "None"})
-        Me.AlertTypeComboBox.Location = New System.Drawing.Point(73, 314)
-        Me.AlertTypeComboBox.Name = "AlertTypeComboBox"
-        Me.AlertTypeComboBox.Size = New System.Drawing.Size(79, 21)
-        Me.AlertTypeComboBox.TabIndex = 34
-        '
-        'Label3
-        '
-        Me.Label3.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(12, 317)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(55, 13)
-        Me.Label3.TabIndex = 33
-        Me.Label3.Text = "Alert Type"
-        '
-        'Label2
-        '
-        Me.Label2.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.Label2.AutoSize = True
-        Me.Label2.Location = New System.Drawing.Point(12, 291)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(52, 13)
-        Me.Label2.TabIndex = 32
-        Me.Label2.Text = "Alert Text"
-        '
-        'TxtAlertText
-        '
-        Me.TxtAlertText.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.TxtAlertText.Location = New System.Drawing.Point(67, 288)
-        Me.TxtAlertText.Name = "TxtAlertText"
-        Me.TxtAlertText.Size = New System.Drawing.Size(908, 20)
-        Me.TxtAlertText.TabIndex = 31
-        '
-        'ChkCaseSensitive
-        '
-        Me.ChkCaseSensitive.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ChkCaseSensitive.AutoSize = True
-        Me.ChkCaseSensitive.Location = New System.Drawing.Point(499, 400)
-        Me.ChkCaseSensitive.Name = "ChkCaseSensitive"
-        Me.ChkCaseSensitive.Size = New System.Drawing.Size(102, 17)
-        Me.ChkCaseSensitive.TabIndex = 30
-        Me.ChkCaseSensitive.Text = "Case Sensitive?"
-        Me.ChkCaseSensitive.UseVisualStyleBackColor = True
-        '
-        'ChkRegex
-        '
-        Me.ChkRegex.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ChkRegex.AutoSize = True
-        Me.ChkRegex.Location = New System.Drawing.Point(15, 400)
-        Me.ChkRegex.Name = "ChkRegex"
-        Me.ChkRegex.Size = New System.Drawing.Size(478, 17)
-        Me.ChkRegex.TabIndex = 29
-        Me.ChkRegex.Text = "Regex? (Be careful with Regex, a broken regex pattern could cause the program to " &
-    "malfunction)"
-        Me.ChkRegex.UseVisualStyleBackColor = True
-        '
-        'TxtLogText
-        '
-        Me.TxtLogText.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.TxtLogText.Location = New System.Drawing.Point(67, 262)
-        Me.TxtLogText.Name = "TxtLogText"
-        Me.TxtLogText.Size = New System.Drawing.Size(908, 20)
-        Me.TxtLogText.TabIndex = 28
-        '
-        'Label1
-        '
-        Me.Label1.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(12, 265)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(49, 13)
-        Me.Label1.TabIndex = 27
-        Me.Label1.Text = "Log Text"
-        Me.Label1.TextAlign = System.Drawing.ContentAlignment.MiddleRight
-        '
-        'Label4
-        '
-        Me.Label4.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(12, 242)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(435, 13)
-        Me.Label4.TabIndex = 38
-        Me.Label4.Text = "Add Alert        Note: All alerts are based upon the text of the log AFTER data r" &
-    "eplacements."
-        '
-        'BtnCancel
-        '
-        Me.BtnCancel.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnCancel.Location = New System.Drawing.Point(83, 423)
-        Me.BtnCancel.Name = "BtnCancel"
-        Me.BtnCancel.Size = New System.Drawing.Size(75, 23)
-        Me.BtnCancel.TabIndex = 39
-        Me.BtnCancel.Text = "Cancel"
-        Me.BtnCancel.UseVisualStyleBackColor = True
-        '
-        'ChkLimited
-        '
-        Me.ChkLimited.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ChkLimited.AutoSize = True
-        Me.ChkLimited.Location = New System.Drawing.Point(607, 400)
-        Me.ChkLimited.Name = "ChkLimited"
-        Me.ChkLimited.Size = New System.Drawing.Size(65, 17)
-        Me.ChkLimited.TabIndex = 40
-        Me.ChkLimited.Text = "Limited?"
-        Me.ChkLimited.UseVisualStyleBackColor = True
-        '
-        'chkShowTipPopups
-        '
-        Me.chkShowTipPopups.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.chkShowTipPopups.AutoSize = True
-        Me.chkShowTipPopups.Location = New System.Drawing.Point(326, 203)
-        Me.chkShowTipPopups.Name = "chkShowTipPopups"
-        Me.chkShowTipPopups.Size = New System.Drawing.Size(110, 17)
-        Me.chkShowTipPopups.TabIndex = 59
-        Me.chkShowTipPopups.Text = "Show Tip Popups"
-        Me.chkShowTipPopups.UseVisualStyleBackColor = True
-        '
-        'Alerts
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(987, 458)
-        Me.Controls.Add(Me.chkShowTipPopups)
-        Me.Controls.Add(Me.ChkLimited)
-        Me.Controls.Add(Me.BtnCancel)
-        Me.Controls.Add(Me.Label4)
-        Me.Controls.Add(Me.lblRegExBackReferences)
-        Me.Controls.Add(Me.ChkEnabled)
-        Me.Controls.Add(Me.IconPictureBox)
-        Me.Controls.Add(Me.AlertTypeComboBox)
-        Me.Controls.Add(Me.Label3)
-        Me.Controls.Add(Me.Label2)
-        Me.Controls.Add(Me.TxtAlertText)
-        Me.Controls.Add(Me.ChkCaseSensitive)
-        Me.Controls.Add(Me.ChkRegex)
-        Me.Controls.Add(Me.TxtLogText)
-        Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.SeparatingLine)
-        Me.Controls.Add(Me.BtnDown)
-        Me.Controls.Add(Me.BtnUp)
-        Me.Controls.Add(Me.BtnDeleteAll)
-        Me.Controls.Add(Me.BtnExport)
-        Me.Controls.Add(Me.BtnImport)
-        Me.Controls.Add(Me.BtnEnableDisable)
-        Me.Controls.Add(Me.BtnEdit)
-        Me.Controls.Add(Me.AlertsListView)
-        Me.Controls.Add(Me.BtnDelete)
-        Me.Controls.Add(Me.BtnAdd)
-        Me.KeyPreview = True
-        Me.MinimumSize = New System.Drawing.Size(1003, 497)
-        Me.Name = "Alerts"
-        Me.Text = "Alerts"
-        Me.ListViewMenu.ResumeLayout(False)
-        CType(Me.IconPictureBox, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        BtnEdit = New Button()
+        AlertsListView = New ListView()
+        AlertLogText = New ColumnHeader()
+        AlertText = New ColumnHeader()
+        Regex = New ColumnHeader()
+        CaseSensitive = New ColumnHeader()
+        AlertTypeColumn = New ColumnHeader()
+        colLimit = New ColumnHeader()
+        ColEnabled = New ColumnHeader()
+        ListViewMenu = New ContextMenuStrip(components)
+        EnableDisableToolStripMenuItem = New ToolStripMenuItem()
+        BtnDelete = New Button()
+        BtnAdd = New Button()
+        BtnEnableDisable = New Button()
+        BtnExport = New Button()
+        BtnImport = New Button()
+        BtnDeleteAll = New Button()
+        BtnDown = New Button()
+        BtnUp = New Button()
+        SeparatingLine = New Label()
+        lblRegExBackReferences = New Label()
+        ChkEnabled = New CheckBox()
+        IconPictureBox = New PictureBox()
+        AlertTypeComboBox = New ComboBox()
+        Label3 = New Label()
+        Label2 = New Label()
+        TxtAlertText = New TextBox()
+        ChkCaseSensitive = New CheckBox()
+        ChkRegex = New CheckBox()
+        TxtLogText = New TextBox()
+        Label1 = New Label()
+        Label4 = New Label()
+        BtnCancel = New Button()
+        ChkLimited = New CheckBox()
+        ToolTip = New ToolTip(components)
+        chkShowTipPopups = New CheckBox()
+        ListViewMenu.SuspendLayout()
+        CType(IconPictureBox, ComponentModel.ISupportInitialize).BeginInit()
+        SuspendLayout()
+        ' 
+        ' BtnEdit
+        ' 
+        BtnEdit.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnEdit.Enabled = False
+        BtnEdit.Location = New Point(97, 230)
+        BtnEdit.Margin = New Padding(4, 3, 4, 3)
+        BtnEdit.Name = "BtnEdit"
+        BtnEdit.Size = New Size(88, 27)
+        BtnEdit.TabIndex = 12
+        BtnEdit.Text = "Edit"
+        BtnEdit.UseVisualStyleBackColor = True
+        ' 
+        ' AlertsListView
+        ' 
+        AlertsListView.AllowColumnReorder = True
+        AlertsListView.AllowDrop = True
+        AlertsListView.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        AlertsListView.Columns.AddRange(New ColumnHeader() {AlertLogText, AlertText, Regex, CaseSensitive, AlertTypeColumn, colLimit, ColEnabled})
+        AlertsListView.ContextMenuStrip = ListViewMenu
+        AlertsListView.FullRowSelect = True
+        AlertsListView.Location = New Point(14, 14)
+        AlertsListView.Margin = New Padding(4, 3, 4, 3)
+        AlertsListView.Name = "AlertsListView"
+        AlertsListView.Size = New Size(1088, 208)
+        AlertsListView.TabIndex = 11
+        AlertsListView.UseCompatibleStateImageBehavior = False
+        AlertsListView.View = View.Details
+        ' 
+        ' AlertLogText
+        ' 
+        AlertLogText.Text = "Alert Log Text"
+        AlertLogText.Width = 308
+        ' 
+        ' AlertText
+        ' 
+        AlertText.Text = "Alert Text"
+        AlertText.Width = 257
+        ' 
+        ' Regex
+        ' 
+        Regex.Text = "Regex"
+        ' 
+        ' CaseSensitive
+        ' 
+        CaseSensitive.Text = "Case Sensitive"
+        CaseSensitive.Width = 91
+        ' 
+        ' AlertTypeColumn
+        ' 
+        AlertTypeColumn.Text = "Alert Type"
+        AlertTypeColumn.Width = 90
+        ' 
+        ' colLimit
+        ' 
+        colLimit.DisplayIndex = 6
+        colLimit.Text = "Limited"
+        ' 
+        ' ColEnabled
+        ' 
+        ColEnabled.DisplayIndex = 5
+        ColEnabled.Text = "Enabled"
+        ' 
+        ' ListViewMenu
+        ' 
+        ListViewMenu.Items.AddRange(New ToolStripItem() {EnableDisableToolStripMenuItem})
+        ListViewMenu.Name = "ContextMenuStrip1"
+        ListViewMenu.Size = New Size(153, 26)
+        ' 
+        ' EnableDisableToolStripMenuItem
+        ' 
+        EnableDisableToolStripMenuItem.Name = "EnableDisableToolStripMenuItem"
+        EnableDisableToolStripMenuItem.Size = New Size(152, 22)
+        EnableDisableToolStripMenuItem.Text = "Enable/Disable"
+        ' 
+        ' BtnDelete
+        ' 
+        BtnDelete.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnDelete.Enabled = False
+        BtnDelete.Location = New Point(14, 230)
+        BtnDelete.Margin = New Padding(4, 3, 4, 3)
+        BtnDelete.Name = "BtnDelete"
+        BtnDelete.Size = New Size(76, 27)
+        BtnDelete.TabIndex = 10
+        BtnDelete.Text = "Delete"
+        BtnDelete.UseVisualStyleBackColor = True
+        ' 
+        ' BtnAdd
+        ' 
+        BtnAdd.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnAdd.Location = New Point(14, 488)
+        BtnAdd.Margin = New Padding(4, 3, 4, 3)
+        BtnAdd.Name = "BtnAdd"
+        BtnAdd.Size = New Size(76, 27)
+        BtnAdd.TabIndex = 9
+        BtnAdd.Text = "Add"
+        BtnAdd.UseVisualStyleBackColor = True
+        ' 
+        ' BtnEnableDisable
+        ' 
+        BtnEnableDisable.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnEnableDisable.Enabled = False
+        BtnEnableDisable.Location = New Point(191, 230)
+        BtnEnableDisable.Margin = New Padding(4, 3, 4, 3)
+        BtnEnableDisable.Name = "BtnEnableDisable"
+        BtnEnableDisable.Size = New Size(88, 27)
+        BtnEnableDisable.TabIndex = 13
+        BtnEnableDisable.Text = "Disable"
+        BtnEnableDisable.UseVisualStyleBackColor = True
+        ' 
+        ' BtnExport
+        ' 
+        BtnExport.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnExport.Location = New Point(955, 230)
+        BtnExport.Margin = New Padding(4, 3, 4, 3)
+        BtnExport.Name = "BtnExport"
+        BtnExport.Size = New Size(88, 27)
+        BtnExport.TabIndex = 15
+        BtnExport.Text = "Export"
+        BtnExport.UseVisualStyleBackColor = True
+        ' 
+        ' BtnImport
+        ' 
+        BtnImport.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnImport.Location = New Point(1050, 230)
+        BtnImport.Margin = New Padding(4, 3, 4, 3)
+        BtnImport.Name = "BtnImport"
+        BtnImport.Size = New Size(88, 27)
+        BtnImport.TabIndex = 14
+        BtnImport.Text = "Import"
+        BtnImport.UseVisualStyleBackColor = True
+        ' 
+        ' BtnDeleteAll
+        ' 
+        BtnDeleteAll.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnDeleteAll.Location = New Point(286, 230)
+        BtnDeleteAll.Margin = New Padding(4, 3, 4, 3)
+        BtnDeleteAll.Name = "BtnDeleteAll"
+        BtnDeleteAll.Size = New Size(88, 27)
+        BtnDeleteAll.TabIndex = 16
+        BtnDeleteAll.Text = "Delete All"
+        BtnDeleteAll.UseVisualStyleBackColor = True
+        ' 
+        ' BtnDown
+        ' 
+        BtnDown.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnDown.Location = New Point(1110, 196)
+        BtnDown.Margin = New Padding(4, 3, 4, 3)
+        BtnDown.Name = "BtnDown"
+        BtnDown.Size = New Size(28, 27)
+        BtnDown.TabIndex = 21
+        BtnDown.Text = "▼"
+        BtnDown.UseVisualStyleBackColor = True
+        ' 
+        ' BtnUp
+        ' 
+        BtnUp.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        BtnUp.Location = New Point(1110, 14)
+        BtnUp.Margin = New Padding(4, 3, 4, 3)
+        BtnUp.Name = "BtnUp"
+        BtnUp.Size = New Size(28, 27)
+        BtnUp.TabIndex = 20
+        BtnUp.Text = "▲"
+        BtnUp.UseVisualStyleBackColor = True
+        ' 
+        ' SeparatingLine
+        ' 
+        SeparatingLine.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        SeparatingLine.BackColor = Color.Black
+        SeparatingLine.Location = New Point(-1, 267)
+        SeparatingLine.Margin = New Padding(4, 0, 4, 0)
+        SeparatingLine.Name = "SeparatingLine"
+        SeparatingLine.Size = New Size(1167, 1)
+        SeparatingLine.TabIndex = 25
+        ' 
+        ' lblRegExBackReferences
+        ' 
+        lblRegExBackReferences.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        lblRegExBackReferences.AutoSize = True
+        lblRegExBackReferences.Location = New Point(229, 359)
+        lblRegExBackReferences.Margin = New Padding(4, 0, 4, 0)
+        lblRegExBackReferences.Name = "lblRegExBackReferences"
+        lblRegExBackReferences.Size = New Size(800, 75)
+        lblRegExBackReferences.TabIndex = 37
+        lblRegExBackReferences.Text = resources.GetString("lblRegExBackReferences.Text")
+        ' 
+        ' ChkEnabled
+        ' 
+        ChkEnabled.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ChkEnabled.AutoSize = True
+        ChkEnabled.Checked = True
+        ChkEnabled.CheckState = CheckState.Checked
+        ChkEnabled.Location = New Point(791, 463)
+        ChkEnabled.Margin = New Padding(4, 3, 4, 3)
+        ChkEnabled.Name = "ChkEnabled"
+        ChkEnabled.Size = New Size(73, 19)
+        ChkEnabled.TabIndex = 36
+        ChkEnabled.Text = "Enabled?"
+        ChkEnabled.UseVisualStyleBackColor = True
+        ' 
+        ' IconPictureBox
+        ' 
+        IconPictureBox.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        IconPictureBox.Location = New Point(184, 362)
+        IconPictureBox.Margin = New Padding(4, 3, 4, 3)
+        IconPictureBox.Name = "IconPictureBox"
+        IconPictureBox.Size = New Size(37, 37)
+        IconPictureBox.TabIndex = 35
+        IconPictureBox.TabStop = False
+        ' 
+        ' AlertTypeComboBox
+        ' 
+        AlertTypeComboBox.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        AlertTypeComboBox.FormattingEnabled = True
+        AlertTypeComboBox.Items.AddRange(New Object() {"Warning", "Error", "Information", "None"})
+        AlertTypeComboBox.Location = New Point(85, 362)
+        AlertTypeComboBox.Margin = New Padding(4, 3, 4, 3)
+        AlertTypeComboBox.Name = "AlertTypeComboBox"
+        AlertTypeComboBox.Size = New Size(92, 23)
+        AlertTypeComboBox.TabIndex = 34
+        ' 
+        ' Label3
+        ' 
+        Label3.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        Label3.AutoSize = True
+        Label3.Location = New Point(14, 366)
+        Label3.Margin = New Padding(4, 0, 4, 0)
+        Label3.Name = "Label3"
+        Label3.Size = New Size(60, 15)
+        Label3.TabIndex = 33
+        Label3.Text = "Alert Type"
+        ' 
+        ' Label2
+        ' 
+        Label2.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        Label2.AutoSize = True
+        Label2.Location = New Point(14, 336)
+        Label2.Margin = New Padding(4, 0, 4, 0)
+        Label2.Name = "Label2"
+        Label2.Size = New Size(56, 15)
+        Label2.TabIndex = 32
+        Label2.Text = "Alert Text"
+        ' 
+        ' TxtAlertText
+        ' 
+        TxtAlertText.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        TxtAlertText.Location = New Point(78, 332)
+        TxtAlertText.Margin = New Padding(4, 3, 4, 3)
+        TxtAlertText.Name = "TxtAlertText"
+        TxtAlertText.Size = New Size(1059, 23)
+        TxtAlertText.TabIndex = 31
+        ' 
+        ' ChkCaseSensitive
+        ' 
+        ChkCaseSensitive.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ChkCaseSensitive.AutoSize = True
+        ChkCaseSensitive.Location = New Point(582, 463)
+        ChkCaseSensitive.Margin = New Padding(4, 3, 4, 3)
+        ChkCaseSensitive.Name = "ChkCaseSensitive"
+        ChkCaseSensitive.Size = New Size(105, 19)
+        ChkCaseSensitive.TabIndex = 30
+        ChkCaseSensitive.Text = "Case Sensitive?"
+        ChkCaseSensitive.UseVisualStyleBackColor = True
+        ' 
+        ' ChkRegex
+        ' 
+        ChkRegex.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ChkRegex.AutoSize = True
+        ChkRegex.Location = New Point(18, 463)
+        ChkRegex.Margin = New Padding(4, 3, 4, 3)
+        ChkRegex.Name = "ChkRegex"
+        ChkRegex.Size = New Size(526, 19)
+        ChkRegex.TabIndex = 29
+        ChkRegex.Text = "Regex? (Be careful with Regex, a broken regex pattern could cause the program to malfunction)"
+        ChkRegex.UseVisualStyleBackColor = True
+        ' 
+        ' TxtLogText
+        ' 
+        TxtLogText.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        TxtLogText.Location = New Point(78, 302)
+        TxtLogText.Margin = New Padding(4, 3, 4, 3)
+        TxtLogText.Name = "TxtLogText"
+        TxtLogText.Size = New Size(1059, 23)
+        TxtLogText.TabIndex = 28
+        ' 
+        ' Label1
+        ' 
+        Label1.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        Label1.AutoSize = True
+        Label1.Location = New Point(14, 306)
+        Label1.Margin = New Padding(4, 0, 4, 0)
+        Label1.Name = "Label1"
+        Label1.Size = New Size(51, 15)
+        Label1.TabIndex = 27
+        Label1.Text = "Log Text"
+        Label1.TextAlign = ContentAlignment.MiddleRight
+        ' 
+        ' Label4
+        ' 
+        Label4.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        Label4.AutoSize = True
+        Label4.Location = New Point(14, 279)
+        Label4.Margin = New Padding(4, 0, 4, 0)
+        Label4.Name = "Label4"
+        Label4.Size = New Size(478, 15)
+        Label4.TabIndex = 38
+        Label4.Text = "Add Alert        Note: All alerts are based upon the text of the log AFTER data replacements."
+        ' 
+        ' BtnCancel
+        ' 
+        BtnCancel.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnCancel.Location = New Point(97, 488)
+        BtnCancel.Margin = New Padding(4, 3, 4, 3)
+        BtnCancel.Name = "BtnCancel"
+        BtnCancel.Size = New Size(88, 27)
+        BtnCancel.TabIndex = 39
+        BtnCancel.Text = "Cancel"
+        BtnCancel.UseVisualStyleBackColor = True
+        ' 
+        ' ChkLimited
+        ' 
+        ChkLimited.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ChkLimited.AutoSize = True
+        ChkLimited.Location = New Point(708, 463)
+        ChkLimited.Margin = New Padding(4, 3, 4, 3)
+        ChkLimited.Name = "ChkLimited"
+        ChkLimited.Size = New Size(71, 19)
+        ChkLimited.TabIndex = 40
+        ChkLimited.Text = "Limited?"
+        ChkLimited.UseVisualStyleBackColor = True
+        ' 
+        ' chkShowTipPopups
+        ' 
+        chkShowTipPopups.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        chkShowTipPopups.AutoSize = True
+        chkShowTipPopups.Location = New Point(380, 235)
+        chkShowTipPopups.Margin = New Padding(4, 3, 4, 3)
+        chkShowTipPopups.Name = "chkShowTipPopups"
+        chkShowTipPopups.Size = New Size(118, 19)
+        chkShowTipPopups.TabIndex = 59
+        chkShowTipPopups.Text = "Show Tip Popups"
+        chkShowTipPopups.UseVisualStyleBackColor = True
+        ' 
+        ' Alerts
+        ' 
+        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(1152, 528)
+        Controls.Add(chkShowTipPopups)
+        Controls.Add(ChkLimited)
+        Controls.Add(BtnCancel)
+        Controls.Add(Label4)
+        Controls.Add(lblRegExBackReferences)
+        Controls.Add(ChkEnabled)
+        Controls.Add(IconPictureBox)
+        Controls.Add(AlertTypeComboBox)
+        Controls.Add(Label3)
+        Controls.Add(Label2)
+        Controls.Add(TxtAlertText)
+        Controls.Add(ChkCaseSensitive)
+        Controls.Add(ChkRegex)
+        Controls.Add(TxtLogText)
+        Controls.Add(Label1)
+        Controls.Add(SeparatingLine)
+        Controls.Add(BtnDown)
+        Controls.Add(BtnUp)
+        Controls.Add(BtnDeleteAll)
+        Controls.Add(BtnExport)
+        Controls.Add(BtnImport)
+        Controls.Add(BtnEnableDisable)
+        Controls.Add(BtnEdit)
+        Controls.Add(AlertsListView)
+        Controls.Add(BtnDelete)
+        Controls.Add(BtnAdd)
+        KeyPreview = True
+        Margin = New Padding(4, 3, 4, 3)
+        MinimumSize = New Size(1168, 567)
+        Name = "Alerts"
+        Text = "Alerts"
+        ListViewMenu.ResumeLayout(False)
+        CType(IconPictureBox, ComponentModel.ISupportInitialize).EndInit()
+        ResumeLayout(False)
+        PerformLayout()
 
     End Sub
 

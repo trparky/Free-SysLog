@@ -22,513 +22,535 @@ Partial Class IgnoredWordsAndPhrases
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Me.components = New System.ComponentModel.Container()
-        Me.BtnAdd = New System.Windows.Forms.Button()
-        Me.BtnDelete = New System.Windows.Forms.Button()
-        Me.IgnoredListView = New System.Windows.Forms.ListView()
-        Me.Ignored = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.Regex = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.CaseSensitive = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.ColEnabled = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.colHits = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.colTarget = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.colDateCreated = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.colDateOfLastEvent = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.colSinceLastEvent = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.colRecord = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.ListViewMenu = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.EnableDisableToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ResetHitsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.EnableDisableRecordingToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.BtnEdit = New System.Windows.Forms.Button()
-        Me.BtnEnableDisable = New System.Windows.Forms.Button()
-        Me.BtnImport = New System.Windows.Forms.Button()
-        Me.BtnExport = New System.Windows.Forms.Button()
-        Me.btnDeleteAll = New System.Windows.Forms.Button()
-        Me.BtnDown = New System.Windows.Forms.Button()
-        Me.BtnUp = New System.Windows.Forms.Button()
-        Me.SeparatingLine = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.ChkEnabled = New System.Windows.Forms.CheckBox()
-        Me.ChkCaseSensitive = New System.Windows.Forms.CheckBox()
-        Me.ChkRegex = New System.Windows.Forms.CheckBox()
-        Me.TxtIgnored = New System.Windows.Forms.TextBox()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.BtnCancel = New System.Windows.Forms.Button()
-        Me.btnDeleteDuringEditing = New System.Windows.Forms.Button()
-        Me.ChkRemoteProcess = New System.Windows.Forms.CheckBox()
-        Me.btnResetHits = New System.Windows.Forms.Button()
-        Me.txtComment = New System.Windows.Forms.TextBox()
-        Me.lblCommentLabel = New System.Windows.Forms.Label()
-        Me.lblTotalHits = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.btnUpdateHits = New System.Windows.Forms.Button()
-        Me.ChkAutoRefresh = New System.Windows.Forms.CheckBox()
-        Me.ToolTip = New System.Windows.Forms.ToolTip(Me.components)
-        Me.ChkRecord = New System.Windows.Forms.CheckBox()
-        Me.ChkRefreshOnlyIfActive = New System.Windows.Forms.CheckBox()
-        Me.StatusStrip = New System.Windows.Forms.StatusStrip()
-        Me.lblTotalRules = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.lblActiveRules = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.lblInactiveRules = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.chkShowTipPopups = New System.Windows.Forms.CheckBox()
-        Me.ListViewMenu.SuspendLayout()
-        Me.StatusStrip.SuspendLayout()
-        Me.SuspendLayout()
-        '
-        'BtnAdd
-        '
-        Me.BtnAdd.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnAdd.Location = New System.Drawing.Point(12, 389)
-        Me.BtnAdd.Name = "BtnAdd"
-        Me.BtnAdd.Size = New System.Drawing.Size(65, 23)
-        Me.BtnAdd.TabIndex = 1
-        Me.BtnAdd.Text = "Add"
-        Me.BtnAdd.UseVisualStyleBackColor = True
-        '
-        'BtnDelete
-        '
-        Me.BtnDelete.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnDelete.Enabled = False
-        Me.BtnDelete.Location = New System.Drawing.Point(12, 240)
-        Me.BtnDelete.Name = "BtnDelete"
-        Me.BtnDelete.Size = New System.Drawing.Size(65, 23)
-        Me.BtnDelete.TabIndex = 2
-        Me.BtnDelete.Text = "Delete"
-        Me.BtnDelete.UseVisualStyleBackColor = True
-        '
-        'IgnoredListView
-        '
-        Me.IgnoredListView.AllowColumnReorder = True
-        Me.IgnoredListView.AllowDrop = True
-        Me.IgnoredListView.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.IgnoredListView.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.Ignored, Me.Regex, Me.CaseSensitive, Me.ColEnabled, Me.colHits, Me.colTarget, Me.colDateCreated, Me.colDateOfLastEvent, Me.colSinceLastEvent, Me.colRecord})
-        Me.IgnoredListView.ContextMenuStrip = Me.ListViewMenu
-        Me.IgnoredListView.FullRowSelect = True
-        Me.IgnoredListView.HideSelection = False
-        Me.IgnoredListView.Location = New System.Drawing.Point(12, 12)
-        Me.IgnoredListView.Name = "IgnoredListView"
-        Me.IgnoredListView.Size = New System.Drawing.Size(1064, 222)
-        Me.IgnoredListView.TabIndex = 5
-        Me.IgnoredListView.UseCompatibleStateImageBehavior = False
-        Me.IgnoredListView.View = System.Windows.Forms.View.Details
-        '
-        'Ignored
-        '
-        Me.Ignored.Text = "Ignored Word and/or Phrase"
-        Me.Ignored.Width = 345
-        '
-        'Regex
-        '
-        Me.Regex.Text = "Regex"
-        '
-        'CaseSensitive
-        '
-        Me.CaseSensitive.Text = "Case Sensitive"
-        Me.CaseSensitive.Width = 91
-        '
-        'ColEnabled
-        '
-        Me.ColEnabled.Text = "Enabled"
-        '
-        'colHits
-        '
-        Me.colHits.Text = "Hits"
-        Me.colHits.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
-        '
-        'colTarget
-        '
-        Me.colTarget.Text = "Target"
-        Me.colTarget.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
-        Me.colTarget.Width = 125
-        '
-        'colDateCreated
-        '
-        Me.colDateCreated.Text = "Date Created"
-        Me.colDateCreated.Width = 180
-        '
-        'colDateOfLastEvent
-        '
-        Me.colDateOfLastEvent.Text = "Date of Last Event"
-        Me.colDateOfLastEvent.Width = 240
-        '
-        'colSinceLastEvent
-        '
-        Me.colSinceLastEvent.Text = "Since Last Event"
-        Me.colSinceLastEvent.Width = 100
-        '
-        'colRecord
-        '
-        Me.colRecord.Text = "Record?"
-        '
-        'ListViewMenu
-        '
-        Me.ListViewMenu.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.EnableDisableToolStripMenuItem, Me.ResetHitsToolStripMenuItem, Me.EnableDisableRecordingToolStripMenuItem})
-        Me.ListViewMenu.Name = "ContextMenuStrip1"
-        Me.ListViewMenu.Size = New System.Drawing.Size(210, 70)
-        '
-        'EnableDisableToolStripMenuItem
-        '
-        Me.EnableDisableToolStripMenuItem.Name = "EnableDisableToolStripMenuItem"
-        Me.EnableDisableToolStripMenuItem.Size = New System.Drawing.Size(209, 22)
-        Me.EnableDisableToolStripMenuItem.Text = "Enable/Disable"
-        '
-        'ResetHitsToolStripMenuItem
-        '
-        Me.ResetHitsToolStripMenuItem.Name = "ResetHitsToolStripMenuItem"
-        Me.ResetHitsToolStripMenuItem.Size = New System.Drawing.Size(209, 22)
-        Me.ResetHitsToolStripMenuItem.Text = "Reset Hit"
-        '
-        'EnableDisableRecordingToolStripMenuItem
-        '
-        Me.EnableDisableRecordingToolStripMenuItem.Name = "EnableDisableRecordingToolStripMenuItem"
-        Me.EnableDisableRecordingToolStripMenuItem.Size = New System.Drawing.Size(209, 22)
-        Me.EnableDisableRecordingToolStripMenuItem.Text = "Enable/Disable Recording"
-        Me.EnableDisableRecordingToolStripMenuItem.ToolTipText = "Makes it so that even if the log is ignored, the log text is still recorded in pr" &
-    "ogram memory and not written to disk."
-        '
-        'BtnEdit
-        '
-        Me.BtnEdit.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnEdit.Enabled = False
-        Me.BtnEdit.Location = New System.Drawing.Point(83, 240)
-        Me.BtnEdit.Name = "BtnEdit"
-        Me.BtnEdit.Size = New System.Drawing.Size(75, 23)
-        Me.BtnEdit.TabIndex = 8
-        Me.BtnEdit.Text = "Edit"
-        Me.BtnEdit.UseVisualStyleBackColor = True
-        '
-        'BtnEnableDisable
-        '
-        Me.BtnEnableDisable.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnEnableDisable.Enabled = False
-        Me.BtnEnableDisable.Location = New System.Drawing.Point(164, 240)
-        Me.BtnEnableDisable.Name = "BtnEnableDisable"
-        Me.BtnEnableDisable.Size = New System.Drawing.Size(75, 23)
-        Me.BtnEnableDisable.TabIndex = 10
-        Me.BtnEnableDisable.Text = "Disable"
-        Me.BtnEnableDisable.UseVisualStyleBackColor = True
-        '
-        'BtnImport
-        '
-        Me.BtnImport.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnImport.Location = New System.Drawing.Point(1031, 240)
-        Me.BtnImport.Name = "BtnImport"
-        Me.BtnImport.Size = New System.Drawing.Size(75, 23)
-        Me.BtnImport.TabIndex = 11
-        Me.BtnImport.Text = "Import"
-        Me.BtnImport.UseVisualStyleBackColor = True
-        '
-        'BtnExport
-        '
-        Me.BtnExport.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnExport.Location = New System.Drawing.Point(950, 240)
-        Me.BtnExport.Name = "BtnExport"
-        Me.BtnExport.Size = New System.Drawing.Size(75, 23)
-        Me.BtnExport.TabIndex = 12
-        Me.BtnExport.Text = "Export"
-        Me.BtnExport.UseVisualStyleBackColor = True
-        '
-        'btnDeleteAll
-        '
-        Me.btnDeleteAll.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.btnDeleteAll.Location = New System.Drawing.Point(245, 240)
-        Me.btnDeleteAll.Name = "btnDeleteAll"
-        Me.btnDeleteAll.Size = New System.Drawing.Size(75, 23)
-        Me.btnDeleteAll.TabIndex = 17
-        Me.btnDeleteAll.Text = "Delete All"
-        Me.btnDeleteAll.UseVisualStyleBackColor = True
-        '
-        'BtnDown
-        '
-        Me.BtnDown.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnDown.Location = New System.Drawing.Point(1082, 211)
-        Me.BtnDown.Name = "BtnDown"
-        Me.BtnDown.Size = New System.Drawing.Size(24, 23)
-        Me.BtnDown.TabIndex = 19
-        Me.BtnDown.Text = "▼"
-        Me.BtnDown.UseVisualStyleBackColor = True
-        '
-        'BtnUp
-        '
-        Me.BtnUp.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnUp.Location = New System.Drawing.Point(1082, 12)
-        Me.BtnUp.Name = "BtnUp"
-        Me.BtnUp.Size = New System.Drawing.Size(24, 23)
-        Me.BtnUp.TabIndex = 18
-        Me.BtnUp.Text = "▲"
-        Me.BtnUp.UseVisualStyleBackColor = True
-        '
-        'SeparatingLine
-        '
-        Me.SeparatingLine.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.SeparatingLine.BackColor = System.Drawing.Color.Black
-        Me.SeparatingLine.Location = New System.Drawing.Point(-1, 275)
-        Me.SeparatingLine.Name = "SeparatingLine"
-        Me.SeparatingLine.Size = New System.Drawing.Size(1124, 1)
-        Me.SeparatingLine.TabIndex = 26
-        '
-        'Label4
-        '
-        Me.Label4.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(12, 288)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(161, 13)
-        Me.Label4.TabIndex = 39
-        Me.Label4.Text = "Add Ignored Words and Phrases"
-        '
-        'ChkEnabled
-        '
-        Me.ChkEnabled.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ChkEnabled.AutoSize = True
-        Me.ChkEnabled.Checked = True
-        Me.ChkEnabled.CheckState = System.Windows.Forms.CheckState.Checked
-        Me.ChkEnabled.Location = New System.Drawing.Point(607, 340)
-        Me.ChkEnabled.Name = "ChkEnabled"
-        Me.ChkEnabled.Size = New System.Drawing.Size(71, 17)
-        Me.ChkEnabled.TabIndex = 44
-        Me.ChkEnabled.Text = "Enabled?"
-        Me.ChkEnabled.UseVisualStyleBackColor = True
-        '
-        'ChkCaseSensitive
-        '
-        Me.ChkCaseSensitive.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ChkCaseSensitive.AutoSize = True
-        Me.ChkCaseSensitive.Location = New System.Drawing.Point(499, 340)
-        Me.ChkCaseSensitive.Name = "ChkCaseSensitive"
-        Me.ChkCaseSensitive.Size = New System.Drawing.Size(102, 17)
-        Me.ChkCaseSensitive.TabIndex = 43
-        Me.ChkCaseSensitive.Text = "Case Sensitive?"
-        Me.ChkCaseSensitive.UseVisualStyleBackColor = True
-        '
-        'ChkRegex
-        '
-        Me.ChkRegex.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ChkRegex.AutoSize = True
-        Me.ChkRegex.Location = New System.Drawing.Point(15, 340)
-        Me.ChkRegex.Name = "ChkRegex"
-        Me.ChkRegex.Size = New System.Drawing.Size(478, 17)
-        Me.ChkRegex.TabIndex = 42
-        Me.ChkRegex.Text = "Regex? (Be careful with Regex, a broken regex pattern could cause the program to " &
-    "malfunction)"
-        Me.ChkRegex.UseVisualStyleBackColor = True
-        '
-        'TxtIgnored
-        '
-        Me.TxtIgnored.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.TxtIgnored.Location = New System.Drawing.Point(61, 314)
-        Me.TxtIgnored.Name = "TxtIgnored"
-        Me.TxtIgnored.Size = New System.Drawing.Size(1046, 20)
-        Me.TxtIgnored.TabIndex = 41
-        '
-        'Label1
-        '
-        Me.Label1.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(12, 317)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(43, 13)
-        Me.Label1.TabIndex = 40
-        Me.Label1.Text = "Ignored"
-        Me.Label1.TextAlign = System.Drawing.ContentAlignment.MiddleRight
-        '
-        'BtnCancel
-        '
-        Me.BtnCancel.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnCancel.Location = New System.Drawing.Point(83, 389)
-        Me.BtnCancel.Name = "BtnCancel"
-        Me.BtnCancel.Size = New System.Drawing.Size(75, 23)
-        Me.BtnCancel.TabIndex = 45
-        Me.BtnCancel.Text = "Cancel"
-        Me.BtnCancel.UseVisualStyleBackColor = True
-        '
-        'btnDeleteDuringEditing
-        '
-        Me.btnDeleteDuringEditing.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.btnDeleteDuringEditing.Location = New System.Drawing.Point(164, 389)
-        Me.btnDeleteDuringEditing.Name = "btnDeleteDuringEditing"
-        Me.btnDeleteDuringEditing.Size = New System.Drawing.Size(75, 23)
-        Me.btnDeleteDuringEditing.TabIndex = 46
-        Me.btnDeleteDuringEditing.Text = "Delete"
-        Me.btnDeleteDuringEditing.UseVisualStyleBackColor = True
-        '
-        'ChkRemoteProcess
-        '
-        Me.ChkRemoteProcess.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ChkRemoteProcess.AutoSize = True
-        Me.ChkRemoteProcess.Location = New System.Drawing.Point(684, 340)
-        Me.ChkRemoteProcess.Name = "ChkRemoteProcess"
-        Me.ChkRemoteProcess.Size = New System.Drawing.Size(110, 17)
-        Me.ChkRemoteProcess.TabIndex = 47
-        Me.ChkRemoteProcess.Text = "Remote Process?"
-        Me.ChkRemoteProcess.UseVisualStyleBackColor = True
-        '
-        'btnResetHits
-        '
-        Me.btnResetHits.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.btnResetHits.Location = New System.Drawing.Point(326, 240)
-        Me.btnResetHits.Name = "btnResetHits"
-        Me.btnResetHits.Size = New System.Drawing.Size(75, 23)
-        Me.btnResetHits.TabIndex = 48
-        Me.btnResetHits.Text = "Reset Hits"
-        Me.btnResetHits.UseVisualStyleBackColor = True
-        '
-        'txtComment
-        '
-        Me.txtComment.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtComment.Location = New System.Drawing.Point(73, 363)
-        Me.txtComment.Name = "txtComment"
-        Me.txtComment.Size = New System.Drawing.Size(1033, 20)
-        Me.txtComment.TabIndex = 49
-        '
-        'lblCommentLabel
-        '
-        Me.lblCommentLabel.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.lblCommentLabel.AutoSize = True
-        Me.lblCommentLabel.Location = New System.Drawing.Point(16, 366)
-        Me.lblCommentLabel.Name = "lblCommentLabel"
-        Me.lblCommentLabel.Size = New System.Drawing.Size(51, 13)
-        Me.lblCommentLabel.TabIndex = 50
-        Me.lblCommentLabel.Text = "Comment"
-        '
-        'lblTotalHits
-        '
-        Me.lblTotalHits.Margin = New System.Windows.Forms.Padding(25, 3, 0, 2)
-        Me.lblTotalHits.Name = "lblTotalHits"
-        Me.lblTotalHits.Size = New System.Drawing.Size(113, 17)
-        Me.lblTotalHits.Text = "Total Ignored Hits: 0"
-        '
-        'btnUpdateHits
-        '
-        Me.btnUpdateHits.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.btnUpdateHits.Location = New System.Drawing.Point(407, 240)
-        Me.btnUpdateHits.Name = "btnUpdateHits"
-        Me.btnUpdateHits.Size = New System.Drawing.Size(179, 23)
-        Me.btnUpdateHits.TabIndex = 52
-        Me.btnUpdateHits.Text = "Update Hits and Last Events (F5)"
-        Me.btnUpdateHits.UseVisualStyleBackColor = True
-        '
-        'ChkAutoRefresh
-        '
-        Me.ChkAutoRefresh.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ChkAutoRefresh.AutoSize = True
-        Me.ChkAutoRefresh.Location = New System.Drawing.Point(592, 244)
-        Me.ChkAutoRefresh.Name = "ChkAutoRefresh"
-        Me.ChkAutoRefresh.Size = New System.Drawing.Size(88, 17)
-        Me.ChkAutoRefresh.TabIndex = 53
-        Me.ChkAutoRefresh.Text = "Auto Refresh"
-        Me.ChkAutoRefresh.UseVisualStyleBackColor = True
-        '
-        'ChkRecord
-        '
-        Me.ChkRecord.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ChkRecord.AutoSize = True
-        Me.ChkRecord.Location = New System.Drawing.Point(800, 340)
-        Me.ChkRecord.Name = "ChkRecord"
-        Me.ChkRecord.Size = New System.Drawing.Size(67, 17)
-        Me.ChkRecord.TabIndex = 55
-        Me.ChkRecord.Text = "Record?"
-        Me.ChkRecord.UseVisualStyleBackColor = True
-        '
-        'ChkRefreshOnlyIfActive
-        '
-        Me.ChkRefreshOnlyIfActive.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ChkRefreshOnlyIfActive.AutoSize = True
-        Me.ChkRefreshOnlyIfActive.Location = New System.Drawing.Point(686, 244)
-        Me.ChkRefreshOnlyIfActive.Name = "ChkRefreshOnlyIfActive"
-        Me.ChkRefreshOnlyIfActive.Size = New System.Drawing.Size(131, 17)
-        Me.ChkRefreshOnlyIfActive.TabIndex = 54
-        Me.ChkRefreshOnlyIfActive.Text = "Only If Active Window"
-        Me.ChkRefreshOnlyIfActive.UseVisualStyleBackColor = True
-        '
-        'StatusStrip
-        '
-        Me.StatusStrip.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.lblTotalRules, Me.lblActiveRules, Me.lblInactiveRules, Me.lblTotalHits})
-        Me.StatusStrip.Location = New System.Drawing.Point(0, 415)
-        Me.StatusStrip.Name = "StatusStrip"
-        Me.StatusStrip.Size = New System.Drawing.Size(1118, 22)
-        Me.StatusStrip.TabIndex = 56
-        Me.StatusStrip.Text = "StatusStrip"
-        '
-        'lblTotalRules
-        '
-        Me.lblTotalRules.Name = "lblTotalRules"
-        Me.lblTotalRules.Size = New System.Drawing.Size(76, 17)
-        Me.lblTotalRules.Text = "Total Rules: 0"
-        '
-        'lblActiveRules
-        '
-        Me.lblActiveRules.Margin = New System.Windows.Forms.Padding(25, 3, 0, 2)
-        Me.lblActiveRules.Name = "lblActiveRules"
-        Me.lblActiveRules.Size = New System.Drawing.Size(83, 17)
-        Me.lblActiveRules.Text = "Active Rules: 0"
-        '
-        'lblInactiveRules
-        '
-        Me.lblInactiveRules.Margin = New System.Windows.Forms.Padding(25, 3, 0, 2)
-        Me.lblInactiveRules.Name = "lblInactiveRules"
-        Me.lblInactiveRules.Size = New System.Drawing.Size(91, 17)
-        Me.lblInactiveRules.Text = "Inactive Rules: 0"
-        '
-        'chkShowTipPopups
-        '
-        Me.chkShowTipPopups.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.chkShowTipPopups.AutoSize = True
-        Me.chkShowTipPopups.Location = New System.Drawing.Point(823, 244)
-        Me.chkShowTipPopups.Name = "chkShowTipPopups"
-        Me.chkShowTipPopups.Size = New System.Drawing.Size(110, 17)
-        Me.chkShowTipPopups.TabIndex = 58
-        Me.chkShowTipPopups.Text = "Show Tip Popups"
-        Me.chkShowTipPopups.UseVisualStyleBackColor = True
-        '
-        'IgnoredWordsAndPhrases
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1118, 437)
-        Me.Controls.Add(Me.chkShowTipPopups)
-        Me.Controls.Add(Me.StatusStrip)
-        Me.Controls.Add(Me.ChkRecord)
-        Me.Controls.Add(Me.ChkRefreshOnlyIfActive)
-        Me.Controls.Add(Me.ChkAutoRefresh)
-        Me.Controls.Add(Me.btnUpdateHits)
-        Me.Controls.Add(Me.ChkRemoteProcess)
-        Me.Controls.Add(Me.btnDeleteDuringEditing)
-        Me.Controls.Add(Me.BtnCancel)
-        Me.Controls.Add(Me.ChkEnabled)
-        Me.Controls.Add(Me.ChkCaseSensitive)
-        Me.Controls.Add(Me.ChkRegex)
-        Me.Controls.Add(Me.TxtIgnored)
-        Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.Label4)
-        Me.Controls.Add(Me.SeparatingLine)
-        Me.Controls.Add(Me.BtnDown)
-        Me.Controls.Add(Me.BtnUp)
-        Me.Controls.Add(Me.btnDeleteAll)
-        Me.Controls.Add(Me.BtnExport)
-        Me.Controls.Add(Me.BtnImport)
-        Me.Controls.Add(Me.BtnEnableDisable)
-        Me.Controls.Add(Me.BtnEdit)
-        Me.Controls.Add(Me.IgnoredListView)
-        Me.Controls.Add(Me.BtnDelete)
-        Me.Controls.Add(Me.BtnAdd)
-        Me.Controls.Add(Me.btnResetHits)
-        Me.Controls.Add(Me.lblCommentLabel)
-        Me.Controls.Add(Me.txtComment)
-        Me.KeyPreview = True
-        Me.MinimumSize = New System.Drawing.Size(1134, 476)
-        Me.Name = "IgnoredWordsAndPhrases"
-        Me.Text = "Ignored Words and Phrases"
-        Me.ListViewMenu.ResumeLayout(False)
-        Me.StatusStrip.ResumeLayout(False)
-        Me.StatusStrip.PerformLayout()
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        components = New ComponentModel.Container()
+        BtnAdd = New Button()
+        BtnDelete = New Button()
+        IgnoredListView = New ListView()
+        Ignored = New ColumnHeader()
+        Regex = New ColumnHeader()
+        CaseSensitive = New ColumnHeader()
+        ColEnabled = New ColumnHeader()
+        colHits = New ColumnHeader()
+        colTarget = New ColumnHeader()
+        colDateCreated = New ColumnHeader()
+        colDateOfLastEvent = New ColumnHeader()
+        colSinceLastEvent = New ColumnHeader()
+        colRecord = New ColumnHeader()
+        ListViewMenu = New ContextMenuStrip(components)
+        EnableDisableToolStripMenuItem = New ToolStripMenuItem()
+        ResetHitsToolStripMenuItem = New ToolStripMenuItem()
+        EnableDisableRecordingToolStripMenuItem = New ToolStripMenuItem()
+        BtnEdit = New Button()
+        BtnEnableDisable = New Button()
+        BtnImport = New Button()
+        BtnExport = New Button()
+        btnDeleteAll = New Button()
+        BtnDown = New Button()
+        BtnUp = New Button()
+        SeparatingLine = New Label()
+        Label4 = New Label()
+        ChkEnabled = New CheckBox()
+        ChkCaseSensitive = New CheckBox()
+        ChkRegex = New CheckBox()
+        TxtIgnored = New TextBox()
+        Label1 = New Label()
+        BtnCancel = New Button()
+        btnDeleteDuringEditing = New Button()
+        ChkRemoteProcess = New CheckBox()
+        btnResetHits = New Button()
+        txtComment = New TextBox()
+        lblCommentLabel = New Label()
+        lblTotalHits = New ToolStripStatusLabel()
+        btnUpdateHits = New Button()
+        ChkAutoRefresh = New CheckBox()
+        ToolTip = New ToolTip(components)
+        ChkRecord = New CheckBox()
+        ChkRefreshOnlyIfActive = New CheckBox()
+        StatusStrip = New StatusStrip()
+        lblTotalRules = New ToolStripStatusLabel()
+        lblActiveRules = New ToolStripStatusLabel()
+        lblInactiveRules = New ToolStripStatusLabel()
+        chkShowTipPopups = New CheckBox()
+        ListViewMenu.SuspendLayout()
+        StatusStrip.SuspendLayout()
+        SuspendLayout()
+        ' 
+        ' BtnAdd
+        ' 
+        BtnAdd.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnAdd.Location = New Point(14, 449)
+        BtnAdd.Margin = New Padding(4, 3, 4, 3)
+        BtnAdd.Name = "BtnAdd"
+        BtnAdd.Size = New Size(76, 27)
+        BtnAdd.TabIndex = 1
+        BtnAdd.Text = "Add"
+        BtnAdd.UseVisualStyleBackColor = True
+        ' 
+        ' BtnDelete
+        ' 
+        BtnDelete.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnDelete.Enabled = False
+        BtnDelete.Location = New Point(14, 277)
+        BtnDelete.Margin = New Padding(4, 3, 4, 3)
+        BtnDelete.Name = "BtnDelete"
+        BtnDelete.Size = New Size(76, 27)
+        BtnDelete.TabIndex = 2
+        BtnDelete.Text = "Delete"
+        BtnDelete.UseVisualStyleBackColor = True
+        ' 
+        ' IgnoredListView
+        ' 
+        IgnoredListView.AllowColumnReorder = True
+        IgnoredListView.AllowDrop = True
+        IgnoredListView.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        IgnoredListView.Columns.AddRange(New ColumnHeader() {Ignored, Regex, CaseSensitive, ColEnabled, colHits, colTarget, colDateCreated, colDateOfLastEvent, colSinceLastEvent, colRecord})
+        IgnoredListView.ContextMenuStrip = ListViewMenu
+        IgnoredListView.FullRowSelect = True
+        IgnoredListView.Location = New Point(14, 14)
+        IgnoredListView.Margin = New Padding(4, 3, 4, 3)
+        IgnoredListView.Name = "IgnoredListView"
+        IgnoredListView.Size = New Size(1241, 256)
+        IgnoredListView.TabIndex = 5
+        IgnoredListView.UseCompatibleStateImageBehavior = False
+        IgnoredListView.View = View.Details
+        ' 
+        ' Ignored
+        ' 
+        Ignored.Text = "Ignored Word and/or Phrase"
+        Ignored.Width = 345
+        ' 
+        ' Regex
+        ' 
+        Regex.Text = "Regex"
+        ' 
+        ' CaseSensitive
+        ' 
+        CaseSensitive.Text = "Case Sensitive"
+        CaseSensitive.Width = 91
+        ' 
+        ' ColEnabled
+        ' 
+        ColEnabled.Text = "Enabled"
+        ' 
+        ' colHits
+        ' 
+        colHits.Text = "Hits"
+        colHits.TextAlign = HorizontalAlignment.Center
+        ' 
+        ' colTarget
+        ' 
+        colTarget.Text = "Target"
+        colTarget.TextAlign = HorizontalAlignment.Center
+        colTarget.Width = 125
+        ' 
+        ' colDateCreated
+        ' 
+        colDateCreated.Text = "Date Created"
+        colDateCreated.Width = 180
+        ' 
+        ' colDateOfLastEvent
+        ' 
+        colDateOfLastEvent.Text = "Date of Last Event"
+        colDateOfLastEvent.Width = 240
+        ' 
+        ' colSinceLastEvent
+        ' 
+        colSinceLastEvent.Text = "Since Last Event"
+        colSinceLastEvent.Width = 100
+        ' 
+        ' colRecord
+        ' 
+        colRecord.Text = "Record?"
+        ' 
+        ' ListViewMenu
+        ' 
+        ListViewMenu.Items.AddRange(New ToolStripItem() {EnableDisableToolStripMenuItem, ResetHitsToolStripMenuItem, EnableDisableRecordingToolStripMenuItem})
+        ListViewMenu.Name = "ContextMenuStrip1"
+        ListViewMenu.Size = New Size(210, 70)
+        ' 
+        ' EnableDisableToolStripMenuItem
+        ' 
+        EnableDisableToolStripMenuItem.Name = "EnableDisableToolStripMenuItem"
+        EnableDisableToolStripMenuItem.Size = New Size(209, 22)
+        EnableDisableToolStripMenuItem.Text = "Enable/Disable"
+        ' 
+        ' ResetHitsToolStripMenuItem
+        ' 
+        ResetHitsToolStripMenuItem.Name = "ResetHitsToolStripMenuItem"
+        ResetHitsToolStripMenuItem.Size = New Size(209, 22)
+        ResetHitsToolStripMenuItem.Text = "Reset Hit"
+        ' 
+        ' EnableDisableRecordingToolStripMenuItem
+        ' 
+        EnableDisableRecordingToolStripMenuItem.Name = "EnableDisableRecordingToolStripMenuItem"
+        EnableDisableRecordingToolStripMenuItem.Size = New Size(209, 22)
+        EnableDisableRecordingToolStripMenuItem.Text = "Enable/Disable Recording"
+        EnableDisableRecordingToolStripMenuItem.ToolTipText = "Makes it so that even if the log is ignored, the log text is still recorded in program memory and not written to disk."
+        ' 
+        ' BtnEdit
+        ' 
+        BtnEdit.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnEdit.Enabled = False
+        BtnEdit.Location = New Point(97, 277)
+        BtnEdit.Margin = New Padding(4, 3, 4, 3)
+        BtnEdit.Name = "BtnEdit"
+        BtnEdit.Size = New Size(88, 27)
+        BtnEdit.TabIndex = 8
+        BtnEdit.Text = "Edit"
+        BtnEdit.UseVisualStyleBackColor = True
+        ' 
+        ' BtnEnableDisable
+        ' 
+        BtnEnableDisable.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnEnableDisable.Enabled = False
+        BtnEnableDisable.Location = New Point(191, 277)
+        BtnEnableDisable.Margin = New Padding(4, 3, 4, 3)
+        BtnEnableDisable.Name = "BtnEnableDisable"
+        BtnEnableDisable.Size = New Size(88, 27)
+        BtnEnableDisable.TabIndex = 10
+        BtnEnableDisable.Text = "Disable"
+        BtnEnableDisable.UseVisualStyleBackColor = True
+        ' 
+        ' BtnImport
+        ' 
+        BtnImport.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnImport.Location = New Point(1203, 277)
+        BtnImport.Margin = New Padding(4, 3, 4, 3)
+        BtnImport.Name = "BtnImport"
+        BtnImport.Size = New Size(88, 27)
+        BtnImport.TabIndex = 11
+        BtnImport.Text = "Import"
+        BtnImport.UseVisualStyleBackColor = True
+        ' 
+        ' BtnExport
+        ' 
+        BtnExport.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnExport.Location = New Point(1108, 277)
+        BtnExport.Margin = New Padding(4, 3, 4, 3)
+        BtnExport.Name = "BtnExport"
+        BtnExport.Size = New Size(88, 27)
+        BtnExport.TabIndex = 12
+        BtnExport.Text = "Export"
+        BtnExport.UseVisualStyleBackColor = True
+        ' 
+        ' btnDeleteAll
+        ' 
+        btnDeleteAll.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        btnDeleteAll.Location = New Point(286, 277)
+        btnDeleteAll.Margin = New Padding(4, 3, 4, 3)
+        btnDeleteAll.Name = "btnDeleteAll"
+        btnDeleteAll.Size = New Size(88, 27)
+        btnDeleteAll.TabIndex = 17
+        btnDeleteAll.Text = "Delete All"
+        btnDeleteAll.UseVisualStyleBackColor = True
+        ' 
+        ' BtnDown
+        ' 
+        BtnDown.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnDown.Location = New Point(1262, 243)
+        BtnDown.Margin = New Padding(4, 3, 4, 3)
+        BtnDown.Name = "BtnDown"
+        BtnDown.Size = New Size(28, 27)
+        BtnDown.TabIndex = 19
+        BtnDown.Text = "▼"
+        BtnDown.UseVisualStyleBackColor = True
+        ' 
+        ' BtnUp
+        ' 
+        BtnUp.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        BtnUp.Location = New Point(1262, 14)
+        BtnUp.Margin = New Padding(4, 3, 4, 3)
+        BtnUp.Name = "BtnUp"
+        BtnUp.Size = New Size(28, 27)
+        BtnUp.TabIndex = 18
+        BtnUp.Text = "▲"
+        BtnUp.UseVisualStyleBackColor = True
+        ' 
+        ' SeparatingLine
+        ' 
+        SeparatingLine.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        SeparatingLine.BackColor = Color.Black
+        SeparatingLine.Location = New Point(-1, 317)
+        SeparatingLine.Margin = New Padding(4, 0, 4, 0)
+        SeparatingLine.Name = "SeparatingLine"
+        SeparatingLine.Size = New Size(1311, 1)
+        SeparatingLine.TabIndex = 26
+        ' 
+        ' Label4
+        ' 
+        Label4.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        Label4.AutoSize = True
+        Label4.Location = New Point(14, 332)
+        Label4.Margin = New Padding(4, 0, 4, 0)
+        Label4.Name = "Label4"
+        Label4.Size = New Size(176, 15)
+        Label4.TabIndex = 39
+        Label4.Text = "Add Ignored Words and Phrases"
+        ' 
+        ' ChkEnabled
+        ' 
+        ChkEnabled.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ChkEnabled.AutoSize = True
+        ChkEnabled.Checked = True
+        ChkEnabled.CheckState = CheckState.Checked
+        ChkEnabled.Location = New Point(708, 393)
+        ChkEnabled.Margin = New Padding(4, 3, 4, 3)
+        ChkEnabled.Name = "ChkEnabled"
+        ChkEnabled.Size = New Size(73, 19)
+        ChkEnabled.TabIndex = 44
+        ChkEnabled.Text = "Enabled?"
+        ChkEnabled.UseVisualStyleBackColor = True
+        ' 
+        ' ChkCaseSensitive
+        ' 
+        ChkCaseSensitive.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ChkCaseSensitive.AutoSize = True
+        ChkCaseSensitive.Location = New Point(582, 393)
+        ChkCaseSensitive.Margin = New Padding(4, 3, 4, 3)
+        ChkCaseSensitive.Name = "ChkCaseSensitive"
+        ChkCaseSensitive.Size = New Size(105, 19)
+        ChkCaseSensitive.TabIndex = 43
+        ChkCaseSensitive.Text = "Case Sensitive?"
+        ChkCaseSensitive.UseVisualStyleBackColor = True
+        ' 
+        ' ChkRegex
+        ' 
+        ChkRegex.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ChkRegex.AutoSize = True
+        ChkRegex.Location = New Point(18, 393)
+        ChkRegex.Margin = New Padding(4, 3, 4, 3)
+        ChkRegex.Name = "ChkRegex"
+        ChkRegex.Size = New Size(526, 19)
+        ChkRegex.TabIndex = 42
+        ChkRegex.Text = "Regex? (Be careful with Regex, a broken regex pattern could cause the program to malfunction)"
+        ChkRegex.UseVisualStyleBackColor = True
+        ' 
+        ' TxtIgnored
+        ' 
+        TxtIgnored.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        TxtIgnored.Location = New Point(71, 362)
+        TxtIgnored.Margin = New Padding(4, 3, 4, 3)
+        TxtIgnored.Name = "TxtIgnored"
+        TxtIgnored.Size = New Size(1220, 23)
+        TxtIgnored.TabIndex = 41
+        ' 
+        ' Label1
+        ' 
+        Label1.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        Label1.AutoSize = True
+        Label1.Location = New Point(14, 366)
+        Label1.Margin = New Padding(4, 0, 4, 0)
+        Label1.Name = "Label1"
+        Label1.Size = New Size(48, 15)
+        Label1.TabIndex = 40
+        Label1.Text = "Ignored"
+        Label1.TextAlign = ContentAlignment.MiddleRight
+        ' 
+        ' BtnCancel
+        ' 
+        BtnCancel.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnCancel.Location = New Point(97, 449)
+        BtnCancel.Margin = New Padding(4, 3, 4, 3)
+        BtnCancel.Name = "BtnCancel"
+        BtnCancel.Size = New Size(88, 27)
+        BtnCancel.TabIndex = 45
+        BtnCancel.Text = "Cancel"
+        BtnCancel.UseVisualStyleBackColor = True
+        ' 
+        ' btnDeleteDuringEditing
+        ' 
+        btnDeleteDuringEditing.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        btnDeleteDuringEditing.Location = New Point(191, 449)
+        btnDeleteDuringEditing.Margin = New Padding(4, 3, 4, 3)
+        btnDeleteDuringEditing.Name = "btnDeleteDuringEditing"
+        btnDeleteDuringEditing.Size = New Size(88, 27)
+        btnDeleteDuringEditing.TabIndex = 46
+        btnDeleteDuringEditing.Text = "Delete"
+        btnDeleteDuringEditing.UseVisualStyleBackColor = True
+        ' 
+        ' ChkRemoteProcess
+        ' 
+        ChkRemoteProcess.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ChkRemoteProcess.AutoSize = True
+        ChkRemoteProcess.Location = New Point(798, 393)
+        ChkRemoteProcess.Margin = New Padding(4, 3, 4, 3)
+        ChkRemoteProcess.Name = "ChkRemoteProcess"
+        ChkRemoteProcess.Size = New Size(115, 19)
+        ChkRemoteProcess.TabIndex = 47
+        ChkRemoteProcess.Text = "Remote Process?"
+        ChkRemoteProcess.UseVisualStyleBackColor = True
+        ' 
+        ' btnResetHits
+        ' 
+        btnResetHits.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        btnResetHits.Location = New Point(380, 277)
+        btnResetHits.Margin = New Padding(4, 3, 4, 3)
+        btnResetHits.Name = "btnResetHits"
+        btnResetHits.Size = New Size(88, 27)
+        btnResetHits.TabIndex = 48
+        btnResetHits.Text = "Reset Hits"
+        btnResetHits.UseVisualStyleBackColor = True
+        ' 
+        ' txtComment
+        ' 
+        txtComment.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        txtComment.Location = New Point(85, 419)
+        txtComment.Margin = New Padding(4, 3, 4, 3)
+        txtComment.Name = "txtComment"
+        txtComment.Size = New Size(1204, 23)
+        txtComment.TabIndex = 49
+        ' 
+        ' lblCommentLabel
+        ' 
+        lblCommentLabel.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        lblCommentLabel.AutoSize = True
+        lblCommentLabel.Location = New Point(19, 422)
+        lblCommentLabel.Margin = New Padding(4, 0, 4, 0)
+        lblCommentLabel.Name = "lblCommentLabel"
+        lblCommentLabel.Size = New Size(61, 15)
+        lblCommentLabel.TabIndex = 50
+        lblCommentLabel.Text = "Comment"
+        ' 
+        ' lblTotalHits
+        ' 
+        lblTotalHits.Margin = New Padding(25, 3, 0, 2)
+        lblTotalHits.Name = "lblTotalHits"
+        lblTotalHits.Size = New Size(113, 17)
+        lblTotalHits.Text = "Total Ignored Hits: 0"
+        ' 
+        ' btnUpdateHits
+        ' 
+        btnUpdateHits.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        btnUpdateHits.Location = New Point(475, 277)
+        btnUpdateHits.Margin = New Padding(4, 3, 4, 3)
+        btnUpdateHits.Name = "btnUpdateHits"
+        btnUpdateHits.Size = New Size(209, 27)
+        btnUpdateHits.TabIndex = 52
+        btnUpdateHits.Text = "Update Hits and Last Events (F5)"
+        btnUpdateHits.UseVisualStyleBackColor = True
+        ' 
+        ' ChkAutoRefresh
+        ' 
+        ChkAutoRefresh.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ChkAutoRefresh.AutoSize = True
+        ChkAutoRefresh.Location = New Point(691, 283)
+        ChkAutoRefresh.Margin = New Padding(4, 3, 4, 3)
+        ChkAutoRefresh.Name = "ChkAutoRefresh"
+        ChkAutoRefresh.Size = New Size(94, 19)
+        ChkAutoRefresh.TabIndex = 53
+        ChkAutoRefresh.Text = "Auto Refresh"
+        ChkAutoRefresh.UseVisualStyleBackColor = True
+        ' 
+        ' ChkRecord
+        ' 
+        ChkRecord.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ChkRecord.AutoSize = True
+        ChkRecord.Location = New Point(933, 393)
+        ChkRecord.Margin = New Padding(4, 3, 4, 3)
+        ChkRecord.Name = "ChkRecord"
+        ChkRecord.Size = New Size(68, 19)
+        ChkRecord.TabIndex = 55
+        ChkRecord.Text = "Record?"
+        ChkRecord.UseVisualStyleBackColor = True
+        ' 
+        ' ChkRefreshOnlyIfActive
+        ' 
+        ChkRefreshOnlyIfActive.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ChkRefreshOnlyIfActive.AutoSize = True
+        ChkRefreshOnlyIfActive.Location = New Point(800, 283)
+        ChkRefreshOnlyIfActive.Margin = New Padding(4, 3, 4, 3)
+        ChkRefreshOnlyIfActive.Name = "ChkRefreshOnlyIfActive"
+        ChkRefreshOnlyIfActive.Size = New Size(144, 19)
+        ChkRefreshOnlyIfActive.TabIndex = 54
+        ChkRefreshOnlyIfActive.Text = "Only If Active Window"
+        ChkRefreshOnlyIfActive.UseVisualStyleBackColor = True
+        ' 
+        ' StatusStrip
+        ' 
+        StatusStrip.Items.AddRange(New ToolStripItem() {lblTotalRules, lblActiveRules, lblInactiveRules, lblTotalHits})
+        StatusStrip.Location = New Point(0, 482)
+        StatusStrip.Name = "StatusStrip"
+        StatusStrip.Padding = New Padding(1, 0, 16, 0)
+        StatusStrip.Size = New Size(1304, 22)
+        StatusStrip.TabIndex = 56
+        StatusStrip.Text = "StatusStrip"
+        ' 
+        ' lblTotalRules
+        ' 
+        lblTotalRules.Name = "lblTotalRules"
+        lblTotalRules.Size = New Size(76, 17)
+        lblTotalRules.Text = "Total Rules: 0"
+        ' 
+        ' lblActiveRules
+        ' 
+        lblActiveRules.Margin = New Padding(25, 3, 0, 2)
+        lblActiveRules.Name = "lblActiveRules"
+        lblActiveRules.Size = New Size(83, 17)
+        lblActiveRules.Text = "Active Rules: 0"
+        ' 
+        ' lblInactiveRules
+        ' 
+        lblInactiveRules.Margin = New Padding(25, 3, 0, 2)
+        lblInactiveRules.Name = "lblInactiveRules"
+        lblInactiveRules.Size = New Size(91, 17)
+        lblInactiveRules.Text = "Inactive Rules: 0"
+        ' 
+        ' chkShowTipPopups
+        ' 
+        chkShowTipPopups.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        chkShowTipPopups.AutoSize = True
+        chkShowTipPopups.Location = New Point(960, 283)
+        chkShowTipPopups.Margin = New Padding(4, 3, 4, 3)
+        chkShowTipPopups.Name = "chkShowTipPopups"
+        chkShowTipPopups.Size = New Size(118, 19)
+        chkShowTipPopups.TabIndex = 58
+        chkShowTipPopups.Text = "Show Tip Popups"
+        chkShowTipPopups.UseVisualStyleBackColor = True
+        ' 
+        ' IgnoredWordsAndPhrases
+        ' 
+        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(1304, 504)
+        Controls.Add(chkShowTipPopups)
+        Controls.Add(StatusStrip)
+        Controls.Add(ChkRecord)
+        Controls.Add(ChkRefreshOnlyIfActive)
+        Controls.Add(ChkAutoRefresh)
+        Controls.Add(btnUpdateHits)
+        Controls.Add(ChkRemoteProcess)
+        Controls.Add(btnDeleteDuringEditing)
+        Controls.Add(BtnCancel)
+        Controls.Add(ChkEnabled)
+        Controls.Add(ChkCaseSensitive)
+        Controls.Add(ChkRegex)
+        Controls.Add(TxtIgnored)
+        Controls.Add(Label1)
+        Controls.Add(Label4)
+        Controls.Add(SeparatingLine)
+        Controls.Add(BtnDown)
+        Controls.Add(BtnUp)
+        Controls.Add(btnDeleteAll)
+        Controls.Add(BtnExport)
+        Controls.Add(BtnImport)
+        Controls.Add(BtnEnableDisable)
+        Controls.Add(BtnEdit)
+        Controls.Add(IgnoredListView)
+        Controls.Add(BtnDelete)
+        Controls.Add(BtnAdd)
+        Controls.Add(btnResetHits)
+        Controls.Add(lblCommentLabel)
+        Controls.Add(txtComment)
+        KeyPreview = True
+        Margin = New Padding(4, 3, 4, 3)
+        MinimumSize = New Size(1320, 543)
+        Name = "IgnoredWordsAndPhrases"
+        Text = "Ignored Words and Phrases"
+        ListViewMenu.ResumeLayout(False)
+        StatusStrip.ResumeLayout(False)
+        StatusStrip.PerformLayout()
+        ResumeLayout(False)
+        PerformLayout()
 
     End Sub
     Friend WithEvents BtnAdd As Button
