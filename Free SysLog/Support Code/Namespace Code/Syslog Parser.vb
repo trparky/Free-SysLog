@@ -101,9 +101,7 @@ Namespace SyslogParser
 
                                   If ParentForm.ChkEnableAutoScroll.Checked And ParentForm.Logs.Rows.Count > 0 And ParentForm.intSortColumnIndex = 0 Then
                                       boolIsProgrammaticScroll = True
-                                      ParentForm.Logs.BeginInvoke(Sub()
-                                                                      ParentForm.Logs.FirstDisplayedScrollingRowIndex = If(ParentForm.sortOrder = SortOrder.Ascending, ParentForm.Logs.Rows.Count - 1, 0)
-                                                                  End Sub)
+                                      ParentForm.Logs.FirstDisplayedScrollingRowIndex = If(ParentForm.sortOrder = SortOrder.Ascending, ParentForm.Logs.Rows.Count - 1, 0)
                                   End If
                               End Sub)
         End Sub
@@ -327,7 +325,7 @@ Namespace SyslogParser
                     Dim boolRecordIgnoredLog As Boolean = False
                     Dim strPriorityString As String = Nothing
 
-                    If My.Settings.ProcessReplacementsInSyslogDataFirst AndAlso replacementsList IsNot Nothing AndAlso replacementsList.Any() Then
+                    If My.Settings.ProcessReplacementsInSyslogDataFirst AndAlso replacementsList IsNot Nothing AndAlso replacementsList.Count() <> 0 Then
                         strRawLogText = ProcessReplacements(strRawLogText)
                     End If
 
@@ -359,13 +357,13 @@ Namespace SyslogParser
 
                     ' Step 3: Handle the ignored logs and alerts
                     If Not My.Settings.ProcessReplacementsInSyslogDataFirst Then
-                        If ignoredList IsNot Nothing AndAlso ignoredList.Any() Then
+                        If ignoredList IsNot Nothing AndAlso ignoredList.Count() <> 0 Then
                             boolIgnored = ProcessIgnoredLogPreferences(strRawLogText, strAppName, strIgnoredPattern, boolRecordIgnoredLog)
                         End If
 
-                        If replacementsList IsNot Nothing AndAlso replacementsList.Any() Then strMessage = ProcessReplacements(strMessage)
+                        If replacementsList IsNot Nothing AndAlso replacementsList.Count() <> 0 Then strMessage = ProcessReplacements(strMessage)
                     Else
-                        If ignoredList IsNot Nothing AndAlso ignoredList.Any() Then
+                        If ignoredList IsNot Nothing AndAlso ignoredList.Count() <> 0 Then
                             boolIgnored = ProcessIgnoredLogPreferences(strRawLogText, strAppName, strIgnoredPattern, boolRecordIgnoredLog)
                         End If
                     End If
@@ -373,32 +371,32 @@ Namespace SyslogParser
                     If Not String.IsNullOrWhiteSpace(strPriority) Then strPriorityString = $"{strTuplePriority.Severity}, {strTuplePriority.Facility}"
 
                     If Not boolIgnored Then
-                        Dim strLimitBy As String = Nothing
+                        ParentForm.boxLimitBy.Invoke(Sub()
+                                                         Dim strLimitBy As String = ParentForm.boxLimitBy.Text
 
-                        ParentForm.boxLimitBy.Invoke(Sub() strLimitBy = ParentForm.boxLimitBy.Text)
+                                                         With recentUniqueObjects
+                                                             If Not String.IsNullOrWhiteSpace(strPriorityString) AndAlso .logTypes.Add(strPriorityString) AndAlso strLimitBy.Equals("Log Type", StringComparison.OrdinalIgnoreCase) Then
+                                                                 ParentForm.boxLimiter.Items.Add(strPriorityString)
+                                                             End If
 
-                        With recentUniqueObjects
-                            If Not String.IsNullOrWhiteSpace(strPriorityString) AndAlso .logTypes.Add(strPriorityString) AndAlso strLimitBy.Equals("Log Type", StringComparison.OrdinalIgnoreCase) Then
-                                ParentForm.boxLimiter.Items.Add(strPriorityString)
-                            End If
+                                                             If .processes.Add(strAppName) AndAlso strLimitBy.Equals("Remote Process", StringComparison.OrdinalIgnoreCase) Then
+                                                                 ParentForm.boxLimiter.Items.Add(strAppName)
+                                                             End If
 
-                            If .processes.Add(strAppName) AndAlso strLimitBy.Equals("Remote Process", StringComparison.OrdinalIgnoreCase) Then
-                                ParentForm.boxLimiter.Items.Add(strAppName)
-                            End If
+                                                             If .hostNames.Add(strHostname) AndAlso strLimitBy.Equals("Source Hostname", StringComparison.OrdinalIgnoreCase) Then
+                                                                 ParentForm.boxLimiter.Items.Add(strHostname)
+                                                             End If
 
-                            If .hostNames.Add(strHostname) AndAlso strLimitBy.Equals("Source Hostname", StringComparison.OrdinalIgnoreCase) Then
-                                ParentForm.boxLimiter.Items.Add(strHostname)
-                            End If
-
-                            If .ipAddresses.Add(strSourceIP) AndAlso strLimitBy.Equals("Source IP Address", StringComparison.OrdinalIgnoreCase) Then
-                                ParentForm.boxLimiter.Items.Add(strSourceIP)
-                            End If
-                        End With
+                                                             If .ipAddresses.Add(strSourceIP) AndAlso strLimitBy.Equals("Source IP Address", StringComparison.OrdinalIgnoreCase) Then
+                                                                 ParentForm.boxLimiter.Items.Add(strSourceIP)
+                                                             End If
+                                                         End With
+                                                     End Sub)
                     End If
 
                     Dim rowGUID As Guid = Guid.NewGuid
 
-                    If alertsList IsNot Nothing AndAlso alertsList.Any() Then boolAlerted = ProcessAlerts(strMessage, strAlertText, Now.ToString, strSourceIP, strRawLogText, AlertType, rowGUID)
+                    If alertsList IsNot Nothing AndAlso alertsList.Count() <> 0 Then boolAlerted = ProcessAlerts(strMessage, strAlertText, Now.ToString, strSourceIP, strRawLogText, AlertType, rowGUID)
 
                     ' Step 4: Add to log list, separating header and message
                     If Not My.Settings.OnlySaveAlertedLogs OrElse boolAlerted Then
@@ -518,12 +516,13 @@ Namespace SyslogParser
                                            newItem.GUID = rowGUID
                                            ParentForm.Logs.Rows.Add(newItem)
                                        End Sub)
-                If ParentForm.intSortColumnIndex = 0 And ParentForm.sortOrder = SortOrder.Descending Then InitializeMyDataGridViewRowComparer.InitializeMyDataGridViewRowComparer(ParentForm.Logs, ParentForm.intSortColumnIndex, ListSortDirection.Descending)
 
-                ParentForm.NotifyIcon.Text = $"Free SysLog{vbCrLf}Last log received at {currentDate}."
-                ParentForm.UpdateLogCount()
 
                 ParentForm.Invoke(Sub()
+                                      If ParentForm.intSortColumnIndex = 0 And ParentForm.sortOrder = SortOrder.Descending Then InitializeMyDataGridViewRowComparer.InitializeMyDataGridViewRowComparer(ParentForm.Logs, ParentForm.intSortColumnIndex, ListSortDirection.Descending)
+
+                                      ParentForm.NotifyIcon.Text = $"Free SysLog{vbCrLf}Last log received at {currentDate}."
+                                      ParentForm.UpdateLogCount()
                                       ParentForm.BtnSaveLogsToDisk.Enabled = True
                                       ParentForm.SelectLatestLogEntry()
                                   End Sub)
@@ -545,30 +544,31 @@ Namespace SyslogParser
                                                                              )
                     NewIgnoredItem.IgnoredPattern = strIgnoredPattern
 
-                    If ParentForm.IgnoredLogs.Count < My.Settings.LimitNumberOfIgnoredLogs Then
-                        ParentForm.IgnoredLogs.Add(NewIgnoredItem)
-                    Else
-                        While ParentForm.IgnoredLogs.Count >= My.Settings.LimitNumberOfIgnoredLogs
-                            ParentForm.IgnoredLogs.TryRemoveAt(0)
-                        End While
+                    ParentForm.Invoke(Sub()
+                                          If ParentForm.IgnoredLogs.Count < My.Settings.LimitNumberOfIgnoredLogs Then
+                                              ParentForm.IgnoredLogs.Add(NewIgnoredItem)
+                                          Else
+                                              While ParentForm.IgnoredLogs.Count >= My.Settings.LimitNumberOfIgnoredLogs
+                                                  ParentForm.IgnoredLogs.TryRemoveAt(0)
+                                              End While
 
-                        ParentForm.IgnoredLogs.Add(NewIgnoredItem)
-                    End If
+                                              ParentForm.IgnoredLogs.Add(NewIgnoredItem)
+                                          End If
 
-                    If My.Settings.recordIgnoredLogs Then
-                        ParentForm.LblNumberOfIgnoredIncomingLogs.Text = $"Number of Ignored Incoming Logs: {ParentForm.IgnoredLogs.Count:N0}"
-                    Else
-                        ParentForm.ZerooutIgnoredLogsCounterToolStripMenuItem.Enabled = True
-                        ParentForm.LblNumberOfIgnoredIncomingLogs.Text = $"Number of Ignored Incoming Logs: {longNumberOfIgnoredLogs:N0}"
-                    End If
+                                          If My.Settings.recordIgnoredLogs Then
+                                              ParentForm.LblNumberOfIgnoredIncomingLogs.Text = $"Number of Ignored Incoming Logs: {ParentForm.IgnoredLogs.Count:N0}"
+                                          Else
+                                              ParentForm.ZerooutIgnoredLogsCounterToolStripMenuItem.Enabled = True
+                                              ParentForm.LblNumberOfIgnoredIncomingLogs.Text = $"Number of Ignored Incoming Logs: {longNumberOfIgnoredLogs:N0}"
+                                          End If
+                                      End Sub)
 
-                    SyncLock IgnoredLogsAndSearchResultsInstanceLockObject
-                        If IgnoredLogsAndSearchResultsInstance IsNot Nothing Then IgnoredLogsAndSearchResultsInstance.AddIgnoredDatagrid(NewIgnoredItem)
-                    End SyncLock
-
-                    ParentForm.Invoke(Sub() ParentForm.ClearIgnoredLogsToolStripMenuItem.Enabled = True)
+                    ParentForm.Invoke(Sub()
+                                          IgnoredLogsAndSearchResultsInstance?.AddIgnoredDatagrid(NewIgnoredItem)
+                                          ParentForm.ClearIgnoredLogsToolStripMenuItem.Enabled = True
+                                      End Sub)
                 Else
-                    ParentForm.LblNumberOfIgnoredIncomingLogs.Text = $"Number of Ignored Incoming Logs: {longNumberOfIgnoredLogs:N0}"
+                    ParentForm.Invoke(Sub() ParentForm.LblNumberOfIgnoredIncomingLogs.Text = $"Number of Ignored Incoming Logs: {longNumberOfIgnoredLogs:N0}")
                 End If
             End If
         End Sub

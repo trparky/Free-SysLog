@@ -151,7 +151,7 @@ Public Class Replacements
         boolDoneLoading = True
     End Sub
 
-    Private Sub Replacements_Closing(sender As Object, e As ComponentModel.CancelEventArgs) Handles Me.Closing
+    Private Sub Replacements_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
         If boolColumnOrderChanged Then
             My.Settings.replacementsColumnOrder = SaveColumnOrders(ReplacementsListView.Columns)
             My.Settings.Save()

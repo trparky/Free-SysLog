@@ -22,166 +22,166 @@ Partial Class LogViewer
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Me.components = New System.ComponentModel.Container()
-        Me.LogText = New System.Windows.Forms.TextBox()
-        Me.BtnClose = New System.Windows.Forms.Button()
-        Me.StatusStrip1 = New System.Windows.Forms.StatusStrip()
-        Me.LblLogDate = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.LblSource = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.lblAlertText = New System.Windows.Forms.Label()
-        Me.ChkShowRawLog = New System.Windows.Forms.CheckBox()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.txtAlertText = New System.Windows.Forms.TextBox()
-        Me.IconImageBox = New System.Windows.Forms.PictureBox()
-        Me.lblAlertType = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.ToolTip1 = New System.Windows.Forms.ToolTip(Me.components)
-        Me.StatusStrip1.SuspendLayout()
-        Me.TableLayoutPanel1.SuspendLayout()
-        CType(Me.IconImageBox, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.SuspendLayout()
-        '
-        'BtnClose
-        '
-        Me.BtnClose.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnClose.Location = New System.Drawing.Point(723, 210)
-        Me.BtnClose.Name = "BtnClose"
-        Me.BtnClose.Size = New System.Drawing.Size(75, 26)
-        Me.BtnClose.TabIndex = 0
-        Me.BtnClose.Text = "&Close"
-        Me.BtnClose.UseVisualStyleBackColor = True
-        '
-        'StatusStrip1
-        '
-        Me.StatusStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.LblLogDate, Me.LblSource, Me.lblAlertType})
-        Me.StatusStrip1.Location = New System.Drawing.Point(0, 239)
-        Me.StatusStrip1.Name = "StatusStrip1"
-        Me.StatusStrip1.Size = New System.Drawing.Size(810, 22)
-        Me.StatusStrip1.TabIndex = 4
-        Me.StatusStrip1.Text = "StatusStrip1"
-        '
-        'LblLogDate
-        '
-        Me.LblLogDate.Name = "LblLogDate"
-        Me.LblLogDate.Size = New System.Drawing.Size(57, 17)
-        Me.LblLogDate.Text = "Log Date:"
-        '
-        'LblSource
-        '
-        Me.LblSource.Margin = New System.Windows.Forms.Padding(50, 3, 0, 2)
-        Me.LblSource.Name = "LblSource"
-        Me.LblSource.Size = New System.Drawing.Size(104, 17)
-        Me.LblSource.Text = "Source IP Address:"
-        '
-        'lblAlertText
-        '
-        Me.lblAlertText.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.lblAlertText.AutoSize = True
-        Me.lblAlertText.Location = New System.Drawing.Point(81, 78)
-        Me.lblAlertText.Name = "lblAlertText"
-        Me.lblAlertText.Size = New System.Drawing.Size(39, 13)
-        Me.lblAlertText.TabIndex = 6
-        Me.lblAlertText.Text = "Alert Text"
-        Me.lblAlertText.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'ChkShowRawLog
-        '
-        Me.ChkShowRawLog.AutoSize = True
-        Me.ChkShowRawLog.Location = New System.Drawing.Point(12, 7)
-        Me.ChkShowRawLog.Name = "ChkShowRawLog"
-        Me.ChkShowRawLog.Size = New System.Drawing.Size(123, 17)
-        Me.ChkShowRawLog.TabIndex = 7
-        Me.ChkShowRawLog.Text = "Show Raw Log Text"
-        Me.ChkShowRawLog.UseVisualStyleBackColor = True
-        '
-        'TableLayoutPanel1
-        '
-        Me.TableLayoutPanel1.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.TableLayoutPanel1.ColumnCount = 2
-        Me.TableLayoutPanel1.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 78.0!))
-        Me.TableLayoutPanel1.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
-        Me.TableLayoutPanel1.Controls.Add(Me.LogText, 0, 0)
-        Me.TableLayoutPanel1.Controls.Add(Me.lblAlertText, 1, 1)
-        Me.TableLayoutPanel1.Controls.Add(Me.IconImageBox, 0, 2)
-        Me.TableLayoutPanel1.Controls.Add(Me.txtAlertText, 1, 2)
-        Me.TableLayoutPanel1.Location = New System.Drawing.Point(12, 30)
-        Me.TableLayoutPanel1.Name = "TableLayoutPanel1"
-        Me.TableLayoutPanel1.RowCount = 3
-        Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
-        Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 18.0!))
-        Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50.0!))
-        Me.TableLayoutPanel1.Size = New System.Drawing.Size(786, 174)
-        Me.TableLayoutPanel1.TabIndex = 8
-        '
-        'LogText
-        '
-        Me.LogText.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.LogText.BackColor = System.Drawing.SystemColors.Window
-        Me.TableLayoutPanel1.SetColumnSpan(Me.LogText, 2)
-        Me.LogText.Location = New System.Drawing.Point(3, 3)
-        Me.LogText.Multiline = True
-        Me.LogText.Name = "LogText"
-        Me.LogText.ReadOnly = True
-        Me.LogText.Size = New System.Drawing.Size(780, 72)
-        Me.LogText.TabIndex = 2
-        '
-        'txtAlertText
-        '
-        Me.txtAlertText.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtAlertText.BackColor = System.Drawing.SystemColors.Window
-        Me.txtAlertText.Location = New System.Drawing.Point(81, 99)
-        Me.txtAlertText.Multiline = True
-        Me.txtAlertText.Name = "txtAlertText"
-        Me.txtAlertText.ReadOnly = True
-        Me.txtAlertText.Size = New System.Drawing.Size(702, 72)
-        Me.txtAlertText.TabIndex = 7
-        '
-        'IconImageBox
-        '
-        Me.IconImageBox.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.IconImageBox.Location = New System.Drawing.Point(3, 99)
-        Me.IconImageBox.Name = "IconImageBox"
-        Me.IconImageBox.Size = New System.Drawing.Size(72, 72)
-        Me.IconImageBox.TabIndex = 8
-        Me.IconImageBox.TabStop = False
-        '
-        'lblAlertType
-        '
-        Me.lblAlertType.Margin = New System.Windows.Forms.Padding(50, 3, 0, 2)
-        Me.lblAlertType.Name = "lblAlertType"
-        Me.lblAlertType.Size = New System.Drawing.Size(63, 17)
-        Me.lblAlertType.Text = "Alert Type:"
-        '
-        'LogViewer
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(810, 261)
-        Me.Controls.Add(Me.TableLayoutPanel1)
-        Me.Controls.Add(Me.ChkShowRawLog)
-        Me.Controls.Add(Me.StatusStrip1)
-        Me.Controls.Add(Me.BtnClose)
-        Me.KeyPreview = True
-        Me.MaximizeBox = False
-        Me.MinimizeBox = False
-        Me.MinimumSize = New System.Drawing.Size(826, 300)
-        Me.Name = "LogViewer"
-        Me.Text = "Log Viewer"
-        Me.StatusStrip1.ResumeLayout(False)
-        Me.StatusStrip1.PerformLayout()
-        Me.TableLayoutPanel1.ResumeLayout(False)
-        Me.TableLayoutPanel1.PerformLayout()
-        CType(Me.IconImageBox, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        components = New ComponentModel.Container()
+        LogText = New TextBox()
+        BtnClose = New Button()
+        StatusStrip1 = New StatusStrip()
+        LblLogDate = New ToolStripStatusLabel()
+        LblSource = New ToolStripStatusLabel()
+        lblAlertType = New ToolStripStatusLabel()
+        lblAlertText = New Label()
+        ChkShowRawLog = New CheckBox()
+        TableLayoutPanel1 = New TableLayoutPanel()
+        IconImageBox = New PictureBox()
+        txtAlertText = New TextBox()
+        ToolTip1 = New ToolTip(components)
+        StatusStrip1.SuspendLayout()
+        TableLayoutPanel1.SuspendLayout()
+        CType(IconImageBox, ComponentModel.ISupportInitialize).BeginInit()
+        SuspendLayout()
+        ' 
+        ' LogText
+        ' 
+        LogText.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        LogText.BackColor = SystemColors.Window
+        TableLayoutPanel1.SetColumnSpan(LogText, 2)
+        LogText.Location = New Point(4, 3)
+        LogText.Margin = New Padding(4, 3, 4, 3)
+        LogText.Multiline = True
+        LogText.Name = "LogText"
+        LogText.ReadOnly = True
+        LogText.Size = New Size(909, 84)
+        LogText.TabIndex = 2
+        ' 
+        ' BtnClose
+        ' 
+        BtnClose.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnClose.Location = New Point(844, 242)
+        BtnClose.Margin = New Padding(4, 3, 4, 3)
+        BtnClose.Name = "BtnClose"
+        BtnClose.Size = New Size(88, 30)
+        BtnClose.TabIndex = 0
+        BtnClose.Text = "&Close"
+        BtnClose.UseVisualStyleBackColor = True
+        ' 
+        ' StatusStrip1
+        ' 
+        StatusStrip1.Items.AddRange(New ToolStripItem() {LblLogDate, LblSource, lblAlertType})
+        StatusStrip1.Location = New Point(0, 279)
+        StatusStrip1.Name = "StatusStrip1"
+        StatusStrip1.Padding = New Padding(1, 0, 16, 0)
+        StatusStrip1.Size = New Size(945, 22)
+        StatusStrip1.TabIndex = 4
+        StatusStrip1.Text = "StatusStrip1"
+        ' 
+        ' LblLogDate
+        ' 
+        LblLogDate.Name = "LblLogDate"
+        LblLogDate.Size = New Size(57, 17)
+        LblLogDate.Text = "Log Date:"
+        ' 
+        ' LblSource
+        ' 
+        LblSource.Margin = New Padding(50, 3, 0, 2)
+        LblSource.Name = "LblSource"
+        LblSource.Size = New Size(104, 17)
+        LblSource.Text = "Source IP Address:"
+        ' 
+        ' lblAlertType
+        ' 
+        lblAlertType.Margin = New Padding(50, 3, 0, 2)
+        lblAlertType.Name = "lblAlertType"
+        lblAlertType.Size = New Size(63, 17)
+        lblAlertType.Text = "Alert Type:"
+        ' 
+        ' lblAlertText
+        ' 
+        lblAlertText.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left
+        lblAlertText.AutoSize = True
+        lblAlertText.Location = New Point(95, 90)
+        lblAlertText.Margin = New Padding(4, 0, 4, 0)
+        lblAlertText.Name = "lblAlertText"
+        lblAlertText.Size = New Size(56, 21)
+        lblAlertText.TabIndex = 6
+        lblAlertText.Text = "Alert Text"
+        lblAlertText.TextAlign = ContentAlignment.MiddleLeft
+        ' 
+        ' ChkShowRawLog
+        ' 
+        ChkShowRawLog.AutoSize = True
+        ChkShowRawLog.Location = New Point(14, 8)
+        ChkShowRawLog.Margin = New Padding(4, 3, 4, 3)
+        ChkShowRawLog.Name = "ChkShowRawLog"
+        ChkShowRawLog.Size = New Size(127, 19)
+        ChkShowRawLog.TabIndex = 7
+        ChkShowRawLog.Text = "Show Raw Log Text"
+        ChkShowRawLog.UseVisualStyleBackColor = True
+        ' 
+        ' TableLayoutPanel1
+        ' 
+        TableLayoutPanel1.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        TableLayoutPanel1.ColumnCount = 2
+        TableLayoutPanel1.ColumnStyles.Add(New ColumnStyle(SizeType.Absolute, 91F))
+        TableLayoutPanel1.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100F))
+        TableLayoutPanel1.Controls.Add(LogText, 0, 0)
+        TableLayoutPanel1.Controls.Add(lblAlertText, 1, 1)
+        TableLayoutPanel1.Controls.Add(IconImageBox, 0, 2)
+        TableLayoutPanel1.Controls.Add(txtAlertText, 1, 2)
+        TableLayoutPanel1.Location = New Point(14, 35)
+        TableLayoutPanel1.Margin = New Padding(4, 3, 4, 3)
+        TableLayoutPanel1.Name = "TableLayoutPanel1"
+        TableLayoutPanel1.RowCount = 3
+        TableLayoutPanel1.RowStyles.Add(New RowStyle(SizeType.Percent, 50F))
+        TableLayoutPanel1.RowStyles.Add(New RowStyle(SizeType.Absolute, 21F))
+        TableLayoutPanel1.RowStyles.Add(New RowStyle(SizeType.Percent, 50F))
+        TableLayoutPanel1.Size = New Size(917, 201)
+        TableLayoutPanel1.TabIndex = 8
+        ' 
+        ' IconImageBox
+        ' 
+        IconImageBox.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        IconImageBox.Location = New Point(4, 114)
+        IconImageBox.Margin = New Padding(4, 3, 4, 3)
+        IconImageBox.Name = "IconImageBox"
+        IconImageBox.Size = New Size(83, 84)
+        IconImageBox.TabIndex = 8
+        IconImageBox.TabStop = False
+        ' 
+        ' txtAlertText
+        ' 
+        txtAlertText.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        txtAlertText.BackColor = SystemColors.Window
+        txtAlertText.Location = New Point(95, 114)
+        txtAlertText.Margin = New Padding(4, 3, 4, 3)
+        txtAlertText.Multiline = True
+        txtAlertText.Name = "txtAlertText"
+        txtAlertText.ReadOnly = True
+        txtAlertText.Size = New Size(818, 84)
+        txtAlertText.TabIndex = 7
+        ' 
+        ' LogViewer
+        ' 
+        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(945, 301)
+        Controls.Add(TableLayoutPanel1)
+        Controls.Add(ChkShowRawLog)
+        Controls.Add(StatusStrip1)
+        Controls.Add(BtnClose)
+        KeyPreview = True
+        Margin = New Padding(4, 3, 4, 3)
+        MaximizeBox = False
+        MinimizeBox = False
+        MinimumSize = New Size(961, 340)
+        Name = "LogViewer"
+        Text = "Log Viewer"
+        StatusStrip1.ResumeLayout(False)
+        StatusStrip1.PerformLayout()
+        TableLayoutPanel1.ResumeLayout(False)
+        TableLayoutPanel1.PerformLayout()
+        CType(IconImageBox, ComponentModel.ISupportInitialize).EndInit()
+        ResumeLayout(False)
+        PerformLayout()
 
     End Sub
     Friend WithEvents BtnClose As Button

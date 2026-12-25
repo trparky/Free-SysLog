@@ -21,7 +21,7 @@ Namespace My
             ' If the argument is a boolean flag, then the value is set to True.
             For Each strArgument As String In args
                 ' This checks to see if the argument starts with "--". If it does then we parse it into a key-value pair.
-                If strArgument.StartsWith("--") Or strArgument.StartsWith("/") Then
+                If strArgument.StartsWith("--") Or strArgument.StartsWith("/"c) Then
                     ' This splits the argument into a key and a value. If the argument doesn't have a value, then the value is set to True.
                     Dim splitArg As String() = strArgument.Substring(2).Split(New Char() {"="c}, 2)
                     Dim key As String = splitArg(0)
@@ -99,10 +99,11 @@ Namespace My
         End Sub
 
         Private Function LoadUniqueLogTypesAndProcesses(boolProcessAllFiles As Boolean) As uniqueObjectsClass
-            Dim filesInDirectory As IO.FileInfo() = New IO.DirectoryInfo(strPathToDataBackupFolder).GetFiles()
             Dim uniqueObjects As New uniqueObjectsClass
 
             If boolProcessAllFiles Then
+                Dim filesInDirectory As IO.FileInfo() = New IO.DirectoryInfo(strPathToDataBackupFolder).GetFiles()
+
                 Threading.Tasks.Parallel.ForEach(filesInDirectory, parallelForEachLoopOptions, Sub(file As IO.FileInfo)
                                                                                                    Dim collectionOfSavedData As New List(Of SavedData)
                                                                                                    Dim strFileContents As String = String.Empty
@@ -117,7 +118,7 @@ Namespace My
                                                                                                        End Using
                                                                                                    End If
 
-                                                                                                   If collectionOfSavedData.Any() Then
+                                                                                                   If collectionOfSavedData.Count() <> 0 Then
                                                                                                        Threading.Tasks.Parallel.ForEach(collectionOfSavedData, parallelForEachLoopOptions, Sub(savedData As SavedData)
                                                                                                                                                                                                With uniqueObjects
                                                                                                                                                                                                    If Not String.IsNullOrWhiteSpace(savedData.logType) Then .logTypes.Add(savedData.logType)

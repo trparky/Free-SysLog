@@ -22,94 +22,102 @@ Partial Class Color_Picker
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.ColorWheel1 = New Cyotek.Windows.Forms.ColorWheel()
-        Me.ColorGrid1 = New Cyotek.Windows.Forms.ColorGrid()
-        Me.ColorEditor1 = New Cyotek.Windows.Forms.ColorEditor()
-        Me.lblColorShower = New System.Windows.Forms.Label()
-        Me.btnChooseColor = New System.Windows.Forms.Button()
-        Me.btnSaveColorToCustomColors = New System.Windows.Forms.Button()
-        Me.btnClearCustomColors = New System.Windows.Forms.Button()
-        Me.SuspendLayout()
-        '
-        'ColorWheel1
-        '
-        Me.ColorWheel1.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.ColorWheel1.Color = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer))
-        Me.ColorWheel1.Location = New System.Drawing.Point(471, 12)
-        Me.ColorWheel1.Name = "ColorWheel1"
-        Me.ColorWheel1.Size = New System.Drawing.Size(239, 260)
-        Me.ColorWheel1.TabIndex = 0
-        '
-        'ColorGrid1
-        '
-        Me.ColorGrid1.Location = New System.Drawing.Point(12, 12)
-        Me.ColorGrid1.Name = "ColorGrid1"
-        Me.ColorGrid1.Size = New System.Drawing.Size(247, 165)
-        Me.ColorGrid1.TabIndex = 1
-        '
-        'ColorEditor1
-        '
-        Me.ColorEditor1.Location = New System.Drawing.Point(265, 12)
-        Me.ColorEditor1.Name = "ColorEditor1"
-        Me.ColorEditor1.Size = New System.Drawing.Size(200, 260)
-        Me.ColorEditor1.TabIndex = 2
-        '
-        'lblColorShower
-        '
-        Me.lblColorShower.Location = New System.Drawing.Point(12, 191)
-        Me.lblColorShower.Name = "lblColorShower"
-        Me.lblColorShower.Size = New System.Drawing.Size(247, 60)
-        Me.lblColorShower.TabIndex = 3
-        '
-        'btnChooseColor
-        '
-        Me.btnChooseColor.Location = New System.Drawing.Point(12, 254)
-        Me.btnChooseColor.Name = "btnChooseColor"
-        Me.btnChooseColor.Size = New System.Drawing.Size(117, 23)
-        Me.btnChooseColor.TabIndex = 4
-        Me.btnChooseColor.Text = "Choose Color"
-        Me.btnChooseColor.UseVisualStyleBackColor = True
-        '
-        'btnSaveColorToCustomColors
-        '
-        Me.btnSaveColorToCustomColors.Location = New System.Drawing.Point(135, 254)
-        Me.btnSaveColorToCustomColors.Name = "btnSaveColorToCustomColors"
-        Me.btnSaveColorToCustomColors.Size = New System.Drawing.Size(143, 23)
-        Me.btnSaveColorToCustomColors.TabIndex = 5
-        Me.btnSaveColorToCustomColors.Text = "Add to Custom Colors"
-        Me.btnSaveColorToCustomColors.UseVisualStyleBackColor = True
-        '
-        'btnClearCustomColors
-        '
-        Me.btnClearCustomColors.Location = New System.Drawing.Point(284, 254)
-        Me.btnClearCustomColors.Name = "btnClearCustomColors"
-        Me.btnClearCustomColors.Size = New System.Drawing.Size(148, 23)
-        Me.btnClearCustomColors.TabIndex = 6
-        Me.btnClearCustomColors.Text = "Clear Custom Colors"
-        Me.btnClearCustomColors.UseVisualStyleBackColor = True
-        '
-        'Color_Picker
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(717, 287)
-        Me.Controls.Add(Me.btnClearCustomColors)
-        Me.Controls.Add(Me.btnSaveColorToCustomColors)
-        Me.Controls.Add(Me.btnChooseColor)
-        Me.Controls.Add(Me.lblColorShower)
-        Me.Controls.Add(Me.ColorEditor1)
-        Me.Controls.Add(Me.ColorGrid1)
-        Me.Controls.Add(Me.ColorWheel1)
-        Me.KeyPreview = True
-        Me.MaximizeBox = False
-        Me.MinimizeBox = False
-        Me.MinimumSize = New System.Drawing.Size(733, 326)
-        Me.Name = "Color_Picker"
-        Me.Text = "Color Picker"
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        ColorWheel1 = New Cyotek.Windows.Forms.ColorWheel()
+        ColorGrid1 = New Cyotek.Windows.Forms.ColorGrid()
+        ColorEditor1 = New Cyotek.Windows.Forms.ColorEditor()
+        lblColorShower = New Label()
+        btnChooseColor = New Button()
+        btnSaveColorToCustomColors = New Button()
+        btnClearCustomColors = New Button()
+        SuspendLayout()
+        ' 
+        ' ColorWheel1
+        ' 
+        ColorWheel1.Alpha = 1R
+        ColorWheel1.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        ColorWheel1.Color = Color.FromArgb(CByte(0), CByte(0), CByte(0))
+        ColorWheel1.Location = New Point(550, 14)
+        ColorWheel1.Margin = New Padding(4, 3, 4, 3)
+        ColorWheel1.Name = "ColorWheel1"
+        ColorWheel1.Size = New Size(279, 300)
+        ColorWheel1.TabIndex = 0
+        ' 
+        ' ColorGrid1
+        ' 
+        ColorGrid1.Location = New Point(14, 14)
+        ColorGrid1.Margin = New Padding(4, 3, 4, 3)
+        ColorGrid1.Name = "ColorGrid1"
+        ColorGrid1.Padding = New Padding(6, 6, 6, 6)
+        ColorGrid1.Size = New Size(249, 167)
+        ColorGrid1.TabIndex = 1
+        ' 
+        ' ColorEditor1
+        ' 
+        ColorEditor1.Location = New Point(309, 14)
+        ColorEditor1.Margin = New Padding(5, 3, 5, 3)
+        ColorEditor1.Name = "ColorEditor1"
+        ColorEditor1.Size = New Size(233, 300)
+        ColorEditor1.TabIndex = 2
+        ' 
+        ' lblColorShower
+        ' 
+        lblColorShower.Location = New Point(14, 220)
+        lblColorShower.Margin = New Padding(4, 0, 4, 0)
+        lblColorShower.Name = "lblColorShower"
+        lblColorShower.Size = New Size(288, 69)
+        lblColorShower.TabIndex = 3
+        ' 
+        ' btnChooseColor
+        ' 
+        btnChooseColor.Location = New Point(14, 293)
+        btnChooseColor.Margin = New Padding(4, 3, 4, 3)
+        btnChooseColor.Name = "btnChooseColor"
+        btnChooseColor.Size = New Size(136, 27)
+        btnChooseColor.TabIndex = 4
+        btnChooseColor.Text = "Choose Color"
+        btnChooseColor.UseVisualStyleBackColor = True
+        ' 
+        ' btnSaveColorToCustomColors
+        ' 
+        btnSaveColorToCustomColors.Location = New Point(158, 293)
+        btnSaveColorToCustomColors.Margin = New Padding(4, 3, 4, 3)
+        btnSaveColorToCustomColors.Name = "btnSaveColorToCustomColors"
+        btnSaveColorToCustomColors.Size = New Size(167, 27)
+        btnSaveColorToCustomColors.TabIndex = 5
+        btnSaveColorToCustomColors.Text = "Add to Custom Colors"
+        btnSaveColorToCustomColors.UseVisualStyleBackColor = True
+        ' 
+        ' btnClearCustomColors
+        ' 
+        btnClearCustomColors.Location = New Point(331, 293)
+        btnClearCustomColors.Margin = New Padding(4, 3, 4, 3)
+        btnClearCustomColors.Name = "btnClearCustomColors"
+        btnClearCustomColors.Size = New Size(173, 27)
+        btnClearCustomColors.TabIndex = 6
+        btnClearCustomColors.Text = "Clear Custom Colors"
+        btnClearCustomColors.UseVisualStyleBackColor = True
+        ' 
+        ' Color_Picker
+        ' 
+        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(836, 331)
+        Controls.Add(btnClearCustomColors)
+        Controls.Add(btnSaveColorToCustomColors)
+        Controls.Add(btnChooseColor)
+        Controls.Add(lblColorShower)
+        Controls.Add(ColorEditor1)
+        Controls.Add(ColorGrid1)
+        Controls.Add(ColorWheel1)
+        KeyPreview = True
+        Margin = New Padding(4, 3, 4, 3)
+        MaximizeBox = False
+        MinimizeBox = False
+        MinimumSize = New Size(852, 370)
+        Name = "Color_Picker"
+        Text = "Color Picker"
+        ResumeLayout(False)
+        PerformLayout()
 
     End Sub
 

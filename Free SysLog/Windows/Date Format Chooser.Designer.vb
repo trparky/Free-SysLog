@@ -23,126 +23,135 @@ Partial Class DateFormatChooser
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(DateFormatChooser))
-        Me.DateFormat1 = New System.Windows.Forms.RadioButton()
-        Me.DateFormat2 = New System.Windows.Forms.RadioButton()
-        Me.DateFormat3 = New System.Windows.Forms.RadioButton()
-        Me.TxtCustom = New System.Windows.Forms.TextBox()
-        Me.lblCustom = New System.Windows.Forms.Label()
-        Me.lblExplain = New System.Windows.Forms.Label()
-        Me.lblCustomDateOutput = New System.Windows.Forms.Label()
-        Me.BtnSave = New System.Windows.Forms.Button()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.SuspendLayout()
-        '
-        'DateFormat1
-        '
-        Me.DateFormat1.AutoSize = True
-        Me.DateFormat1.Location = New System.Drawing.Point(12, 50)
-        Me.DateFormat1.Name = "DateFormat1"
-        Me.DateFormat1.Size = New System.Drawing.Size(90, 17)
-        Me.DateFormat1.TabIndex = 0
-        Me.DateFormat1.TabStop = True
-        Me.DateFormat1.Text = "RadioButton1"
-        Me.DateFormat1.UseVisualStyleBackColor = True
-        '
-        'DateFormat2
-        '
-        Me.DateFormat2.AutoSize = True
-        Me.DateFormat2.Location = New System.Drawing.Point(12, 73)
-        Me.DateFormat2.Name = "DateFormat2"
-        Me.DateFormat2.Size = New System.Drawing.Size(90, 17)
-        Me.DateFormat2.TabIndex = 1
-        Me.DateFormat2.TabStop = True
-        Me.DateFormat2.Text = "RadioButton1"
-        Me.DateFormat2.UseVisualStyleBackColor = True
-        '
-        'DateFormat3
-        '
-        Me.DateFormat3.AutoSize = True
-        Me.DateFormat3.Location = New System.Drawing.Point(12, 96)
-        Me.DateFormat3.Name = "DateFormat3"
-        Me.DateFormat3.Size = New System.Drawing.Size(95, 17)
-        Me.DateFormat3.TabIndex = 2
-        Me.DateFormat3.TabStop = True
-        Me.DateFormat3.Text = "Custom Format"
-        Me.DateFormat3.UseVisualStyleBackColor = True
-        '
-        'TxtCustom
-        '
-        Me.TxtCustom.Enabled = False
-        Me.TxtCustom.Location = New System.Drawing.Point(92, 119)
-        Me.TxtCustom.Name = "TxtCustom"
-        Me.TxtCustom.Size = New System.Drawing.Size(168, 20)
-        Me.TxtCustom.TabIndex = 3
-        Me.TxtCustom.Text = "MM-dd-yyyy"
-        '
-        'lblCustom
-        '
-        Me.lblCustom.AutoSize = True
-        Me.lblCustom.Location = New System.Drawing.Point(9, 122)
-        Me.lblCustom.Name = "lblCustom"
-        Me.lblCustom.Size = New System.Drawing.Size(77, 13)
-        Me.lblCustom.TabIndex = 4
-        Me.lblCustom.Text = "Custom Format"
-        '
-        'lblExplain
-        '
-        Me.lblExplain.AutoSize = True
-        Me.lblExplain.Location = New System.Drawing.Point(9, 148)
-        Me.lblExplain.Name = "lblExplain"
-        Me.lblExplain.Size = New System.Drawing.Size(313, 208)
-        Me.lblExplain.TabIndex = 5
-        Me.lblExplain.Text = resources.GetString("lblExplain.Text")
-        '
-        'lblCustomDateOutput
-        '
-        Me.lblCustomDateOutput.AutoSize = True
-        Me.lblCustomDateOutput.Location = New System.Drawing.Point(266, 122)
-        Me.lblCustomDateOutput.Name = "lblCustomDateOutput"
-        Me.lblCustomDateOutput.Size = New System.Drawing.Size(39, 13)
-        Me.lblCustomDateOutput.TabIndex = 6
-        Me.lblCustomDateOutput.Text = "Label1"
-        '
-        'BtnSave
-        '
-        Me.BtnSave.Location = New System.Drawing.Point(185, 148)
-        Me.BtnSave.Name = "BtnSave"
-        Me.BtnSave.Size = New System.Drawing.Size(75, 23)
-        Me.BtnSave.TabIndex = 7
-        Me.BtnSave.Text = "Save"
-        Me.BtnSave.UseVisualStyleBackColor = True
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(12, 9)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(442, 26)
-        Me.Label1.TabIndex = 8
-        Me.Label1.Text = "Be very careful using this tool." & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "This is an advanced tool and preference for tho" &
-    "se who known how to construct date strings."
-        '
-        'DateFormatChooser
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(473, 366)
-        Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.BtnSave)
-        Me.Controls.Add(Me.lblCustomDateOutput)
-        Me.Controls.Add(Me.lblExplain)
-        Me.Controls.Add(Me.lblCustom)
-        Me.Controls.Add(Me.TxtCustom)
-        Me.Controls.Add(Me.DateFormat3)
-        Me.Controls.Add(Me.DateFormat2)
-        Me.Controls.Add(Me.DateFormat1)
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
-        Me.MaximizeBox = False
-        Me.MinimizeBox = False
-        Me.Name = "DateFormatChooser"
-        Me.Text = "Backup File Name Date Format Chooser"
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        DateFormat1 = New RadioButton()
+        DateFormat2 = New RadioButton()
+        DateFormat3 = New RadioButton()
+        TxtCustom = New TextBox()
+        lblCustom = New Label()
+        lblExplain = New Label()
+        lblCustomDateOutput = New Label()
+        BtnSave = New Button()
+        Label1 = New Label()
+        SuspendLayout()
+        ' 
+        ' DateFormat1
+        ' 
+        DateFormat1.AutoSize = True
+        DateFormat1.Location = New Point(14, 58)
+        DateFormat1.Margin = New Padding(4, 3, 4, 3)
+        DateFormat1.Name = "DateFormat1"
+        DateFormat1.Size = New Size(97, 19)
+        DateFormat1.TabIndex = 0
+        DateFormat1.TabStop = True
+        DateFormat1.Text = "RadioButton1"
+        DateFormat1.UseVisualStyleBackColor = True
+        ' 
+        ' DateFormat2
+        ' 
+        DateFormat2.AutoSize = True
+        DateFormat2.Location = New Point(14, 84)
+        DateFormat2.Margin = New Padding(4, 3, 4, 3)
+        DateFormat2.Name = "DateFormat2"
+        DateFormat2.Size = New Size(97, 19)
+        DateFormat2.TabIndex = 1
+        DateFormat2.TabStop = True
+        DateFormat2.Text = "RadioButton1"
+        DateFormat2.UseVisualStyleBackColor = True
+        ' 
+        ' DateFormat3
+        ' 
+        DateFormat3.AutoSize = True
+        DateFormat3.Location = New Point(14, 111)
+        DateFormat3.Margin = New Padding(4, 3, 4, 3)
+        DateFormat3.Name = "DateFormat3"
+        DateFormat3.Size = New Size(108, 19)
+        DateFormat3.TabIndex = 2
+        DateFormat3.TabStop = True
+        DateFormat3.Text = "Custom Format"
+        DateFormat3.UseVisualStyleBackColor = True
+        ' 
+        ' TxtCustom
+        ' 
+        TxtCustom.Enabled = False
+        TxtCustom.Location = New Point(107, 137)
+        TxtCustom.Margin = New Padding(4, 3, 4, 3)
+        TxtCustom.Name = "TxtCustom"
+        TxtCustom.Size = New Size(195, 23)
+        TxtCustom.TabIndex = 3
+        TxtCustom.Text = "MM-dd-yyyy"
+        ' 
+        ' lblCustom
+        ' 
+        lblCustom.AutoSize = True
+        lblCustom.Location = New Point(10, 141)
+        lblCustom.Margin = New Padding(4, 0, 4, 0)
+        lblCustom.Name = "lblCustom"
+        lblCustom.Size = New Size(90, 15)
+        lblCustom.TabIndex = 4
+        lblCustom.Text = "Custom Format"
+        ' 
+        ' lblExplain
+        ' 
+        lblExplain.AutoSize = True
+        lblExplain.Location = New Point(10, 171)
+        lblExplain.Margin = New Padding(4, 0, 4, 0)
+        lblExplain.Name = "lblExplain"
+        lblExplain.Size = New Size(345, 240)
+        lblExplain.TabIndex = 5
+        lblExplain.Text = resources.GetString("lblExplain.Text")
+        ' 
+        ' lblCustomDateOutput
+        ' 
+        lblCustomDateOutput.AutoSize = True
+        lblCustomDateOutput.Location = New Point(310, 141)
+        lblCustomDateOutput.Margin = New Padding(4, 0, 4, 0)
+        lblCustomDateOutput.Name = "lblCustomDateOutput"
+        lblCustomDateOutput.Size = New Size(41, 15)
+        lblCustomDateOutput.TabIndex = 6
+        lblCustomDateOutput.Text = "Label1"
+        ' 
+        ' BtnSave
+        ' 
+        BtnSave.Location = New Point(216, 171)
+        BtnSave.Margin = New Padding(4, 3, 4, 3)
+        BtnSave.Name = "BtnSave"
+        BtnSave.Size = New Size(88, 27)
+        BtnSave.TabIndex = 7
+        BtnSave.Text = "Save"
+        BtnSave.UseVisualStyleBackColor = True
+        ' 
+        ' Label1
+        ' 
+        Label1.AutoSize = True
+        Label1.Location = New Point(14, 10)
+        Label1.Margin = New Padding(4, 0, 4, 0)
+        Label1.Name = "Label1"
+        Label1.Size = New Size(491, 30)
+        Label1.TabIndex = 8
+        Label1.Text = "Be very careful using this tool." & vbCrLf & "This is an advanced tool and preference for those who known how to construct date strings."
+        ' 
+        ' DateFormatChooser
+        ' 
+        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(552, 422)
+        Controls.Add(Label1)
+        Controls.Add(BtnSave)
+        Controls.Add(lblCustomDateOutput)
+        Controls.Add(lblExplain)
+        Controls.Add(lblCustom)
+        Controls.Add(TxtCustom)
+        Controls.Add(DateFormat3)
+        Controls.Add(DateFormat2)
+        Controls.Add(DateFormat1)
+        FormBorderStyle = FormBorderStyle.FixedSingle
+        Margin = New Padding(4, 3, 4, 3)
+        MaximizeBox = False
+        MinimizeBox = False
+        Name = "DateFormatChooser"
+        Text = "Backup File Name Date Format Chooser"
+        ResumeLayout(False)
+        PerformLayout()
 
     End Sub
 

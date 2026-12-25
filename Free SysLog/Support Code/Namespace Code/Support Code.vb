@@ -115,6 +115,20 @@ Namespace SupportCode
 
         Public boolIsRunningUnderWine As Boolean = WineSupport.IsRunningUnderWine()
 
+        Public Sub AddItemsToDataGridViewInSteps(itemsToAdd As List(Of MyDataGridViewRow), dgv As DataGridView, batchSize As Integer)
+            If batchSize <= 0 Then Throw New ArgumentOutOfRangeException(NameOf(batchSize))
+
+            Dim count As Integer
+            Dim batch As MyDataGridViewRow()
+
+            For index As Integer = 0 To itemsToAdd.Count - 1 Step batchSize
+                count = Math.Min(batchSize, itemsToAdd.Count - index)
+                batch = itemsToAdd.GetRange(index, count).ToArray()
+
+                dgv.Invoke(Sub() dgv.Rows.AddRange(batch))
+            Next
+        End Sub
+
         Public Sub AddToBytesWrittenToDiskLock(intBytesWrittenToDisk As Integer)
             Threading.Interlocked.Add(longBytesWrittenToDisk, intBytesWrittenToDisk)
 
@@ -714,10 +728,10 @@ Namespace SupportCode
         Private Function GetLocalIPAddress() As IPAddress
             Dim networkInterfaces As NetworkInterface() = NetworkInterface.GetAllNetworkInterfaces()
 
-            If networkInterfaces IsNot Nothing AndAlso networkInterfaces.Any() Then
+            If networkInterfaces IsNot Nothing AndAlso networkInterfaces.Count() <> 0 Then
                 For Each ni As NetworkInterface In networkInterfaces
                     If ni IsNot Nothing AndAlso ni.OperationalStatus = OperationalStatus.Up AndAlso ni.NetworkInterfaceType <> NetworkInterfaceType.Loopback AndAlso ni.NetworkInterfaceType <> NetworkInterfaceType.Tunnel Then
-                        If ni.GetIPProperties().UnicastAddresses.Any() Then
+                        If ni.GetIPProperties().UnicastAddresses.Count() <> 0 Then
                             For Each ip As UnicastIPAddressInformation In ni.GetIPProperties().UnicastAddresses
                                 If ip.Address.AddressFamily = AddressFamily.InterNetwork Then Return ip.Address
                             Next

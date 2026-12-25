@@ -128,20 +128,12 @@ Public Class IgnoredLogsAndSearchResults
         End If
     End Sub
 
-    Private Sub CenterLabel(lbl As Label, parentControl As Control)
-        lbl.Left = (parentControl.ClientSize.Width - lbl.Width) \ 2
-        lbl.Top = (parentControl.ClientSize.Height - lbl.Height) \ 2
-    End Sub
-
     Private Sub Ignored_Logs_and_Search_Results_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         If My.Settings.font IsNot Nothing Then
             Logs.DefaultCellStyle = DataGridViewCellStyle
             Logs.DefaultCellStyle.Font = My.Settings.font
             Logs.ColumnHeadersDefaultCellStyle.Font = My.Settings.font
         End If
-
-        ColLog.AutoSizeMode = If(My.Settings.colLogAutoFill, DataGridViewAutoSizeColumnMode.Fill, DataGridViewAutoSizeColumnMode.NotSet)
-        Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
 
         Logs.RowsDefaultCellStyle.Padding = New Padding(0, 2, 0, 2)
 
@@ -165,14 +157,13 @@ Public Class IgnoredLogsAndSearchResults
             Size = My.Settings.ignoredWindowSize
             Location = VerifyWindowLocation(My.Settings.ignoredWindowLocation, Me)
         ElseIf _WindowDisplayMode = IgnoreOrSearchWindowDisplayMode.search Then
+            ChkColLogsAutoFill.Location = New Point(14, 439)
             Size = My.Settings.searchWindowSize
             Location = VerifyWindowLocation(My.Settings.searchWindowLocation, Me)
         ElseIf _WindowDisplayMode = IgnoreOrSearchWindowDisplayMode.viewer Then
             Size = My.Settings.logFileViewerSize
             Location = VerifyWindowLocation(My.Settings.logFileViewerLocation, Me)
         End If
-
-        CenterLabel(lblPleaseWait, Me)
 
         ColTime.Width = My.Settings.columnTimeSize
         colServerTime.Width = My.Settings.ServerTimeWidth
@@ -202,9 +193,6 @@ Public Class IgnoredLogsAndSearchResults
         ChkKeepIgnoredLogsPastUserLimit.Visible = _WindowDisplayMode = IgnoreOrSearchWindowDisplayMode.ignored
 
         If _WindowDisplayMode <> IgnoreOrSearchWindowDisplayMode.viewer Then
-            Logs.Visible = False
-            Logs.SuspendLayout()
-
             If _WindowDisplayMode = IgnoreOrSearchWindowDisplayMode.ignored Then
                 ColAlerts.Visible = False
                 LblCount.Text = $"Number of ignored logs: {LogsToBeDisplayed.Count:N0}"
@@ -214,22 +202,18 @@ Public Class IgnoredLogsAndSearchResults
 
             Threading.ThreadPool.QueueUserWorkItem(Sub()
                                                        SyncLock IgnoredLogsAndSearchResultsInstanceLockObject
-                                                           For Each item As MyDataGridViewRow In LogsToBeDisplayed
-                                                               Logs.Invoke(Sub() Logs.Rows.Add(item))
-                                                           Next
-
-                                                           Invoke(Sub()
-                                                                      Logs.Visible = True
-                                                                      Logs.ResumeLayout()
-                                                                      lblPleaseWait.Visible = False
-                                                                  End Sub)
+                                                           AddItemsToDataGridViewInSteps(LogsToBeDisplayed, Logs, 250)
                                                        End SyncLock
+
+                                                       Invoke(Sub()
+                                                                  Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                                                                  ColLog.AutoSizeMode = If(My.Settings.colLogAutoFill, DataGridViewAutoSizeColumnMode.Fill, DataGridViewAutoSizeColumnMode.NotSet)
+                                                              End Sub)
+                                                       boolDoneLoading = True
                                                    End Sub)
         ElseIf _WindowDisplayMode = IgnoreOrSearchWindowDisplayMode.viewer AndAlso boolLoadExternalData AndAlso Not String.IsNullOrEmpty(strFileToLoad) Then
             Threading.ThreadPool.QueueUserWorkItem(Sub() LoadData(strFileToLoad))
         End If
-
-        boolDoneLoading = True
     End Sub
 
     Public Sub AddIgnoredDatagrid(ItemToAdd As MyDataGridViewRow)
@@ -378,28 +362,29 @@ Public Class IgnoredLogsAndSearchResults
                 End Using
             End If
 
-            If collectionOfSavedData.Any() Then
+            If collectionOfSavedData.Count() <> 0 Then
                 collectionOfSavedData.Sort(Function(x As SavedData, y As SavedData) x.DateObject.CompareTo(y.DateObject))
 
                 Logs.Invoke(Sub()
                                 Logs.Rows.Clear()
-                                Logs.SuspendLayout()
                                 LblCount.Text = $"Number of logs: {collectionOfSavedData.Count:N0}"
-                                Logs.Visible = False
                             End Sub)
 
+                Dim listOfMyDataGridViewRows As New List(Of MyDataGridViewRow)
+
                 For Each item As SavedData In collectionOfSavedData
-                    Logs.Invoke(Sub() Logs.Rows.Add(item.MakeDataGridRow(Logs)))
+                    listOfMyDataGridViewRows.Add(item.MakeDataGridRow(Logs))
                 Next
 
+                AddItemsToDataGridViewInSteps(listOfMyDataGridViewRows, Logs, 250)
+
                 Logs.Invoke(Sub()
-                                Logs.Visible = True
-                                Logs.ResumeLayout()
+                                Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                                ColLog.AutoSizeMode = If(My.Settings.colLogAutoFill, DataGridViewAutoSizeColumnMode.Fill, DataGridViewAutoSizeColumnMode.NotSet)
                                 LogsLoadedInLabel.Visible = True
                                 LogsLoadedInLabel.Text = $"Logs Loaded In: {MyRoundingFunction(stopWatch.Elapsed.TotalMilliseconds / 1000, 2)} seconds"
                                 Logs.Sort(Logs.Columns(0), ListSortDirection.Ascending)
                                 boolDoneLoading = True
-                                lblPleaseWait.Visible = False
                             End Sub)
             End If
         Catch ex As Newtonsoft.Json.JsonSerializationException
@@ -417,7 +402,7 @@ Public Class IgnoredLogsAndSearchResults
         Alerts.Show()
     End Sub
 
-    Private Sub Ignored_Logs_and_Search_Results_Closing(sender As Object, e As CancelEventArgs) Handles Me.Closing
+    Private Sub Ignored_Logs_and_Search_Results_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
         SyncLock IgnoredLogsAndSearchResultsInstanceLockObject
             IgnoredLogsAndSearchResultsInstance = Nothing
         End SyncLock
@@ -467,7 +452,7 @@ Public Class IgnoredLogsAndSearchResults
                                   End Sub
 
         AddHandler worker.RunWorkerCompleted, Sub()
-                                                  If listOfSearchResults.Any() Then
+                                                  If listOfSearchResults.Count() <> 0 Then
                                                       Dim searchResultsWindow As New IgnoredLogsAndSearchResults(Me, IgnoreOrSearchWindowDisplayMode.search) With {.MainProgramForm = MainProgramForm, .Icon = Icon, .LogsToBeDisplayed = listOfSearchResults, .Text = "Search Results"}
                                                       searchResultsWindow.ChkColLogsAutoFill.Checked = My.Settings.colLogAutoFill
                                                       searchResultsWindow.ShowDialog(Me)

@@ -64,6 +64,7 @@ Public Class Form1
         Threading.Thread.Sleep(100)
         SelectLatestLogEntry()
         Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+        ColLog.AutoSizeMode = If(My.Settings.colLogAutoFill, DataGridViewAutoSizeColumnMode.Fill, DataGridViewAutoSizeColumnMode.NotSet)
         boolIsProgrammaticScroll = False
     End Sub
 
@@ -949,6 +950,7 @@ Public Class Form1
 
         If hitTest.Type = DataGridViewHitTestType.ColumnHeader Then
             Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+            ColLog.AutoSizeMode = If(My.Settings.colLogAutoFill, DataGridViewAutoSizeColumnMode.Fill, DataGridViewAutoSizeColumnMode.NotSet)
         End If
     End Sub
 
@@ -1658,7 +1660,7 @@ Public Class Form1
                         Catch ex As Newtonsoft.Json.JsonSerializationException
                         End Try
                     Else
-                        If serversList IsNot Nothing AndAlso serversList.Any() Then
+                        If serversList IsNot Nothing AndAlso serversList.Count() <> 0 Then
                             Threading.ThreadPool.QueueUserWorkItem(Sub()
                                                                        ProxiedSysLogData = New ProxiedSysLogData() With {.ip = strSourceIP, .log = strReceivedData}
                                                                        Dim strDataToSend As String = strProxiedString & Newtonsoft.Json.JsonConvert.SerializeObject(ProxiedSysLogData)
@@ -1789,15 +1791,11 @@ Public Class Form1
                 Invoke(Sub()
                            Logs.SuspendLayout()
                            Logs.Rows.Clear()
+                           Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None
 
                            If listOfLogEntries.Count > 2000 Then
-                               Dim intBatchSize As Integer = 250
-
                                Threading.Tasks.Task.Run(Sub()
-                                                            For index As Integer = 0 To listOfLogEntries.Count - 1 Step intBatchSize
-                                                                Dim batch As MyDataGridViewRow() = listOfLogEntries.Skip(index).Take(intBatchSize).ToArray()
-                                                                Invoke(Sub() Logs.Rows.AddRange(batch)) ' Invoke needed for UI updates
-                                                            Next
+                                                            AddItemsToDataGridViewInSteps(listOfLogEntries, Logs, 250)
 
                                                             Invoke(Sub()
                                                                        SelectLatestLogEntry()
@@ -1805,6 +1803,7 @@ Public Class Form1
                                                                        Logs.SelectedRows(0).Selected = False
                                                                        UpdateLogCount()
                                                                        Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                                                                       ColLog.AutoSizeMode = If(My.Settings.colLogAutoFill, DataGridViewAutoSizeColumnMode.Fill, DataGridViewAutoSizeColumnMode.NotSet)
                                                                        Logs.ResumeLayout()
                                                                    End Sub)
                                                         End Sub)
@@ -1816,7 +1815,9 @@ Public Class Form1
 
                                Logs.SelectedRows(0).Selected = False
                                UpdateLogCount()
+
                                Logs.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders
+                               ColLog.AutoSizeMode = If(My.Settings.colLogAutoFill, DataGridViewAutoSizeColumnMode.Fill, DataGridViewAutoSizeColumnMode.NotSet)
                            End If
                        End Sub)
             Catch ex As Newtonsoft.Json.JsonSerializationException
@@ -2000,6 +2001,11 @@ Public Class Form1
     End Function
 
     Public Sub UpdateLogCount()
+        If InvokeRequired Then
+            Invoke(Sub() UpdateLogCount())
+            Return
+        End If
+
         BtnClearLog.Enabled = Logs.Rows.Count <> 0
         NumberOfLogs.Text = $"Number of Log Entries: {Logs.Rows.Count:N0}"
     End Sub
@@ -2078,8 +2084,6 @@ Public Class Form1
             NotificationLengthShort.Checked = False
             NotificationLengthLong.Checked = True
         End If
-
-        ColLog.AutoSizeMode = If(My.Settings.colLogAutoFill, DataGridViewAutoSizeColumnMode.Fill, DataGridViewAutoSizeColumnMode.NotSet)
 
         ShowLogAsAlertedEvenIfLimitedByTime.Checked = My.Settings.ShowAsAlertedEvenIfLimitedByTime
         OnlySaveAlertedLogs.Checked = My.Settings.OnlySaveAlertedLogs

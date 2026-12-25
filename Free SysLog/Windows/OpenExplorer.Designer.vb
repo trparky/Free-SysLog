@@ -22,95 +22,100 @@ Partial Class OpenExplorer
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.ChkAskEveryTime = New System.Windows.Forms.CheckBox()
-        Me.BtnYes = New System.Windows.Forms.Button()
-        Me.BtnNo = New System.Windows.Forms.Button()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.Panel1.SuspendLayout()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.SuspendLayout()
-        '
-        'ChkAskEveryTime
-        '
-        Me.ChkAskEveryTime.AutoSize = True
-        Me.ChkAskEveryTime.Location = New System.Drawing.Point(12, 81)
-        Me.ChkAskEveryTime.Name = "ChkAskEveryTime"
-        Me.ChkAskEveryTime.Size = New System.Drawing.Size(106, 17)
-        Me.ChkAskEveryTime.TabIndex = 2
-        Me.ChkAskEveryTime.Text = "Ask Every Time?"
-        Me.ChkAskEveryTime.UseVisualStyleBackColor = True
-        '
-        'BtnYes
-        '
-        Me.BtnYes.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnYes.Location = New System.Drawing.Point(231, 75)
-        Me.BtnYes.Name = "BtnYes"
-        Me.BtnYes.Size = New System.Drawing.Size(75, 23)
-        Me.BtnYes.TabIndex = 0
-        Me.BtnYes.Text = "&Yes"
-        Me.BtnYes.UseVisualStyleBackColor = True
-        '
-        'BtnNo
-        '
-        Me.BtnNo.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnNo.Location = New System.Drawing.Point(312, 75)
-        Me.BtnNo.Name = "BtnNo"
-        Me.BtnNo.Size = New System.Drawing.Size(75, 23)
-        Me.BtnNo.TabIndex = 1
-        Me.BtnNo.Text = "&No"
-        Me.BtnNo.UseVisualStyleBackColor = True
-        '
-        'Panel1
-        '
-        Me.Panel1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Panel1.BackColor = System.Drawing.Color.White
-        Me.Panel1.Controls.Add(Me.Label1)
-        Me.Panel1.Controls.Add(Me.PictureBox1)
-        Me.Panel1.Location = New System.Drawing.Point(0, 0)
-        Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(400, 69)
-        Me.Panel1.TabIndex = 7
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(50, 14)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(316, 39)
-        Me.Label1.TabIndex = 3
-        Me.Label1.Text = "Data exported successfully to ""{0}""." & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Do you want to open Windows Explorer to t" &
-    "he location of the file?"
-        '
-        'PictureBox1
-        '
-        Me.PictureBox1.Location = New System.Drawing.Point(12, 14)
-        Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(32, 32)
-        Me.PictureBox1.TabIndex = 2
-        Me.PictureBox1.TabStop = False
-        '
-        'OpenExplorer
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(399, 105)
-        Me.Controls.Add(Me.ChkAskEveryTime)
-        Me.Controls.Add(Me.BtnYes)
-        Me.Controls.Add(Me.BtnNo)
-        Me.Controls.Add(Me.Panel1)
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
-        Me.MaximizeBox = False
-        Me.MinimizeBox = False
-        Me.Name = "OpenExplorer"
-        Me.Text = "Open Windows Explorer?"
-        Me.Panel1.ResumeLayout(False)
-        Me.Panel1.PerformLayout()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        ChkAskEveryTime = New CheckBox()
+        BtnYes = New Button()
+        BtnNo = New Button()
+        Panel1 = New Panel()
+        Label1 = New Label()
+        PictureBox1 = New PictureBox()
+        Panel1.SuspendLayout()
+        CType(PictureBox1, ComponentModel.ISupportInitialize).BeginInit()
+        SuspendLayout()
+        ' 
+        ' ChkAskEveryTime
+        ' 
+        ChkAskEveryTime.AutoSize = True
+        ChkAskEveryTime.Location = New Point(14, 93)
+        ChkAskEveryTime.Margin = New Padding(4, 3, 4, 3)
+        ChkAskEveryTime.Name = "ChkAskEveryTime"
+        ChkAskEveryTime.Size = New Size(111, 19)
+        ChkAskEveryTime.TabIndex = 2
+        ChkAskEveryTime.Text = "Ask Every Time?"
+        ChkAskEveryTime.UseVisualStyleBackColor = True
+        ' 
+        ' BtnYes
+        ' 
+        BtnYes.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        BtnYes.Location = New Point(270, 87)
+        BtnYes.Margin = New Padding(4, 3, 4, 3)
+        BtnYes.Name = "BtnYes"
+        BtnYes.Size = New Size(88, 27)
+        BtnYes.TabIndex = 0
+        BtnYes.Text = "&Yes"
+        BtnYes.UseVisualStyleBackColor = True
+        ' 
+        ' BtnNo
+        ' 
+        BtnNo.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        BtnNo.Location = New Point(364, 87)
+        BtnNo.Margin = New Padding(4, 3, 4, 3)
+        BtnNo.Name = "BtnNo"
+        BtnNo.Size = New Size(88, 27)
+        BtnNo.TabIndex = 1
+        BtnNo.Text = "&No"
+        BtnNo.UseVisualStyleBackColor = True
+        ' 
+        ' Panel1
+        ' 
+        Panel1.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
+        Panel1.BackColor = Color.White
+        Panel1.Controls.Add(Label1)
+        Panel1.Controls.Add(PictureBox1)
+        Panel1.Location = New Point(0, 0)
+        Panel1.Margin = New Padding(4, 3, 4, 3)
+        Panel1.Name = "Panel1"
+        Panel1.Size = New Size(467, 80)
+        Panel1.TabIndex = 7
+        ' 
+        ' Label1
+        ' 
+        Label1.AutoSize = True
+        Label1.Location = New Point(58, 16)
+        Label1.Margin = New Padding(4, 0, 4, 0)
+        Label1.Name = "Label1"
+        Label1.Size = New Size(353, 45)
+        Label1.TabIndex = 3
+        Label1.Text = "Data exported successfully to ""{0}""." & vbCrLf & vbCrLf & "Do you want to open Windows Explorer to the location of the file?"
+        ' 
+        ' PictureBox1
+        ' 
+        PictureBox1.Location = New Point(14, 16)
+        PictureBox1.Margin = New Padding(4, 3, 4, 3)
+        PictureBox1.Name = "PictureBox1"
+        PictureBox1.Size = New Size(37, 37)
+        PictureBox1.TabIndex = 2
+        PictureBox1.TabStop = False
+        ' 
+        ' OpenExplorer
+        ' 
+        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(465, 121)
+        Controls.Add(ChkAskEveryTime)
+        Controls.Add(BtnYes)
+        Controls.Add(BtnNo)
+        Controls.Add(Panel1)
+        FormBorderStyle = FormBorderStyle.FixedDialog
+        Margin = New Padding(4, 3, 4, 3)
+        MaximizeBox = False
+        MinimizeBox = False
+        Name = "OpenExplorer"
+        Text = "Open Windows Explorer?"
+        Panel1.ResumeLayout(False)
+        Panel1.PerformLayout()
+        CType(PictureBox1, ComponentModel.ISupportInitialize).EndInit()
+        ResumeLayout(False)
+        PerformLayout()
 
     End Sub
 

@@ -81,7 +81,6 @@ Public Class ViewLogBackups
         Dim intFileCount, intHiddenFileCount As Integer
         Dim longTotalLogCount, longUsedDiskSpace, longUsedDiskSpaceIncludingHidden As Long
         Dim intNumberOfCompressedFiles As Integer = 0
-        Dim dateMinimumLockObject As New Object
         Dim stopwatch As Stopwatch = Stopwatch.StartNew
 
         dateMinimumFromLoadingFiles = Date.MinValue
@@ -104,11 +103,9 @@ Public Class ViewLogBackups
                                                                                Exit Sub
                                                                            End If
 
-                                                                           SyncLock dateMinimumLockObject
-                                                                               If dateMinimumFromLoadingFiles = Date.MinValue OrElse file.LastWriteTime < dateMinimumFromLoadingFiles Then
-                                                                                   dateMinimumFromLoadingFiles = file.LastWriteTime
-                                                                               End If
-                                                                           End SyncLock
+                                                                           If dateMinimumFromLoadingFiles = Date.MinValue OrElse file.LastWriteTime < dateMinimumFromLoadingFiles Then
+                                                                               dateMinimumFromLoadingFiles = file.LastWriteTime
+                                                                           End If
 
                                                                            Interlocked.Add(longUsedDiskSpace, file.Length)
 
@@ -371,7 +368,7 @@ Public Class ViewLogBackups
         Dim strSearchTerms As String = TxtSearchTerms.Text
         Dim boolShowSearchResults As Boolean = True
         Dim boolDoesLogMatchLimitedSearch As Boolean = True
-        Dim listOfSearchResults As New HashSet(Of MyDataGridViewRow)()
+        Dim listOfSearchResults As New ConcurrentHashSet(Of MyDataGridViewRow)()
         Dim listOfSearchResults2 As New List(Of MyDataGridViewRow)
         Dim searchResultsWindow As New IgnoredLogsAndSearchResults(Me, IgnoreOrSearchWindowDisplayMode.search) With {.MainProgramForm = MyParentForm, .Icon = Icon, .Text = "Search Results"}
         searchResultsWindow.ChkColLogsAutoFill.Checked = My.Settings.colLogAutoFill
@@ -390,7 +387,7 @@ Public Class ViewLogBackups
         AddHandler worker.DoWork, Sub()
                                       Try
                                           Dim regExOptions As RegexOptions = If(boolIsCaseInsensitiveSearch, RegexOptions.Compiled + RegexOptions.IgnoreCase, RegexOptions.Compiled)
-                                          Dim regexCompiledObject As Regex = New Regex(strSearchTerms, regExOptions)
+                                          Dim regexCompiledObject As New Regex(strSearchTerms, regExOptions)
 
                                           Dim filesInDirectory As FileInfo()
 
@@ -427,7 +424,7 @@ Public Class ViewLogBackups
                                                                                                                  End Using
                                                                                                              End If
 
-                                                                                                             If dataFromFile.Any() Then
+                                                                                                             If dataFromFile.Count() <> 0 Then
                                                                                                                  For Each item As SavedData In dataFromFile
                                                                                                                      If strLimitBy.Equals("Log Type", StringComparison.OrdinalIgnoreCase) Then
                                                                                                                          boolDoesLogMatchLimitedSearch = String.Equals(item.logType, strLimiter, StringComparison.OrdinalIgnoreCase)
@@ -859,7 +856,7 @@ Public Class ViewLogBackups
                                                                                                              End Using
                                                                                                          End If
 
-                                                                                                         If dataFromFile.Any() Then
+                                                                                                         If dataFromFile.Count() <> 0 Then
                                                                                                              For Each item As SavedData In dataFromFile
                                                                                                                  If strLimitBy.Equals("Log Type", StringComparison.OrdinalIgnoreCase) Then
                                                                                                                      boolDidWeHaveAMatch = String.Equals(item.logType, strLimiter, StringComparison.OrdinalIgnoreCase)

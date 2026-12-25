@@ -22,219 +22,229 @@ Partial Class Hostnames
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.ListHostnames = New System.Windows.Forms.ListView()
-        Me.colIP = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.colHostname = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.ipAddressLabel = New System.Windows.Forms.Label()
-        Me.BtnDelete = New System.Windows.Forms.Button()
-        Me.txtIP = New System.Windows.Forms.TextBox()
-        Me.txtHostname = New System.Windows.Forms.TextBox()
-        Me.hostnameLabel = New System.Windows.Forms.Label()
-        Me.BtnAddSave = New System.Windows.Forms.Button()
-        Me.BtnEdit = New System.Windows.Forms.Button()
-        Me.lblAddEditHostNameLabel = New System.Windows.Forms.Label()
-        Me.BtnDown = New System.Windows.Forms.Button()
-        Me.BtnUp = New System.Windows.Forms.Button()
-        Me.BtnImport = New System.Windows.Forms.Button()
-        Me.BtnExport = New System.Windows.Forms.Button()
-        Me.SeparatingLine = New System.Windows.Forms.Label()
-        Me.BtnCancel = New System.Windows.Forms.Button()
-        Me.SuspendLayout()
-        '
-        'ListHostnames
-        '
-        Me.ListHostnames.AllowDrop = True
-        Me.ListHostnames.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
-            Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.ListHostnames.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.colIP, Me.colHostname})
-        Me.ListHostnames.FullRowSelect = True
-        Me.ListHostnames.HideSelection = False
-        Me.ListHostnames.Location = New System.Drawing.Point(12, 12)
-        Me.ListHostnames.Name = "ListHostnames"
-        Me.ListHostnames.Size = New System.Drawing.Size(566, 191)
-        Me.ListHostnames.TabIndex = 0
-        Me.ListHostnames.UseCompatibleStateImageBehavior = False
-        Me.ListHostnames.View = System.Windows.Forms.View.Details
-        '
-        'colIP
-        '
-        Me.colIP.Text = "IP Address"
-        Me.colIP.Width = 180
-        '
-        'colHostname
-        '
-        Me.colHostname.Text = "Hostname"
-        Me.colHostname.Width = 360
-        '
-        'ipAddressLabel
-        '
-        Me.ipAddressLabel.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.ipAddressLabel.AutoSize = True
-        Me.ipAddressLabel.Location = New System.Drawing.Point(12, 275)
-        Me.ipAddressLabel.Name = "ipAddressLabel"
-        Me.ipAddressLabel.Size = New System.Drawing.Size(58, 13)
-        Me.ipAddressLabel.TabIndex = 1
-        Me.ipAddressLabel.Text = "IP Address"
-        '
-        'BtnDelete
-        '
-        Me.BtnDelete.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnDelete.Enabled = False
-        Me.BtnDelete.Location = New System.Drawing.Point(12, 209)
-        Me.BtnDelete.Name = "BtnDelete"
-        Me.BtnDelete.Size = New System.Drawing.Size(75, 23)
-        Me.BtnDelete.TabIndex = 2
-        Me.BtnDelete.Text = "Delete"
-        Me.BtnDelete.UseVisualStyleBackColor = True
-        '
-        'txtIP
-        '
-        Me.txtIP.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtIP.Location = New System.Drawing.Point(76, 272)
-        Me.txtIP.Name = "txtIP"
-        Me.txtIP.Size = New System.Drawing.Size(526, 20)
-        Me.txtIP.TabIndex = 3
-        '
-        'txtHostname
-        '
-        Me.txtHostname.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.txtHostname.Location = New System.Drawing.Point(76, 298)
-        Me.txtHostname.Name = "txtHostname"
-        Me.txtHostname.Size = New System.Drawing.Size(526, 20)
-        Me.txtHostname.TabIndex = 4
-        '
-        'hostnameLabel
-        '
-        Me.hostnameLabel.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.hostnameLabel.AutoSize = True
-        Me.hostnameLabel.Location = New System.Drawing.Point(12, 301)
-        Me.hostnameLabel.Name = "hostnameLabel"
-        Me.hostnameLabel.Size = New System.Drawing.Size(55, 13)
-        Me.hostnameLabel.TabIndex = 5
-        Me.hostnameLabel.Text = "Hostname"
-        '
-        'BtnAddSave
-        '
-        Me.BtnAddSave.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnAddSave.Location = New System.Drawing.Point(15, 326)
-        Me.BtnAddSave.Name = "BtnAddSave"
-        Me.BtnAddSave.Size = New System.Drawing.Size(75, 23)
-        Me.BtnAddSave.TabIndex = 6
-        Me.BtnAddSave.Text = "Add"
-        Me.BtnAddSave.UseVisualStyleBackColor = True
-        '
-        'BtnEdit
-        '
-        Me.BtnEdit.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.BtnEdit.Enabled = False
-        Me.BtnEdit.Location = New System.Drawing.Point(93, 209)
-        Me.BtnEdit.Name = "BtnEdit"
-        Me.BtnEdit.Size = New System.Drawing.Size(75, 23)
-        Me.BtnEdit.TabIndex = 7
-        Me.BtnEdit.Text = "Edit"
-        Me.BtnEdit.UseVisualStyleBackColor = True
-        '
-        'lblAddEditHostNameLabel
-        '
-        Me.lblAddEditHostNameLabel.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.lblAddEditHostNameLabel.AutoSize = True
-        Me.lblAddEditHostNameLabel.Location = New System.Drawing.Point(12, 251)
-        Me.lblAddEditHostNameLabel.Name = "lblAddEditHostNameLabel"
-        Me.lblAddEditHostNameLabel.Size = New System.Drawing.Size(140, 13)
-        Me.lblAddEditHostNameLabel.TabIndex = 8
-        Me.lblAddEditHostNameLabel.Text = "Add New Custom Hostname"
-        '
-        'BtnDown
-        '
-        Me.BtnDown.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnDown.Location = New System.Drawing.Point(584, 180)
-        Me.BtnDown.Name = "BtnDown"
-        Me.BtnDown.Size = New System.Drawing.Size(24, 23)
-        Me.BtnDown.TabIndex = 21
-        Me.BtnDown.Text = "▼"
-        Me.BtnDown.UseVisualStyleBackColor = True
-        '
-        'BtnUp
-        '
-        Me.BtnUp.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnUp.Location = New System.Drawing.Point(584, 12)
-        Me.BtnUp.Name = "BtnUp"
-        Me.BtnUp.Size = New System.Drawing.Size(24, 23)
-        Me.BtnUp.TabIndex = 20
-        Me.BtnUp.Text = "▲"
-        Me.BtnUp.UseVisualStyleBackColor = True
-        '
-        'BtnImport
-        '
-        Me.BtnImport.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnImport.Location = New System.Drawing.Point(533, 209)
-        Me.BtnImport.Name = "BtnImport"
-        Me.BtnImport.Size = New System.Drawing.Size(75, 23)
-        Me.BtnImport.TabIndex = 22
-        Me.BtnImport.Text = "Import"
-        Me.BtnImport.UseVisualStyleBackColor = True
-        '
-        'BtnExport
-        '
-        Me.BtnExport.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.BtnExport.Location = New System.Drawing.Point(452, 209)
-        Me.BtnExport.Name = "BtnExport"
-        Me.BtnExport.Size = New System.Drawing.Size(75, 23)
-        Me.BtnExport.TabIndex = 23
-        Me.BtnExport.Text = "Export"
-        Me.BtnExport.UseVisualStyleBackColor = True
-        '
-        'SeparatingLine
-        '
-        Me.SeparatingLine.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.SeparatingLine.BackColor = System.Drawing.Color.Black
-        Me.SeparatingLine.Location = New System.Drawing.Point(-1, 240)
-        Me.SeparatingLine.Name = "SeparatingLine"
-        Me.SeparatingLine.Size = New System.Drawing.Size(618, 1)
-        Me.SeparatingLine.TabIndex = 24
-        '
-        'BtnCancel
-        '
-        Me.BtnCancel.Location = New System.Drawing.Point(96, 326)
-        Me.BtnCancel.Name = "BtnCancel"
-        Me.BtnCancel.Size = New System.Drawing.Size(75, 23)
-        Me.BtnCancel.TabIndex = 25
-        Me.BtnCancel.Text = "Cancel"
-        Me.BtnCancel.UseVisualStyleBackColor = True
-        Me.BtnCancel.Visible = False
-        '
-        'Hostnames
-        '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(614, 356)
-        Me.Controls.Add(Me.BtnCancel)
-        Me.Controls.Add(Me.SeparatingLine)
-        Me.Controls.Add(Me.BtnExport)
-        Me.Controls.Add(Me.BtnImport)
-        Me.Controls.Add(Me.BtnDown)
-        Me.Controls.Add(Me.BtnUp)
-        Me.Controls.Add(Me.lblAddEditHostNameLabel)
-        Me.Controls.Add(Me.BtnEdit)
-        Me.Controls.Add(Me.BtnAddSave)
-        Me.Controls.Add(Me.hostnameLabel)
-        Me.Controls.Add(Me.txtHostname)
-        Me.Controls.Add(Me.txtIP)
-        Me.Controls.Add(Me.BtnDelete)
-        Me.Controls.Add(Me.ipAddressLabel)
-        Me.Controls.Add(Me.ListHostnames)
-        Me.KeyPreview = True
-        Me.MaximizeBox = False
-        Me.MinimizeBox = False
-        Me.MinimumSize = New System.Drawing.Size(630, 395)
-        Me.Name = "Hostnames"
-        Me.Text = "Configure Custom Hostnames"
-        Me.ResumeLayout(False)
-        Me.PerformLayout()
+        ListHostnames = New ListView()
+        colIP = New ColumnHeader()
+        colHostname = New ColumnHeader()
+        ipAddressLabel = New Label()
+        BtnDelete = New Button()
+        txtIP = New TextBox()
+        txtHostname = New TextBox()
+        hostnameLabel = New Label()
+        BtnAddSave = New Button()
+        BtnEdit = New Button()
+        lblAddEditHostNameLabel = New Label()
+        BtnDown = New Button()
+        BtnUp = New Button()
+        BtnImport = New Button()
+        BtnExport = New Button()
+        SeparatingLine = New Label()
+        BtnCancel = New Button()
+        SuspendLayout()
+        ' 
+        ' ListHostnames
+        ' 
+        ListHostnames.AllowDrop = True
+        ListHostnames.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        ListHostnames.Columns.AddRange(New ColumnHeader() {colIP, colHostname})
+        ListHostnames.FullRowSelect = True
+        ListHostnames.Location = New Point(14, 14)
+        ListHostnames.Margin = New Padding(4, 3, 4, 3)
+        ListHostnames.Name = "ListHostnames"
+        ListHostnames.Size = New Size(660, 220)
+        ListHostnames.TabIndex = 0
+        ListHostnames.UseCompatibleStateImageBehavior = False
+        ListHostnames.View = View.Details
+        ' 
+        ' colIP
+        ' 
+        colIP.Text = "IP Address"
+        colIP.Width = 180
+        ' 
+        ' colHostname
+        ' 
+        colHostname.Text = "Hostname"
+        colHostname.Width = 360
+        ' 
+        ' ipAddressLabel
+        ' 
+        ipAddressLabel.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        ipAddressLabel.AutoSize = True
+        ipAddressLabel.Location = New Point(14, 317)
+        ipAddressLabel.Margin = New Padding(4, 0, 4, 0)
+        ipAddressLabel.Name = "ipAddressLabel"
+        ipAddressLabel.Size = New Size(62, 15)
+        ipAddressLabel.TabIndex = 1
+        ipAddressLabel.Text = "IP Address"
+        ' 
+        ' BtnDelete
+        ' 
+        BtnDelete.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnDelete.Enabled = False
+        BtnDelete.Location = New Point(14, 241)
+        BtnDelete.Margin = New Padding(4, 3, 4, 3)
+        BtnDelete.Name = "BtnDelete"
+        BtnDelete.Size = New Size(88, 27)
+        BtnDelete.TabIndex = 2
+        BtnDelete.Text = "Delete"
+        BtnDelete.UseVisualStyleBackColor = True
+        ' 
+        ' txtIP
+        ' 
+        txtIP.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        txtIP.Location = New Point(89, 314)
+        txtIP.Margin = New Padding(4, 3, 4, 3)
+        txtIP.Name = "txtIP"
+        txtIP.Size = New Size(613, 23)
+        txtIP.TabIndex = 3
+        ' 
+        ' txtHostname
+        ' 
+        txtHostname.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        txtHostname.Location = New Point(89, 344)
+        txtHostname.Margin = New Padding(4, 3, 4, 3)
+        txtHostname.Name = "txtHostname"
+        txtHostname.Size = New Size(613, 23)
+        txtHostname.TabIndex = 4
+        ' 
+        ' hostnameLabel
+        ' 
+        hostnameLabel.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        hostnameLabel.AutoSize = True
+        hostnameLabel.Location = New Point(14, 347)
+        hostnameLabel.Margin = New Padding(4, 0, 4, 0)
+        hostnameLabel.Name = "hostnameLabel"
+        hostnameLabel.Size = New Size(62, 15)
+        hostnameLabel.TabIndex = 5
+        hostnameLabel.Text = "Hostname"
+        ' 
+        ' BtnAddSave
+        ' 
+        BtnAddSave.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnAddSave.Location = New Point(18, 376)
+        BtnAddSave.Margin = New Padding(4, 3, 4, 3)
+        BtnAddSave.Name = "BtnAddSave"
+        BtnAddSave.Size = New Size(88, 27)
+        BtnAddSave.TabIndex = 6
+        BtnAddSave.Text = "Add"
+        BtnAddSave.UseVisualStyleBackColor = True
+        ' 
+        ' BtnEdit
+        ' 
+        BtnEdit.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnEdit.Enabled = False
+        BtnEdit.Location = New Point(108, 241)
+        BtnEdit.Margin = New Padding(4, 3, 4, 3)
+        BtnEdit.Name = "BtnEdit"
+        BtnEdit.Size = New Size(88, 27)
+        BtnEdit.TabIndex = 7
+        BtnEdit.Text = "Edit"
+        BtnEdit.UseVisualStyleBackColor = True
+        ' 
+        ' lblAddEditHostNameLabel
+        ' 
+        lblAddEditHostNameLabel.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        lblAddEditHostNameLabel.AutoSize = True
+        lblAddEditHostNameLabel.Location = New Point(14, 290)
+        lblAddEditHostNameLabel.Margin = New Padding(4, 0, 4, 0)
+        lblAddEditHostNameLabel.Name = "lblAddEditHostNameLabel"
+        lblAddEditHostNameLabel.Size = New Size(159, 15)
+        lblAddEditHostNameLabel.TabIndex = 8
+        lblAddEditHostNameLabel.Text = "Add New Custom Hostname"
+        ' 
+        ' BtnDown
+        ' 
+        BtnDown.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnDown.Location = New Point(681, 208)
+        BtnDown.Margin = New Padding(4, 3, 4, 3)
+        BtnDown.Name = "BtnDown"
+        BtnDown.Size = New Size(28, 27)
+        BtnDown.TabIndex = 21
+        BtnDown.Text = "▼"
+        BtnDown.UseVisualStyleBackColor = True
+        ' 
+        ' BtnUp
+        ' 
+        BtnUp.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        BtnUp.Location = New Point(681, 14)
+        BtnUp.Margin = New Padding(4, 3, 4, 3)
+        BtnUp.Name = "BtnUp"
+        BtnUp.Size = New Size(28, 27)
+        BtnUp.TabIndex = 20
+        BtnUp.Text = "▲"
+        BtnUp.UseVisualStyleBackColor = True
+        ' 
+        ' BtnImport
+        ' 
+        BtnImport.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnImport.Location = New Point(622, 241)
+        BtnImport.Margin = New Padding(4, 3, 4, 3)
+        BtnImport.Name = "BtnImport"
+        BtnImport.Size = New Size(88, 27)
+        BtnImport.TabIndex = 22
+        BtnImport.Text = "Import"
+        BtnImport.UseVisualStyleBackColor = True
+        ' 
+        ' BtnExport
+        ' 
+        BtnExport.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
+        BtnExport.Location = New Point(527, 241)
+        BtnExport.Margin = New Padding(4, 3, 4, 3)
+        BtnExport.Name = "BtnExport"
+        BtnExport.Size = New Size(88, 27)
+        BtnExport.TabIndex = 23
+        BtnExport.Text = "Export"
+        BtnExport.UseVisualStyleBackColor = True
+        ' 
+        ' SeparatingLine
+        ' 
+        SeparatingLine.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        SeparatingLine.BackColor = Color.Black
+        SeparatingLine.Location = New Point(-1, 277)
+        SeparatingLine.Margin = New Padding(4, 0, 4, 0)
+        SeparatingLine.Name = "SeparatingLine"
+        SeparatingLine.Size = New Size(721, 1)
+        SeparatingLine.TabIndex = 24
+        ' 
+        ' BtnCancel
+        ' 
+        BtnCancel.Location = New Point(112, 376)
+        BtnCancel.Margin = New Padding(4, 3, 4, 3)
+        BtnCancel.Name = "BtnCancel"
+        BtnCancel.Size = New Size(88, 27)
+        BtnCancel.TabIndex = 25
+        BtnCancel.Text = "Cancel"
+        BtnCancel.UseVisualStyleBackColor = True
+        BtnCancel.Visible = False
+        ' 
+        ' Hostnames
+        ' 
+        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleMode = AutoScaleMode.Font
+        ClientSize = New Size(716, 411)
+        Controls.Add(BtnCancel)
+        Controls.Add(SeparatingLine)
+        Controls.Add(BtnExport)
+        Controls.Add(BtnImport)
+        Controls.Add(BtnDown)
+        Controls.Add(BtnUp)
+        Controls.Add(lblAddEditHostNameLabel)
+        Controls.Add(BtnEdit)
+        Controls.Add(BtnAddSave)
+        Controls.Add(hostnameLabel)
+        Controls.Add(txtHostname)
+        Controls.Add(txtIP)
+        Controls.Add(BtnDelete)
+        Controls.Add(ipAddressLabel)
+        Controls.Add(ListHostnames)
+        KeyPreview = True
+        Margin = New Padding(4, 3, 4, 3)
+        MaximizeBox = False
+        MinimizeBox = False
+        MinimumSize = New Size(732, 450)
+        Name = "Hostnames"
+        Text = "Configure Custom Hostnames"
+        ResumeLayout(False)
+        PerformLayout()
 
     End Sub
 

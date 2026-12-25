@@ -131,17 +131,19 @@ Public Class IgnoredWordsAndPhrases
                         Dim data As IgnoredStatsEntry = Nothing
                         Dim sinceLastEvent As TimeSpan
 
-                        If IgnoredStats.TryGetValue(strOldRuleText, data) Then IgnoredStats.TryAdd(TxtIgnored.Text, data)
-                        sinceLastEvent = Now - data.LastEvent
+                        If IgnoredStats.TryGetValue(strOldRuleText, data) Then
+                            IgnoredStats.TryAdd(TxtIgnored.Text, data)
+
+                            sinceLastEvent = Now - data.LastEvent
+                            .intHits = data.Hits
+                            .dateOfLastOccurrence = data.LastEvent
+                            .timeSpanOfLastOccurrence = sinceLastEvent
+                            .SubItems(colHits.Index).Text = .intHits.ToString("N0")
+                            .SubItems(colDateOfLastEvent.Index).Text = $"{data.LastEvent.ToLocalTime:D} {data.LastEvent.ToLocalTime:T}"
+                            .SubItems(colSinceLastEvent.Index).Text = TimespanToHMS(sinceLastEvent)
+                        End If
 
                         IgnoredStats.TryRemove(strOldRuleText, Nothing)
-
-                        .intHits = data.Hits
-                        .dateOfLastOccurrence = data.LastEvent
-                        .timeSpanOfLastOccurrence = sinceLastEvent
-                        .SubItems(colHits.Index).Text = .intHits.ToString("N0")
-                        .SubItems(colDateOfLastEvent.Index).Text = $"{data.LastEvent.ToLocalTime:D} {data.LastEvent.ToLocalTime:T}"
-                        .SubItems(colSinceLastEvent.Index).Text = TimespanToHMS(sinceLastEvent)
                     End If
 
                     If .BoolEnabled Then
