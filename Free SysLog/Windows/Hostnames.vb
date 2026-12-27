@@ -212,18 +212,11 @@ Public Class Hostnames
             SupportCode.WriteFileAtomically(saveFileDialog.FileName, Newtonsoft.Json.JsonConvert.SerializeObject(My.Settings.hostnames, Newtonsoft.Json.Formatting.Indented))
 
             If My.Settings.AskOpenExplorer Then
-                Using OpenExplorer As New OpenExplorer(saveFileDialog.FileName)
-                    OpenExplorer.StartPosition = FormStartPosition.CenterParent
-                    OpenExplorer.MyParentForm = Me
-
-                    Dim result As DialogResult = OpenExplorer.ShowDialog(Me)
-
-                    If result = DialogResult.No Then
-                        Exit Sub
-                    ElseIf result = DialogResult.Yes Then
-                        SupportCode.SelectFileInWindowsExplorer(saveFileDialog.FileName)
-                    End If
-                End Using
+                If SupportCode.ShowOpenWindowsExplorerDialog(saveFileDialog.FileName) = TaskDialogButton.No Then
+                    Exit Sub
+                Else
+                    SupportCode.SelectFileInWindowsExplorer(saveFileDialog.FileName)
+                End If
             Else
                 MsgBox("Data exported successfully.", MsgBoxStyle.Information, SupportCode.ParentForm.Text)
             End If

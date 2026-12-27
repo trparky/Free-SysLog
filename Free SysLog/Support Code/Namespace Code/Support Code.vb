@@ -137,11 +137,14 @@ Namespace SupportCode
             End If
         End Sub
 
-        Public WriteOnly Property AskOpenExplorer As Boolean
+        Public Property AskOpenExplorer As Boolean
             Set(value As Boolean)
                 My.Settings.AskOpenExplorer = value
                 If ParentForm IsNot Nothing Then ParentForm.AskToOpenExplorerWhenSavingData.Checked = value
             End Set
+            Get
+                Return My.Settings.AskOpenExplorer
+            End Get
         End Property
 
 #If DEBUG Then
@@ -171,6 +174,31 @@ Namespace SupportCode
         Public Function RemovePathFromExceptionString(strException As String) As String
             If String.IsNullOrWhiteSpace(strException) Then Return strException
             Return regexRemovePathFromExceptionString.Replace(strException, Function(m As Match) Path.GetFileName(m.Value))
+        End Function
+
+        Public Function ShowOpenWindowsExplorerDialog(strFileName As String) As TaskDialogButton
+            Dim page As New TaskDialogPage With {
+                .Caption = "Open Windows Explorer?",
+                .Heading = "Data exported successfully.",
+                .Text = $"""{strFileName}""{vbCrLf}{vbCrLf}Do you want to open Windows Explorer to the location of the file?",
+                .SizeToContent = True,
+                .Icon = New TaskDialogIcon(SystemIcons.Question),
+                .Buttons = New TaskDialogButtonCollection From {
+                    TaskDialogButton.Yes,
+                    TaskDialogButton.No
+                },
+                .DefaultButton = TaskDialogButton.No,
+                .Verification = New TaskDialogVerificationCheckBox With {
+                    .Text = "Ask Every Time?",
+                    .Checked = AskOpenExplorer
+                }
+            }
+
+            Dim result As TaskDialogButton = TaskDialog.ShowDialog(page)
+
+            AskOpenExplorer = page.Verification.Checked
+
+            Return result
         End Function
 
         Public Sub LogErrorFromTryReadGzipFile(TryReadGZipFileResult As GZipCheckResult, strFileName As String)

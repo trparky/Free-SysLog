@@ -60,18 +60,11 @@ Namespace DataHandling
                 End If
 
                 If My.Settings.AskOpenExplorer Then
-                    Using OpenExplorer As New OpenExplorer(saveFileDialog.FileName)
-                        OpenExplorer.StartPosition = FormStartPosition.CenterParent
-                        OpenExplorer.MyParentForm = ParentForm
-
-                        Dim result As DialogResult = OpenExplorer.ShowDialog(ParentForm)
-
-                        If result = DialogResult.No Then
-                            Exit Sub
-                        ElseIf result = DialogResult.Yes Then
-                            SelectFileInWindowsExplorer(saveFileDialog.FileName)
-                        End If
-                    End Using
+                    If ShowOpenWindowsExplorerDialog(saveFileDialog.FileName) = TaskDialogButton.No Then
+                        Exit Sub
+                    Else
+                        SelectFileInWindowsExplorer(saveFileDialog.FileName)
+                    End If
                 Else
                     MsgBox("Data exported successfully.", MsgBoxStyle.Information, ParentForm.Text)
                 End If
@@ -134,18 +127,11 @@ Namespace DataHandling
                 End If
 
                 If My.Settings.AskOpenExplorer Then
-                    Using OpenExplorer As New OpenExplorer(saveFileDialog.FileName)
-                        OpenExplorer.StartPosition = FormStartPosition.CenterParent
-                        OpenExplorer.MyParentForm = ParentForm
-
-                        Dim result As DialogResult = OpenExplorer.ShowDialog(ParentForm)
-
-                        If result = DialogResult.No Then
-                            Exit Sub
-                        ElseIf result = DialogResult.Yes Then
-                            SelectFileInWindowsExplorer(saveFileDialog.FileName)
-                        End If
-                    End Using
+                    If ShowOpenWindowsExplorerDialog(saveFileDialog.FileName) = TaskDialogButton.No Then
+                        Exit Sub
+                    Else
+                        SelectFileInWindowsExplorer(saveFileDialog.FileName)
+                    End If
                 Else
                     MsgBox("Data exported successfully.", MsgBoxStyle.Information, ParentForm.Text)
                 End If

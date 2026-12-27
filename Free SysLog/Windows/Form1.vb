@@ -770,18 +770,11 @@ Public Class Form1
                     SaveAppSettings.SaveApplicationSettingsToFile(SaveFileDialog.FileName)
 
                     If My.Settings.AskOpenExplorer Then
-                        Using OpenExplorer As New OpenExplorer(SaveFileDialog.FileName)
-                            OpenExplorer.StartPosition = FormStartPosition.CenterParent
-                            OpenExplorer.MyParentForm = SupportCode.ParentForm
-
-                            Dim result As DialogResult = OpenExplorer.ShowDialog(Me)
-
-                            If result = DialogResult.No Then
-                                Exit Sub
-                            ElseIf result = DialogResult.Yes Then
-                                SelectFileInWindowsExplorer(SaveFileDialog.FileName)
-                            End If
-                        End Using
+                        If ShowOpenWindowsExplorerDialog(SaveFileDialog.FileName) = TaskDialogButton.No Then
+                            Exit Sub
+                        Else
+                            SelectFileInWindowsExplorer(SaveFileDialog.FileName)
+                        End If
                     Else
                         MsgBox("Data exported successfully.", MsgBoxStyle.Information, Text)
                     End If

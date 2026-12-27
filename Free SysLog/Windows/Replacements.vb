@@ -337,18 +337,11 @@ Public Class Replacements
             WriteFileAtomically(saveFileDialog.FileName, Newtonsoft.Json.JsonConvert.SerializeObject(listOfReplacementsClass, Newtonsoft.Json.Formatting.Indented))
 
             If My.Settings.AskOpenExplorer Then
-                Using OpenExplorer As New OpenExplorer(saveFileDialog.FileName)
-                    OpenExplorer.StartPosition = FormStartPosition.CenterParent
-                    OpenExplorer.MyParentForm = Me
-
-                    Dim result As DialogResult = OpenExplorer.ShowDialog(Me)
-
-                    If result = DialogResult.No Then
-                        Exit Sub
-                    ElseIf result = DialogResult.Yes Then
-                        SelectFileInWindowsExplorer(saveFileDialog.FileName)
-                    End If
-                End Using
+                If ShowOpenWindowsExplorerDialog(saveFileDialog.FileName) = TaskDialogButton.No Then
+                    Exit Sub
+                Else
+                    SelectFileInWindowsExplorer(saveFileDialog.FileName)
+                End If
             Else
                 MsgBox("Data exported successfully.", MsgBoxStyle.Information, SupportCode.ParentForm.Text)
             End If
