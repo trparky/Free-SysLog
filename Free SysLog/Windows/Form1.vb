@@ -36,7 +36,32 @@ Public Class Form1
     Private AlertsInstance As Alerts
     Private ConfigureSysLogMirrorClientsInstance As ConfigureSysLogMirrorClients
     Private AlertsHistoryInstance As Alerts_History
+
+    Private Const strDontDelete As String = "Don't Delete"
+    Private Const strYesWithBackup As String = "Yes, With Backup"
+    Private Const strYesWithNoBackup As String = "Yes, With No Backup"
 #End Region
+
+    Private Function ConfirmDeletionOfLogs(strMessage As String) As TaskDialogButton
+        Dim dontDelete As New TaskDialogButton(strDontDelete)
+        Dim yesWithBackup As New TaskDialogButton(strYesWithBackup)
+        Dim yesWithNoBackup As New TaskDialogButton(strYesWithNoBackup)
+
+        Dim page As New TaskDialogPage With {
+            .Caption = "Confirm Deletion of Logs?",
+            .Heading = strMessage,
+            .Icon = New TaskDialogIcon(SystemIcons.Question),
+            .AllowCancel = True,
+            .DefaultButton = dontDelete,
+            .Buttons = New TaskDialogButtonCollection From {
+                dontDelete,
+                yesWithBackup,
+                yesWithNoBackup
+            }
+        }
+
+        Return TaskDialog.ShowDialog(Me, page)
+    End Function
 
     Private Sub ChkStartAtUserStartup_Click(sender As Object, e As EventArgs) Handles ChkEnableStartAtUserStartup.Click
         If ChkEnableStartAtUserStartup.Checked Then
@@ -297,20 +322,15 @@ Public Class Form1
             End If
 
             If ConfirmDelete.Checked Then
-                Dim choice As Confirm_Delete.UserChoice
+                Dim result As TaskDialogButton
 
-                Using Confirm_Delete As New Confirm_Delete(intNumberOfSelectedLogs) With {.Icon = Icon, .StartPosition = FormStartPosition.CenterParent}
-                    If intNumberOfCheckedLogs > 0 Then
-                        Confirm_Delete.lblMainLabel.Text = $"Are you sure you want to delete the {intNumberOfCheckedLogs} checked {If(intNumberOfCheckedLogs = 1, "log", "logs")}?"
-                    Else
-                        Confirm_Delete.lblMainLabel.Text = $"Are you sure you want to delete the {intNumberOfSelectedLogs} selected {If(intNumberOfSelectedLogs = 1, "log", "logs")}?"
-                    End If
+                If intNumberOfCheckedLogs > 0 Then
+                    result = ConfirmDeletionOfLogs($"Are you sure you want to delete the {intNumberOfCheckedLogs} checked {If(intNumberOfCheckedLogs = 1, "log", "logs")}?")
+                Else
+                    result = ConfirmDeletionOfLogs($"Are you sure you want to delete the {intNumberOfSelectedLogs} selected {If(intNumberOfSelectedLogs = 1, "log", "logs")}?")
+                End If
 
-                    Confirm_Delete.ShowDialog(Me)
-                    choice = Confirm_Delete.choice
-                End Using
-
-                If choice = Confirm_Delete.UserChoice.NoDelete Then
+                If result.Text = strDontDelete Then
                     If intNumberOfCheckedLogs > 0 Then
                         MsgBox($"{If(intNumberOfCheckedLogs = 1, "Log", "Logs")} not deleted.", MsgBoxStyle.Information, Text)
                     Else
@@ -318,7 +338,7 @@ Public Class Form1
                     End If
 
                     Exit Sub
-                ElseIf choice = Confirm_Delete.UserChoice.YesDeleteYesBackup Then
+                ElseIf result.Text = strYesWithBackup Then
                     MakeLogBackup()
                 End If
             End If
@@ -971,18 +991,12 @@ Public Class Form1
 
     Private Sub DeleteLogsToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles DeleteLogsToolStripMenuItem.Click
         Dim intNumberOfLogsDeleted As Integer = Logs.SelectedRows.Count
-        Dim choice As Confirm_Delete.UserChoice
+        Dim result As TaskDialogButton = ConfirmDeletionOfLogs($"Are you sure you want to delete the {intNumberOfLogsDeleted} selected {If(intNumberOfLogsDeleted = 1, "log", "logs")}?")
 
-        Using Confirm_Delete As New Confirm_Delete(intNumberOfLogsDeleted) With {.Icon = Icon, .StartPosition = FormStartPosition.CenterParent}
-            Confirm_Delete.lblMainLabel.Text = $"Are you sure you want To delete the {intNumberOfLogsDeleted} selected {If(intNumberOfLogsDeleted = 1, "log", "logs")}?"
-            Confirm_Delete.ShowDialog(Me)
-            choice = Confirm_Delete.choice
-        End Using
-
-        If choice = Confirm_Delete.UserChoice.NoDelete Then
-            MsgBox($"{If(intNumberOfLogsDeleted = 1, "Log", "Logs")} Not deleted.", MsgBoxStyle.Information, Text)
+        If result.Text = strDontDelete Then
+            MsgBox($"{If(intNumberOfLogsDeleted = 1, "Log", "Logs")} not deleted.", MsgBoxStyle.Information, Text)
             Exit Sub
-        ElseIf choice = Confirm_Delete.UserChoice.YesDeleteYesBackup Then
+        ElseIf result.Text = strYesWithBackup Then
             MakeLogBackup()
         End If
 
