@@ -10,6 +10,7 @@ Imports Free_SysLog.SupportCode
 Imports CommunityToolkit.WinUI.Notifications
 Imports Free_SysLog.SyslogTcpServer.SyslogTcpServer
 Imports Free_SysLog.ThreadSafetyLists
+Imports Windows.UI.Popups
 
 Public Class Form1
 #Region "--== Variables ==--"
@@ -442,21 +443,38 @@ Public Class Form1
 
     Private Sub Form1_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
         If e.CloseReason = CloseReason.UserClosing AndAlso My.Settings.boolConfirmClose Then
-            Using CloseFreeSysLog As New CloseFreeSysLogDialog()
-                CloseFreeSysLog.StartPosition = FormStartPosition.CenterParent
-                CloseFreeSysLog.MyParentForm = Me
+            Dim yesButton As New TaskDialogButton("Yes")
+            Dim noButton As New TaskDialogButton("No")
+            Dim minimizeButton As New TaskDialogButton("Minimize")
 
-                Dim result As DialogResult = CloseFreeSysLog.ShowDialog(Me)
+            Dim page As New TaskDialogPage With {
+                .Caption = "Free SysLog",
+                .Heading = "Are you sure you want to close Free SysLog?",
+                .Icon = New TaskDialogIcon(SystemIcons.Question),
+                .Buttons = New TaskDialogButtonCollection From {
+                    yesButton,
+                    noButton,
+                    minimizeButton
+                },
+                .DefaultButton = noButton,
+                .Verification = New TaskDialogVerificationCheckBox With {
+                    .Text = "Confirm Close?",
+                    .Checked = My.Settings.boolConfirmClose
+                }
+            }
 
-                If result = DialogResult.No Then
-                    e.Cancel = True
-                    Exit Sub
-                ElseIf result = DialogResult.Cancel Then
-                    WindowState = FormWindowState.Minimized
-                    e.Cancel = True
-                    Exit Sub
-                End If
-            End Using
+            Dim result As TaskDialogButton = TaskDialog.ShowDialog(Me, page)
+
+            My.Settings.boolConfirmClose = page.Verification.Checked
+
+            If result Is noButton Then
+                e.Cancel = True
+                Exit Sub
+            ElseIf result Is minimizeButton Then
+                WindowState = FormWindowState.Minimized
+                e.Cancel = True
+                Exit Sub
+            End If
         End If
 
         If e.CloseReason = CloseReason.WindowsShutDown Then
