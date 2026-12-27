@@ -70,7 +70,7 @@ Namespace SupportCode
         Public hostnames As New ConcurrentDictionary(Of String, String)(StringComparer.OrdinalIgnoreCase)
         Public Const strMutexName As String = "Free SysLog Server"
         Public mutex As Threading.Mutex
-        Public strEXEPath As String = Process.GetCurrentProcess.MainModule.FileName
+        Public strEXEPath As String = Environment.ProcessPath
         Public boolDoWeOwnTheMutex As Boolean = False
         Public JSONDecoderSettingsForLogFiles As New Newtonsoft.Json.JsonSerializerSettings With {.MissingMemberHandling = Newtonsoft.Json.MissingMemberHandling.Ignore}
         Public JSONDecoderSettingsForSettingsFiles As New Newtonsoft.Json.JsonSerializerSettings With {.MissingMemberHandling = Newtonsoft.Json.MissingMemberHandling.Error}
