@@ -10,7 +10,7 @@ Imports Free_SysLog.SupportCode
 Imports CommunityToolkit.WinUI.Notifications
 Imports Free_SysLog.SyslogTcpServer.SyslogTcpServer
 Imports Free_SysLog.ThreadSafetyLists
-Imports Windows.UI.Popups
+Imports System.Media
 
 Public Class Form1
 #Region "--== Variables ==--"
@@ -60,6 +60,7 @@ Public Class Form1
             }
         }
 
+        SystemSounds.Exclamation.Play()
         Return TaskDialog.ShowDialog(Me, page)
     End Function
 
@@ -483,6 +484,7 @@ Public Class Form1
                 }
             }
 
+            SystemSounds.Exclamation.Play()
             Dim result As TaskDialogButton = TaskDialog.ShowDialog(Me, page)
 
             My.Settings.boolConfirmClose = page.Verification.Checked

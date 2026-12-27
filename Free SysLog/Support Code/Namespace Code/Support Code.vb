@@ -7,6 +7,7 @@ Imports System.Text.RegularExpressions
 Imports CommunityToolkit.WinUI.Notifications
 Imports System.Runtime.InteropServices
 Imports System.IO
+Imports System.Media
 
 Namespace SupportCode
     Public Enum IgnoreOrSearchWindowDisplayMode As Byte
@@ -194,6 +195,7 @@ Namespace SupportCode
                 }
             }
 
+            SystemSounds.Exclamation.Play()
             Dim result As TaskDialogButton = TaskDialog.ShowDialog(page)
 
             AskOpenExplorer = page.Verification.Checked
