@@ -116,7 +116,7 @@ Namespace SupportCode
         Public boolIsRunningUnderWine As Boolean = WineSupport.IsRunningUnderWine()
 
         Public Sub AddItemsToDataGridViewInSteps(itemsToAdd As List(Of MyDataGridViewRow), dgv As DataGridView, batchSize As Integer)
-            If batchSize <= 0 Then Throw New ArgumentOutOfRangeException(NameOf(batchSize))
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(batchSize)
 
             Dim count As Integer
             Dim batch As MyDataGridViewRow()
