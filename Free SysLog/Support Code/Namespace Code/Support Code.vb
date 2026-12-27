@@ -756,7 +756,7 @@ Namespace SupportCode
         Private Function GetLocalIPAddress() As IPAddress
             Dim networkInterfaces As NetworkInterface() = NetworkInterface.GetAllNetworkInterfaces()
 
-            If networkInterfaces IsNot Nothing AndAlso networkInterfaces.Count() <> 0 Then
+            If networkInterfaces IsNot Nothing AndAlso networkInterfaces.Length() <> 0 Then
                 For Each ni As NetworkInterface In networkInterfaces
                     If ni IsNot Nothing AndAlso ni.OperationalStatus = OperationalStatus.Up AndAlso ni.NetworkInterfaceType <> NetworkInterfaceType.Loopback AndAlso ni.NetworkInterfaceType <> NetworkInterfaceType.Tunnel Then
                         If ni.GetIPProperties().UnicastAddresses.Count() <> 0 Then
