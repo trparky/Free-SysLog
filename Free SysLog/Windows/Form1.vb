@@ -10,6 +10,7 @@ Imports Free_SysLog.SupportCode
 Imports CommunityToolkit.WinUI.Notifications
 Imports Free_SysLog.SyslogTcpServer.SyslogTcpServer
 Imports Free_SysLog.ThreadSafetyLists
+Imports System.Media
 
 Public Class Form1
 #Region "--== Variables ==--"
@@ -35,7 +36,33 @@ Public Class Form1
     Private AlertsInstance As Alerts
     Private ConfigureSysLogMirrorClientsInstance As ConfigureSysLogMirrorClients
     Private AlertsHistoryInstance As Alerts_History
+
+    Private Const strDontDelete As String = "Don't Delete"
+    Private Const strYesWithBackup As String = "Yes, With Backup"
+    Private Const strYesWithNoBackup As String = "Yes, With No Backup"
 #End Region
+
+    Private Function ConfirmDeletionOfLogs(strMessage As String) As TaskDialogButton
+        Dim dontDelete As New TaskDialogButton(strDontDelete)
+        Dim yesWithBackup As New TaskDialogButton(strYesWithBackup)
+        Dim yesWithNoBackup As New TaskDialogButton(strYesWithNoBackup)
+
+        Dim page As New TaskDialogPage With {
+            .Caption = "Confirm Deletion of Logs?",
+            .Heading = strMessage,
+            .Icon = New TaskDialogIcon(SystemIcons.Question),
+            .AllowCancel = True,
+            .DefaultButton = dontDelete,
+            .Buttons = New TaskDialogButtonCollection From {
+                dontDelete,
+                yesWithBackup,
+                yesWithNoBackup
+            }
+        }
+
+        SystemSounds.Exclamation.Play()
+        Return TaskDialog.ShowDialog(Me, page)
+    End Function
 
     Private Sub ChkStartAtUserStartup_Click(sender As Object, e As EventArgs) Handles ChkEnableStartAtUserStartup.Click
         If ChkEnableStartAtUserStartup.Checked Then
@@ -296,20 +323,15 @@ Public Class Form1
             End If
 
             If ConfirmDelete.Checked Then
-                Dim choice As Confirm_Delete.UserChoice
+                Dim result As TaskDialogButton
 
-                Using Confirm_Delete As New Confirm_Delete(intNumberOfSelectedLogs) With {.Icon = Icon, .StartPosition = FormStartPosition.CenterParent}
-                    If intNumberOfCheckedLogs > 0 Then
-                        Confirm_Delete.lblMainLabel.Text = $"Are you sure you want to delete the {intNumberOfCheckedLogs} checked {If(intNumberOfCheckedLogs = 1, "log", "logs")}?"
-                    Else
-                        Confirm_Delete.lblMainLabel.Text = $"Are you sure you want to delete the {intNumberOfSelectedLogs} selected {If(intNumberOfSelectedLogs = 1, "log", "logs")}?"
-                    End If
+                If intNumberOfCheckedLogs > 0 Then
+                    result = ConfirmDeletionOfLogs($"Are you sure you want to delete the {intNumberOfCheckedLogs} checked {If(intNumberOfCheckedLogs = 1, "log", "logs")}?")
+                Else
+                    result = ConfirmDeletionOfLogs($"Are you sure you want to delete the {intNumberOfSelectedLogs} selected {If(intNumberOfSelectedLogs = 1, "log", "logs")}?")
+                End If
 
-                    Confirm_Delete.ShowDialog(Me)
-                    choice = Confirm_Delete.choice
-                End Using
-
-                If choice = Confirm_Delete.UserChoice.NoDelete Then
+                If result.Text = strDontDelete Then
                     If intNumberOfCheckedLogs > 0 Then
                         MsgBox($"{If(intNumberOfCheckedLogs = 1, "Log", "Logs")} not deleted.", MsgBoxStyle.Information, Text)
                     Else
@@ -317,7 +339,7 @@ Public Class Form1
                     End If
 
                     Exit Sub
-                ElseIf choice = Confirm_Delete.UserChoice.YesDeleteYesBackup Then
+                ElseIf result.Text = strYesWithBackup Then
                     MakeLogBackup()
                 End If
             End If
@@ -442,21 +464,39 @@ Public Class Form1
 
     Private Sub Form1_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
         If e.CloseReason = CloseReason.UserClosing AndAlso My.Settings.boolConfirmClose Then
-            Using CloseFreeSysLog As New CloseFreeSysLogDialog()
-                CloseFreeSysLog.StartPosition = FormStartPosition.CenterParent
-                CloseFreeSysLog.MyParentForm = Me
+            Dim yesButton As New TaskDialogButton("Yes")
+            Dim noButton As New TaskDialogButton("No")
+            Dim minimizeButton As New TaskDialogButton("Minimize")
 
-                Dim result As DialogResult = CloseFreeSysLog.ShowDialog(Me)
+            Dim page As New TaskDialogPage With {
+                .Caption = "Free SysLog",
+                .Heading = "Are you sure you want to close Free SysLog?",
+                .Icon = New TaskDialogIcon(SystemIcons.Question),
+                .Buttons = New TaskDialogButtonCollection From {
+                    yesButton,
+                    noButton,
+                    minimizeButton
+                },
+                .DefaultButton = noButton,
+                .Verification = New TaskDialogVerificationCheckBox With {
+                    .Text = "Confirm Close?",
+                    .Checked = My.Settings.boolConfirmClose
+                }
+            }
 
-                If result = DialogResult.No Then
-                    e.Cancel = True
-                    Exit Sub
-                ElseIf result = DialogResult.Cancel Then
-                    WindowState = FormWindowState.Minimized
-                    e.Cancel = True
-                    Exit Sub
-                End If
-            End Using
+            SystemSounds.Exclamation.Play()
+            Dim result As TaskDialogButton = TaskDialog.ShowDialog(Me, page)
+
+            My.Settings.boolConfirmClose = page.Verification.Checked
+
+            If result Is noButton Then
+                e.Cancel = True
+                Exit Sub
+            ElseIf result Is minimizeButton Then
+                WindowState = FormWindowState.Minimized
+                e.Cancel = True
+                Exit Sub
+            End If
         End If
 
         If e.CloseReason = CloseReason.WindowsShutDown Then
@@ -752,18 +792,11 @@ Public Class Form1
                     SaveAppSettings.SaveApplicationSettingsToFile(SaveFileDialog.FileName)
 
                     If My.Settings.AskOpenExplorer Then
-                        Using OpenExplorer As New OpenExplorer(SaveFileDialog.FileName)
-                            OpenExplorer.StartPosition = FormStartPosition.CenterParent
-                            OpenExplorer.MyParentForm = SupportCode.ParentForm
-
-                            Dim result As DialogResult = OpenExplorer.ShowDialog(Me)
-
-                            If result = DialogResult.No Then
-                                Exit Sub
-                            ElseIf result = DialogResult.Yes Then
-                                SelectFileInWindowsExplorer(SaveFileDialog.FileName)
-                            End If
-                        End Using
+                        If ShowOpenWindowsExplorerDialog(SaveFileDialog.FileName) = TaskDialogButton.No Then
+                            Exit Sub
+                        Else
+                            SelectFileInWindowsExplorer(SaveFileDialog.FileName)
+                        End If
                     Else
                         MsgBox("Data exported successfully.", MsgBoxStyle.Information, Text)
                     End If
@@ -960,18 +993,12 @@ Public Class Form1
 
     Private Sub DeleteLogsToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles DeleteLogsToolStripMenuItem.Click
         Dim intNumberOfLogsDeleted As Integer = Logs.SelectedRows.Count
-        Dim choice As Confirm_Delete.UserChoice
+        Dim result As TaskDialogButton = ConfirmDeletionOfLogs($"Are you sure you want to delete the {intNumberOfLogsDeleted} selected {If(intNumberOfLogsDeleted = 1, "log", "logs")}?")
 
-        Using Confirm_Delete As New Confirm_Delete(intNumberOfLogsDeleted) With {.Icon = Icon, .StartPosition = FormStartPosition.CenterParent}
-            Confirm_Delete.lblMainLabel.Text = $"Are you sure you want To delete the {intNumberOfLogsDeleted} selected {If(intNumberOfLogsDeleted = 1, "log", "logs")}?"
-            Confirm_Delete.ShowDialog(Me)
-            choice = Confirm_Delete.choice
-        End Using
-
-        If choice = Confirm_Delete.UserChoice.NoDelete Then
-            MsgBox($"{If(intNumberOfLogsDeleted = 1, "Log", "Logs")} Not deleted.", MsgBoxStyle.Information, Text)
+        If result.Text = strDontDelete Then
+            MsgBox($"{If(intNumberOfLogsDeleted = 1, "Log", "Logs")} not deleted.", MsgBoxStyle.Information, Text)
             Exit Sub
-        ElseIf choice = Confirm_Delete.UserChoice.YesDeleteYesBackup Then
+        ElseIf result.Text = strYesWithBackup Then
             MakeLogBackup()
         End If
 

@@ -7,6 +7,7 @@ Imports System.Text.RegularExpressions
 Imports CommunityToolkit.WinUI.Notifications
 Imports System.Runtime.InteropServices
 Imports System.IO
+Imports System.Media
 
 Namespace SupportCode
     Public Enum IgnoreOrSearchWindowDisplayMode As Byte
@@ -70,7 +71,7 @@ Namespace SupportCode
         Public hostnames As New ConcurrentDictionary(Of String, String)(StringComparer.OrdinalIgnoreCase)
         Public Const strMutexName As String = "Free SysLog Server"
         Public mutex As Threading.Mutex
-        Public strEXEPath As String = Process.GetCurrentProcess.MainModule.FileName
+        Public strEXEPath As String = Environment.ProcessPath
         Public boolDoWeOwnTheMutex As Boolean = False
         Public JSONDecoderSettingsForLogFiles As New Newtonsoft.Json.JsonSerializerSettings With {.MissingMemberHandling = Newtonsoft.Json.MissingMemberHandling.Ignore}
         Public JSONDecoderSettingsForSettingsFiles As New Newtonsoft.Json.JsonSerializerSettings With {.MissingMemberHandling = Newtonsoft.Json.MissingMemberHandling.Error}
@@ -116,7 +117,7 @@ Namespace SupportCode
         Public boolIsRunningUnderWine As Boolean = WineSupport.IsRunningUnderWine()
 
         Public Sub AddItemsToDataGridViewInSteps(itemsToAdd As List(Of MyDataGridViewRow), dgv As DataGridView, batchSize As Integer)
-            If batchSize <= 0 Then Throw New ArgumentOutOfRangeException(NameOf(batchSize))
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(batchSize)
 
             Dim count As Integer
             Dim batch As MyDataGridViewRow()
@@ -137,11 +138,14 @@ Namespace SupportCode
             End If
         End Sub
 
-        Public WriteOnly Property AskOpenExplorer As Boolean
+        Public Property AskOpenExplorer As Boolean
             Set(value As Boolean)
                 My.Settings.AskOpenExplorer = value
                 If ParentForm IsNot Nothing Then ParentForm.AskToOpenExplorerWhenSavingData.Checked = value
             End Set
+            Get
+                Return My.Settings.AskOpenExplorer
+            End Get
         End Property
 
 #If DEBUG Then
@@ -171,6 +175,32 @@ Namespace SupportCode
         Public Function RemovePathFromExceptionString(strException As String) As String
             If String.IsNullOrWhiteSpace(strException) Then Return strException
             Return regexRemovePathFromExceptionString.Replace(strException, Function(m As Match) Path.GetFileName(m.Value))
+        End Function
+
+        Public Function ShowOpenWindowsExplorerDialog(strFileName As String) As TaskDialogButton
+            Dim page As New TaskDialogPage With {
+                .Caption = "Open Windows Explorer?",
+                .Heading = "Data exported successfully.",
+                .Text = $"""{strFileName}""{vbCrLf}{vbCrLf}Do you want to open Windows Explorer to the location of the file?",
+                .SizeToContent = True,
+                .Icon = New TaskDialogIcon(SystemIcons.Question),
+                .Buttons = New TaskDialogButtonCollection From {
+                    TaskDialogButton.Yes,
+                    TaskDialogButton.No
+                },
+                .DefaultButton = TaskDialogButton.No,
+                .Verification = New TaskDialogVerificationCheckBox With {
+                    .Text = "Ask Every Time?",
+                    .Checked = AskOpenExplorer
+                }
+            }
+
+            SystemSounds.Exclamation.Play()
+            Dim result As TaskDialogButton = TaskDialog.ShowDialog(page)
+
+            AskOpenExplorer = page.Verification.Checked
+
+            Return result
         End Function
 
         Public Sub LogErrorFromTryReadGzipFile(TryReadGZipFileResult As GZipCheckResult, strFileName As String)
@@ -728,7 +758,7 @@ Namespace SupportCode
         Private Function GetLocalIPAddress() As IPAddress
             Dim networkInterfaces As NetworkInterface() = NetworkInterface.GetAllNetworkInterfaces()
 
-            If networkInterfaces IsNot Nothing AndAlso networkInterfaces.Count() <> 0 Then
+            If networkInterfaces IsNot Nothing AndAlso networkInterfaces.Length() <> 0 Then
                 For Each ni As NetworkInterface In networkInterfaces
                     If ni IsNot Nothing AndAlso ni.OperationalStatus = OperationalStatus.Up AndAlso ni.NetworkInterfaceType <> NetworkInterfaceType.Loopback AndAlso ni.NetworkInterfaceType <> NetworkInterfaceType.Tunnel Then
                         If ni.GetIPProperties().UnicastAddresses.Count() <> 0 Then
@@ -784,7 +814,7 @@ Namespace SupportCode
                 Return ""
             Else
                 If input.Contains(strQuote) Then input = input.Replace(strQuote, strQuote & strQuote)
-                If input.Contains(",") OrElse input.Contains(" ") OrElse input.Contains(strQuote) Then input = $"{strQuote}{input}{strQuote}"
+                If input.Contains(","c) OrElse input.Contains(" "c) OrElse input.Contains(strQuote) Then input = $"{strQuote}{input}{strQuote}"
                 input = input.Replace(vbCrLf, "\n").Replace(vbCr, "\n").Replace(vbLf, "\n")
                 Return input
             End If
