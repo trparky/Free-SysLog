@@ -1,5 +1,6 @@
 ﻿Imports Microsoft.VisualBasic.ApplicationServices
 Imports Free_SysLog.SupportCode
+Imports System.Media
 
 Namespace My
     ' The following events are available for MyApplication:
@@ -150,5 +151,49 @@ Namespace My
 
             Return uniqueObjects
         End Function
+
+        Private Sub MyApplication_UnhandledException(sender As Object, e As UnhandledExceptionEventArgs) Handles Me.UnhandledException
+            Dim exceptionData As String = RemovePathFromExceptionString(e.Exception.ToString())
+
+            Dim copyToClipboard As New TaskDialogButton("Copy Exception Data to Windows Clipboard") With {.AllowCloseDialog = False}
+            Dim close As New TaskDialogButton("Close")
+
+            Dim page As New TaskDialogPage With {
+                .Caption = "Unhandled Exception",
+                .Heading = "An unhandled exception has occurred.",
+                .Text = "Additional technical information is available below.",
+                .Icon = TaskDialogIcon.Error,
+                .AllowCancel = True,
+                .DefaultButton = close,
+                .SizeToContent = True,
+                .Buttons = New TaskDialogButtonCollection From {
+                    copyToClipboard,
+                    close
+                },
+                .Verification = New TaskDialogVerificationCheckBox With {
+                    .Text = "Exit Free SysLog after closing this dialog",
+                    .Checked = True
+                },
+                .Expander = New TaskDialogExpander With {
+                    .Text = exceptionData,
+                    .CollapsedButtonText = "Show Exception Details",
+                    .ExpandedButtonText = "Hide Exception Details",
+                    .Expanded = False
+                }
+            }
+
+            AddHandler copyToClipboard.Click, Sub()
+                                                  Try
+                                                      Clipboard.SetText(exceptionData)
+                                                  Catch ex As Exception
+                                                      SystemSounds.Beep.Play()
+                                                  End Try
+                                              End Sub
+
+            SystemSounds.Exclamation.Play()
+            TaskDialog.ShowDialog(page)
+
+            e.ExitApplication = page.Verification.Checked
+        End Sub
     End Class
 End Namespace
