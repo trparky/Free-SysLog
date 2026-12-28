@@ -72,7 +72,7 @@ Namespace SyslogParser
         End Function
 
         Public Sub AddToLogList(strTimeStampFromServer As String, strLogText As String)
-            If strLogText.CaseInsensitiveContains(strNewLine) Then strLogText = strLogText.Replace(strNewLine, vbCrLf).Trim
+            If strLogText.Contains(strNewLine, StringComparison.OrdinalIgnoreCase) Then strLogText = strLogText.Replace(strNewLine, vbCrLf).Trim
 
             Dim currentDate As Date = Now.ToLocalTime
             Dim serverDate As Date
@@ -351,7 +351,7 @@ Namespace SyslogParser
                         strMessage = $"The log entry did not match a supported syslog format. Below is the raw entry:{vbCrLf}{strRawLogText}" ' Something went wrong, we couldn't parse the entry so we're going to just pass the raw log entry to the program.
                     End If
 
-                    If Not String.IsNullOrWhiteSpace(strMessage) AndAlso strMessage.CaseInsensitiveContains(strNewLine) Then strMessage = strMessage.Replace(strNewLine, vbCrLf).Trim
+                    If Not String.IsNullOrWhiteSpace(strMessage) AndAlso strMessage.Contains(strNewLine, StringComparison.OrdinalIgnoreCase) Then strMessage = strMessage.Replace(strNewLine, vbCrLf).Trim
 
                     If My.Settings.RemoveNumbersFromRemoteApp Then strAppName = NumberRemovingRegex.Replace(strAppName, "$1")
 
@@ -417,7 +417,7 @@ Namespace SyslogParser
                 If boolCaseSensitive Then
                     Return strInput.Contains(strPattern)
                 Else
-                    Return strInput.CaseInsensitiveContains(strPattern)
+                    Return strInput.Contains(strPattern, StringComparison.OrdinalIgnoreCase)
                 End If
             End If
         End Function
@@ -674,7 +674,7 @@ Namespace SyslogParser
                     regExObject = GetCachedRegex(ReplacementsRegexCache, strRegexPattern, item.BoolCaseSensitive)
                     strReplaceWith = item.StrReplaceWith
 
-                    If strReplaceWith.CaseInsensitiveContains("$replace") Then
+                    If strReplaceWith.Contains("$replace", StringComparison.OrdinalIgnoreCase) Then
                         strReplaceWith = item.StrReplaceWith.Replace("$replace", item.StrReplace, StringComparison.OrdinalIgnoreCase)
                     End If
 

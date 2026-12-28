@@ -234,7 +234,7 @@ Public Class Hostnames
                 Dim strDataFromFile As String = IO.File.ReadAllText(openFileDialog.FileName)
                 ListHostnames.Items.Clear()
 
-                If strDataFromFile.CaseInsensitiveContains("ip") And strDataFromFile.CaseInsensitiveContains("deviceName") Then
+                If strDataFromFile.Contains("ip", StringComparison.OrdinalIgnoreCase) And strDataFromFile.Contains("deviceName", StringComparison.OrdinalIgnoreCase) Then
                     stringCollection = Newtonsoft.Json.JsonConvert.DeserializeObject(Of Specialized.StringCollection)(strDataFromFile, SupportCode.JSONDecoderSettingsForLogFiles)
 
                     Dim customHostname As CustomHostname
