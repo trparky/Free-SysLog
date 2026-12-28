@@ -2,6 +2,7 @@
 Imports System.Text.RegularExpressions
 Imports Free_SysLog.SupportCode
 Imports Newtonsoft.Json.Linq
+Imports System.Media
 
 Namespace checkForUpdates
     Module checkForUpdatesModule
@@ -304,14 +305,45 @@ Namespace checkForUpdates
                             End If
 
                             If boolShowMessageBox Then
-                                windowObject.Invoke(Sub() MsgBox($"You already have the latest version, there is no need to update this program.{vbCrLf}{vbCrLf}Your current version is v{versionString}.", MsgBoxStyle.Information, strMessageBoxTitleText))
+                                Dim page As New TaskDialogPage With {
+                                    .Caption = "Program Update",
+                                    .Heading = "You're running the latest version!",
+                                    .Text = $"Your current version is v{versionString}.{vbCrLf}No update is necessary.",
+                                    .SizeToContent = True,
+                                    .Icon = TaskDialogIcon.Information,
+                                    .Buttons = New TaskDialogButtonCollection From {
+                                        TaskDialogButton.OK
+                                    }
+                                }
+
+                                SystemSounds.Asterisk.Play()
+                                TaskDialog.ShowDialog(page)
                             End If
                         ElseIf latestVersionFromGitHub.Revision > versionInfo.Revision Then
                             If boolDebugBuild Then
                                 MakeLogEntry($"New version detected... {remoteVersion} Build {strRemoteBuild}.")
                             End If
 
-                            If BackgroundThreadMessageBox($"An update to {strProgramName} (version {remoteVersion} Build {strRemoteBuild}) is available to be downloaded, do you want to download and update to this new version?", strMessageBoxTitleText) = MsgBoxResult.Yes Then
+                            Dim updateButton As New TaskDialogButton("&Update Now")
+                            Dim laterButton As New TaskDialogButton("&Remind Me Later")
+
+                            Dim page As New TaskDialogPage With {
+                                .Caption = "Program Update",
+                                .Heading = $"A new version of {strProgramName} is available!",
+                                .Text = $"Version {remoteVersion} Build {strRemoteBuild}{vbCrLf}{vbCrLf}Would you like to download and install this update?",
+                                .SizeToContent = True,
+                                .Icon = TaskDialogIcon.Information,
+                                .Buttons = New TaskDialogButtonCollection From {
+                                    updateButton,
+                                    laterButton
+                                },
+                                .DefaultButton = updateButton
+                            }
+
+                            SystemSounds.Exclamation.Play()
+                            Dim result As TaskDialogButton = TaskDialog.ShowDialog(page)
+
+                            If result.Text = updateButton.Text Then
                                 If boolDebugBuild Then
                                     MakeLogEntry("Beginning program update process.")
                                 End If
