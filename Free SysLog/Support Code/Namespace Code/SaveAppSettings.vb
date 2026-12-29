@@ -55,10 +55,10 @@ Namespace SaveAppSettings
                     If Not String.IsNullOrWhiteSpace(MatchResults.Groups("style").Value) Then
                         Dim strStyleValue As String = MatchResults.Groups("style").Value
 
-                        If strStyleValue.CaseInsensitiveContains("Bold") Then fontStyle = fontStyle Or FontStyle.Bold
-                        If strStyleValue.CaseInsensitiveContains("Italic") Then fontStyle = fontStyle Or FontStyle.Italic
-                        If strStyleValue.CaseInsensitiveContains("Underline") Then fontStyle = fontStyle Or FontStyle.Underline
-                        If strStyleValue.CaseInsensitiveContains("Strikeout") Then fontStyle = fontStyle Or FontStyle.Strikeout
+                        If strStyleValue.Contains("Bold", StringComparison.OrdinalIgnoreCase) Then fontStyle = fontStyle Or FontStyle.Bold
+                        If strStyleValue.Contains("Italic", StringComparison.OrdinalIgnoreCase) Then fontStyle = fontStyle Or FontStyle.Italic
+                        If strStyleValue.Contains("Underline", StringComparison.OrdinalIgnoreCase) Then fontStyle = fontStyle Or FontStyle.Underline
+                        If strStyleValue.Contains("Strikeout", StringComparison.OrdinalIgnoreCase) Then fontStyle = fontStyle Or FontStyle.Strikeout
                     End If
 
                     Return New Font(fontName, fontSize, fontStyle)

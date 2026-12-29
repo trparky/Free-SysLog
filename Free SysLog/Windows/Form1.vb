@@ -481,7 +481,8 @@ Public Class Form1
                 .Verification = New TaskDialogVerificationCheckBox With {
                     .Text = "Confirm Close?",
                     .Checked = My.Settings.boolConfirmClose
-                }
+                },
+                .AllowCancel = True
             }
 
             SystemSounds.Exclamation.Play()
@@ -489,7 +490,7 @@ Public Class Form1
 
             My.Settings.boolConfirmClose = page.Verification.Checked
 
-            If result Is noButton Then
+            If result Is noButton Or result = TaskDialogButton.Cancel Then
                 e.Cancel = True
                 Exit Sub
             ElseIf result Is minimizeButton Then

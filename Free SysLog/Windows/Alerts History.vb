@@ -242,7 +242,7 @@ Public Class Alerts_History
             Dim stopwatch As Stopwatch = Stopwatch.StartNew()
 
             For Each item As AlertsHistoryDataGridViewRow In AlertHistoryList.Rows
-                If item.strAlertText.CaseInsensitiveContains(txtSearchTerms.Text) Then
+                If item.strAlertText.Contains(txtSearchTerms.Text, StringComparison.OrdinalIgnoreCase) Then
                     listOfSearchResults.Add(item.Clone())
                 End If
             Next
