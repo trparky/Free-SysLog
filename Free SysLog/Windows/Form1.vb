@@ -776,11 +776,26 @@ Public Class Form1
     End Sub
 
     Private Sub AboutToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles AboutToolStripMenuItem.Click
+        Dim page As New TaskDialogPage With {
+            .Caption = $"About {checkForUpdates.strProgramName}",
+            .Heading = $"About {checkForUpdates.strProgramName}",
+            .Text = $"Version {checkForUpdates.versionString}",
+            .Icon = New TaskDialogIcon(SystemIcons.Question),
+            .AllowCancel = True,
+            .DefaultButton = TaskDialogButton.OK,
+            .Buttons = New TaskDialogButtonCollection From {
+                TaskDialogButton.OK
+            },
+            .Footnote = $"Written By Thomas Parkison.{vbCrLf}Copyright Thomas Parkison © 2023-2030.",
+            .SizeToContent = True
+        }
+
 #If DEBUG Then
-        MsgBox($"Free SysLog.{vbCrLf}{vbCrLf}Version {checkForUpdates.versionString} (Debug Build){vbCrLf}{vbCrLf}Copyright Thomas Parkison © 2023-2030", MsgBoxStyle.Information, Text)
-#Else
-        MsgBox($"Free SysLog.{vbCrLf}{vbCrLf}Version {checkForUpdates.versionString}{vbcrlf}{vbcrlf}Copyright Thomas Parkison © 2023-2030", MsgBoxStyle.Information, Text)
+        page.Text &= " (Debug Build)"
 #End If
+
+        SystemSounds.Exclamation.Play()
+        TaskDialog.ShowDialog(Me, page)
     End Sub
 
     Private Sub ExportToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ExportToolStripMenuItem.Click
