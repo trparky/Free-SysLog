@@ -36,32 +36,29 @@ Public Class Form1
     Private AlertsInstance As Alerts
     Private ConfigureSysLogMirrorClientsInstance As ConfigureSysLogMirrorClients
     Private AlertsHistoryInstance As Alerts_History
-
-    Private Const strDontDelete As String = "Don't Delete"
-    Private Const strYesWithBackup As String = "Yes, With Backup"
-    Private Const strYesWithNoBackup As String = "Yes, With No Backup"
 #End Region
 
-    Private Function ConfirmDeletionOfLogs(strMessage As String) As TaskDialogButton
-        Dim dontDelete As New TaskDialogButton(strDontDelete)
-        Dim yesWithBackup As New TaskDialogButton(strYesWithBackup)
-        Dim yesWithNoBackup As New TaskDialogButton(strYesWithNoBackup)
-
+    Private Function ConfirmDeletionOfLogs(strMessage As String) As (buttonPressed As TaskDialogButton, backup As Boolean)
         Dim page As New TaskDialogPage With {
             .Caption = "Confirm Deletion of Logs?",
             .Heading = strMessage,
             .Icon = New TaskDialogIcon(SystemIcons.Question),
             .AllowCancel = True,
-            .DefaultButton = dontDelete,
+            .DefaultButton = TaskDialogButton.No,
             .Buttons = New TaskDialogButtonCollection From {
-                dontDelete,
-                yesWithBackup,
-                yesWithNoBackup
+                TaskDialogButton.Yes,
+                TaskDialogButton.No
+            },
+            .Verification = New TaskDialogVerificationCheckBox With {
+                .Text = "Create a backup first",
+                .Checked = True
             }
         }
 
         SystemSounds.Exclamation.Play()
-        Return TaskDialog.ShowDialog(Me, page)
+        Dim result As TaskDialogButton = TaskDialog.ShowDialog(Me, page)
+
+        Return (result, page.Verification.Checked)
     End Function
 
     Private Sub ChkStartAtUserStartup_Click(sender As Object, e As EventArgs) Handles ChkEnableStartAtUserStartup.Click
@@ -323,7 +320,7 @@ Public Class Form1
             End If
 
             If ConfirmDelete.Checked Then
-                Dim result As TaskDialogButton
+                Dim result As (buttonPressed As TaskDialogButton, backup As Boolean)
 
                 If intNumberOfCheckedLogs > 0 Then
                     result = ConfirmDeletionOfLogs($"Are you sure you want to delete the {intNumberOfCheckedLogs} checked {If(intNumberOfCheckedLogs = 1, "log", "logs")}?")
@@ -331,7 +328,7 @@ Public Class Form1
                     result = ConfirmDeletionOfLogs($"Are you sure you want to delete the {intNumberOfSelectedLogs} selected {If(intNumberOfSelectedLogs = 1, "log", "logs")}?")
                 End If
 
-                If result.Text = strDontDelete Then
+                If result.buttonPressed <> TaskDialogButton.Yes Then
                     If intNumberOfCheckedLogs > 0 Then
                         MsgBox($"{If(intNumberOfCheckedLogs = 1, "Log", "Logs")} not deleted.", MsgBoxStyle.Information, Text)
                     Else
@@ -339,9 +336,9 @@ Public Class Form1
                     End If
 
                     Exit Sub
-                ElseIf result.Text = strYesWithBackup Then
-                    MakeLogBackup()
                 End If
+
+                If result.backup Then MakeLogBackup()
             End If
 
             ' Create a list to store rows that need to be removed
@@ -1009,14 +1006,14 @@ Public Class Form1
 
     Private Sub DeleteLogsToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles DeleteLogsToolStripMenuItem.Click
         Dim intNumberOfLogsDeleted As Integer = Logs.SelectedRows.Count
-        Dim result As TaskDialogButton = ConfirmDeletionOfLogs($"Are you sure you want to delete the {intNumberOfLogsDeleted} selected {If(intNumberOfLogsDeleted = 1, "log", "logs")}?")
+        Dim result As (buttonPressed As TaskDialogButton, backup As Boolean) = ConfirmDeletionOfLogs($"Are you sure you want to delete the {intNumberOfLogsDeleted} selected {If(intNumberOfLogsDeleted = 1, "log", "logs")}?")
 
-        If result.Text = strDontDelete Then
+        If result.buttonPressed <> TaskDialogButton.Yes Then
             MsgBox($"{If(intNumberOfLogsDeleted = 1, "Log", "Logs")} not deleted.", MsgBoxStyle.Information, Text)
             Exit Sub
-        ElseIf result.Text = strYesWithBackup Then
-            MakeLogBackup()
         End If
+
+        If result.backup Then MakeLogBackup()
 
         ' Create a list to store rows that need to be removed
         Dim rowsToDelete As New List(Of MyDataGridViewRow)
