@@ -405,3 +405,4 @@ FodyWeavers.xsd
 *.ps1
 *.txt
 !Cyotek.Windows.Forms.ColorPicker.pdb
+!CrashReporter.NET.pdb
